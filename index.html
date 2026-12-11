@@ -139,7 +139,7 @@
             </div>
             <h2 class="text-lg font-semibold tracking-wide text-[#f3efe6]">Guest Pass</h2>
             <p class="mt-2 text-xs leading-relaxed text-[#9c978d]">
-              日本全国の拠点分布マップ（19拠点・27台）と在籍車種ラインナップをご覧いただけます。個人名・SNSリンク・限定グッズは非表示となります。
+              日本全国の拠点マップ（19拠点・27台）、メンバー・在籍車種・Instagramリンクをご覧いただけます。限定グッズ等のメンバー限定情報は非表示となります。
             </p>
           </div>
           <button id="enter-guest-btn" type="button" class="mt-5 w-full py-3 px-4 rounded-lg border border-[#d4b475]/50 text-[#d4b475] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#d4b475]/10 active:scale-[0.99] transition cursor-pointer">
@@ -158,7 +158,7 @@
             </div>
             <h2 class="text-lg font-semibold tracking-wide text-[#f3efe6]">Member Pass</h2>
             <p class="mt-2 text-xs leading-relaxed text-[#9c978d]">
-              メンバー名・Instagramリンク・限定グッズ案内・メンバー限定トピックをすべて閲覧できます。
+              メンバー限定グッズ案内や今後のメンバー限定トピックを含め、すべてのコンテンツを閲覧できます。
             </p>
             <form id="member-gate-form" class="mt-4 space-y-2.5">
               <div>
@@ -195,7 +195,7 @@
         </button>
       </div>
       <p class="text-xs text-[#9c978d] mb-4 leading-relaxed">
-        合言葉を入力すると、メンバー名・Instagramリンク・限定グッズ詳細がすべて解除されます。
+        合言葉を入力すると、メンバー限定グッズ詳細や限定コンテンツが解除されます。
       </p>
       <form id="modal-unlock-form" class="space-y-3">
         <input
@@ -352,7 +352,7 @@
             <input
               id="roster-search"
               type="text"
-              placeholder="車種・カラーで絞り込み (例: LC500h, White)"
+              placeholder="メンバー・車種・カラーで検索 (例: RIKI, LC500h)"
               class="w-full pl-8 pr-8 py-2 rounded-lg bg-[#0b0b0d] border border-white/10 text-base sm:text-xs text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]/60"
             />
             <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7a756c] hover:text-white cursor-pointer">
@@ -367,16 +367,7 @@
             <span id="selected-pref-count" class="text-xs font-medium tracking-wider text-[#d4b475]">4 台</span>
           </div>
 
-          <div id="member-list" class="divide-y divide-white/5 max-h-[320px] overflow-y-auto custom-scrollbar pr-1"></div>
-
-          <div id="roster-guest-notice" class="hidden mt-4 p-3 rounded-xl bg-[#1a1813] border border-[#d4b475]/25 flex items-center justify-between gap-3">
-            <div class="text-[11px] text-[#b5afa4] leading-snug">
-              <span class="text-[#d4b475] font-medium">Guest Pass 表示中：</span>メンバー名とInstagramリンクは非公開です。
-            </div>
-            <button id="roster-unlock-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded bg-[#d4b475]/15 border border-[#d4b475]/40 text-[#d4b475] text-[11px] font-medium hover:bg-[#d4b475]/25 transition cursor-pointer">
-              解除する
-            </button>
-          </div>
+          <div id="member-list" class="divide-y divide-white/5 max-h-[340px] overflow-y-auto custom-scrollbar pr-1"></div>
         </div>
 
         <div class="px-4 sm:px-5 py-4 bg-[#0f0f12] border-t border-white/5">
@@ -512,7 +503,7 @@
           </div>
           <h3 class="text-sm font-semibold text-[#f3efe6]">公開範囲のコントロール</h3>
           <p class="mt-2 text-xs text-[#9c978d] leading-relaxed">
-            Guest Passでは拠点と車種のみを公開し、メンバー名・Instagram・限定グッズ情報はMember Passで保護しています。
+            Guest Passでは拠点・メンバー・Instagramを公開し、限定グッズや内部トピックはMember Passで保護しています。
           </p>
         </div>
       </div>
@@ -532,35 +523,35 @@
       const PASSPHRASE = 'BLACKLIST';
 
       const CHAPTERS_DATA = [
-        { pref: '北海道', coords: [141.3469, 43.0643], members: [{ name: 'JUNICHI', igUrl: '', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' }] },
-        { pref: '宮城', coords: [140.8721, 38.2686], members: [{ name: 'レイヤ', igUrl: '', ig: true, model: 'LC500h', grade: '', color: 'Red' }] },
-        { pref: '群馬', coords: [139.0605, 36.3907], members: [{ name: 'CHIKA', igUrl: '', ig: true, model: 'RX450h', grade: 'version L', color: 'Silver' }] },
-        { pref: '埼玉', coords: [139.6490, 35.8570], members: [{ name: 'KAZUMA', igUrl: '', ig: true, model: 'NX300h', grade: 'version L', color: 'White' }] },
-        { pref: '山梨', coords: [138.5685, 35.6641], members: [{ name: 'GURI', igUrl: '', ig: true, model: 'RX350', grade: 'F SPORT', color: 'White' }] },
+        { pref: '北海道', coords: [141.3469, 43.0643], members: [{ name: 'JUNICHI', igUrl: 'https://www.instagram.com/junichiuemura/', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' }] },
+        { pref: '宮城', coords: [140.8721, 38.2686], members: [{ name: 'レイヤ', igUrl: 'https://www.instagram.com/reiya_photographer/', ig: true, model: 'LC500h', grade: '', color: 'Red' }] },
+        { pref: '群馬', coords: [139.0605, 36.3907], members: [{ name: 'CHIKA', igUrl: 'https://www.instagram.com/chika_chika_1129/', ig: true, model: 'RX450h', grade: 'version L', color: 'Silver' }] },
+        { pref: '埼玉', coords: [139.6490, 35.8570], members: [{ name: 'KAZUMA', igUrl: 'https://www.instagram.com/kzxx_8800/', ig: true, model: 'NX300h', grade: 'version L', color: 'White' }] },
+        { pref: '山梨', coords: [138.5685, 35.6641], members: [{ name: 'GURI', role: 'Manager', igUrl: 'https://www.instagram.com/griokougen2525/', ig: true, model: 'RX350', grade: 'F SPORT', color: 'White' }] },
         { pref: '静岡', coords: [138.3831, 34.9769], members: [{ name: 'たくや', igUrl: '', ig: false, model: 'RX450h', grade: 'version L', color: 'Black' }] },
         { pref: '愛知', coords: [136.9066, 35.1802], members: [{ name: 'シズマ', igUrl: '', ig: false, model: 'IS500', grade: 'F SPORT Performance', color: 'Gray' }] },
         { pref: '三重', coords: [136.5086, 34.7303], members: [{ name: 'HARU', igUrl: '', ig: false, model: 'IS300h', grade: 'F SPORT', color: 'White' }] },
-        { pref: '滋賀', coords: [135.8686, 35.0045], members: [{ name: 'ちひろ', igUrl: '', ig: true, model: 'NX300', grade: 'Spice & Chic', color: 'Black' }] },
-        { pref: '大阪', coords: [135.5200, 34.6863], members: [{ name: 'ITOKAZU', igUrl: '', ig: true, model: 'RX450h', grade: 'version L', color: 'White' }] },
-        { pref: '兵庫', coords: [135.1831, 34.6913], members: [{ name: 'かっちゃん', igUrl: '', ig: true, model: 'RC300h', grade: 'F SPORT', color: 'White' }] },
-        { pref: '奈良', coords: [135.8329, 34.6853], members: [{ name: 'ずーやん', igUrl: '', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' }] },
+        { pref: '滋賀', coords: [135.8686, 35.0045], members: [{ name: 'ちひろ', igUrl: 'https://www.instagram.com/_wisdom_dr_/', ig: true, model: 'NX300', grade: 'Spice & Chic', color: 'Black' }] },
+        { pref: '大阪', coords: [135.5200, 34.6863], members: [{ name: 'ITOKAZU', igUrl: 'https://www.instagram.com/lexus_life33/', ig: true, model: 'RX450h', grade: 'version L', color: 'White' }] },
+        { pref: '兵庫', coords: [135.1831, 34.6913], members: [{ name: 'かっちゃん', igUrl: 'https://www.instagram.com/rc_katsu1001/', ig: true, model: 'RC300h', grade: 'F SPORT', color: 'White' }] },
+        { pref: '奈良', coords: [135.8329, 34.6853], members: [{ name: 'ずーやん', igUrl: 'https://www.instagram.com/lexus200yan/', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' }] },
         { pref: '和歌山', coords: [135.1675, 34.2261], members: [
           { name: '悠人', igUrl: '', ig: false, model: 'NX350h', grade: 'F SPORT', color: 'Black' },
-          { name: 'まや', igUrl: '', ig: true, model: 'GS250', grade: 'F SPORT', color: 'Black' }
+          { name: 'まや', igUrl: 'https://www.instagram.com/maya_8612/', ig: true, model: 'GS250', grade: 'F SPORT', color: 'Black' }
         ]},
-        { pref: '島根', coords: [133.0505, 35.4723], members: [{ name: '龍翔', igUrl: '', ig: true, model: 'IS300', grade: 'F SPORT', color: 'White' }] },
+        { pref: '島根', coords: [133.0505, 35.4723], members: [{ name: '龍翔', igUrl: 'https://www.instagram.com/is_88_ry/', ig: true, model: 'IS300', grade: 'F SPORT', color: 'White' }] },
         { pref: '広島', coords: [132.4596, 34.3966], members: [
-          { name: 'RYO', igUrl: '', ig: false, model: 'RX500h', grade: 'F SPORT Performance', color: 'Black' },
-          { name: 'ハセ', igUrl: '', ig: true, model: 'IS500', grade: 'F SPORT Performance', color: 'White' }
+          { name: 'RYO', role: 'Manager', igUrl: '', ig: false, model: 'RX500h', grade: 'F SPORT Performance', color: 'Black' },
+          { name: 'ハセ', igUrl: 'https://www.instagram.com/tattatar_1005/', ig: true, model: 'IS500', grade: 'F SPORT Performance', color: 'White' }
         ]},
         { pref: '香川', coords: [134.0433, 34.3401], members: [
-          { name: 'はるぼむ', igUrl: '', ig: true, model: 'RX300', grade: 'version L', color: 'White' },
+          { name: 'はるぼむ', igUrl: 'https://www.instagram.com/haruki_rxpomeil/', ig: true, model: 'RX300', grade: 'version L', color: 'White' },
           { name: 'こーた', igUrl: '', ig: false, model: 'RX300', grade: 'version L', color: 'Black' }
         ]},
         { pref: '愛媛', coords: [132.7657, 33.8416], members: [
-          { name: 'RIKI', igUrl: '', ig: true, model: 'LC500h', grade: '', color: 'Red' },
-          { name: '雅旨', igUrl: '', ig: true, model: 'LC500h', grade: '', color: 'White' },
-          { name: 'たいし', igUrl: '', ig: true, model: 'LS500', grade: 'version L', color: 'Black' },
+          { name: 'RIKI', role: 'Leader', igUrl: 'https://www.instagram.com/blacklist.japan/', ig: true, model: 'LC500h', grade: '', color: 'Red' },
+          { name: '雅旨', igUrl: 'https://www.instagram.com/masamune_fxse/', ig: true, model: 'LC500h', grade: '', color: 'White' },
+          { name: 'たいし', role: 'Manager', igUrl: 'https://www.instagram.com/ls500_ver.l/', ig: true, model: 'LS500', grade: 'version L', color: 'Black' },
           { name: '大輔', igUrl: '', ig: false, model: 'RX300', grade: 'F SPORT', color: 'White' }
         ]},
         { pref: '福岡', coords: [130.4180, 33.6064], members: [
@@ -568,7 +559,7 @@
           { name: 'HIROKI', igUrl: '', ig: false, model: 'IS500', grade: 'F SPORT Performance', color: 'Black/Gray' },
           { name: 'MISA', igUrl: '', ig: false, model: 'NX300h', grade: 'F SPORT', color: 'White' }
         ]},
-        { pref: '大分', coords: [131.6126, 33.2382], members: [{ name: 'TRIPLE', igUrl: '', ig: true, model: 'NX250', grade: 'version L', color: 'Khaki' }] }
+        { pref: '大分', coords: [131.6126, 33.2382], members: [{ name: 'TRIPLE', igUrl: 'https://www.instagram.com/aka.tpl/', ig: true, model: 'NX250', grade: 'version L', color: 'Khaki' }] }
       ];
 
       const COLOR_DOT_MAP = {
@@ -604,8 +595,6 @@
         selectedPrefTitle: document.getElementById('selected-pref-title'),
         selectedPrefCount: document.getElementById('selected-pref-count'),
         memberList: document.getElementById('member-list'),
-        rosterGuestNotice: document.getElementById('roster-guest-notice'),
-        rosterUnlockBtn: document.getElementById('roster-unlock-btn'),
         rosterSearch: document.getElementById('roster-search'),
         clearSearchBtn: document.getElementById('clear-search-btn'),
         goodsLockedView: document.getElementById('goods-locked-view'),
@@ -649,14 +638,12 @@
           el.modeBadge.innerHTML = '<i data-lucide="shield-check" class="w-3 h-3 text-[#d4b475]"></i><span>Member Pass</span>';
           el.modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-[#d4b475]/45 bg-[#d4b475]/15 text-[#d4b475]';
           el.switchPassBtn.textContent = 'ゲートへ戻る';
-          el.rosterGuestNotice.classList.add('hidden');
           el.goodsLockedView.classList.add('hidden');
           el.goodsUnlockedView.classList.remove('hidden');
         } else {
           el.modeBadge.innerHTML = '<i data-lucide="globe" class="w-3 h-3 text-[#d4b475]"></i><span>Guest Pass</span>';
           el.modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/10 bg-white/5 text-[#cfc9bd]';
           el.switchPassBtn.textContent = 'Member Passへ';
-          el.rosterGuestNotice.classList.remove('hidden');
           el.goodsLockedView.classList.remove('hidden');
           el.goodsUnlockedView.classList.add('hidden');
         }
@@ -707,7 +694,7 @@
           const matched = [];
           CHAPTERS_DATA.forEach((ch) => {
             ch.members.forEach((m, idx) => {
-              const haystack = `${ch.pref} ${m.model} ${m.grade} ${m.color} ${accessMode === 'member' ? m.name : ''}`.toLowerCase();
+              const haystack = `${ch.pref} ${m.name} ${m.model} ${m.grade} ${m.color}`.toLowerCase();
               if (haystack.includes(q)) {
                 matched.push({ ...m, pref: ch.pref, idx });
               }
@@ -739,17 +726,23 @@
           row.className = 'py-3.5 flex items-center justify-between gap-3';
 
           const left = document.createElement('div');
-          left.className = 'min-w-[92px]';
+          left.className = 'min-w-[100px]';
 
-          const nameEl = document.createElement('div');
+          const nameRow = document.createElement('div');
+          nameRow.className = 'flex items-center gap-1.5 flex-wrap';
+
+          const nameEl = document.createElement('span');
           nameEl.className = 'text-sm font-semibold text-[#f3efe6]';
-          if (accessMode === 'member') {
-            nameEl.textContent = m.name;
-          } else {
-            nameEl.textContent = `Member #${String(m.idx + 1).padStart(2, '0')}`;
-            nameEl.classList.add('text-[#cfc9bd]');
+          nameEl.textContent = m.name;
+          nameRow.appendChild(nameEl);
+
+          if (m.role) {
+            const roleBadge = document.createElement('span');
+            roleBadge.className = 'px-1.5 py-0.5 rounded bg-[#d4b475]/15 border border-[#d4b475]/35 text-[9px] tracking-wider uppercase text-[#d4b475]';
+            roleBadge.textContent = m.role;
+            nameRow.appendChild(roleBadge);
           }
-          left.appendChild(nameEl);
+          left.appendChild(nameRow);
 
           if (showPrefLabel) {
             const prefTag = document.createElement('div');
@@ -758,23 +751,14 @@
             left.appendChild(prefTag);
           }
 
-          if (accessMode === 'member' && m.ig) {
-            if (m.igUrl) {
-              const igLink = document.createElement('a');
-              igLink.href = m.igUrl;
-              igLink.target = '_blank';
-              igLink.rel = 'noopener noreferrer';
-              igLink.className = 'mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#d4b475]/90 underline underline-offset-4 hover:text-[#f3e2b8]';
-              igLink.textContent = 'Instagram';
-              left.appendChild(igLink);
-            } else {
-              const igBtn = document.createElement('button');
-              igBtn.type = 'button';
-              igBtn.className = 'mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#d4b475]/90 underline underline-offset-4 hover:text-[#f3e2b8] cursor-pointer';
-              igBtn.textContent = 'Instagram';
-              igBtn.addEventListener('click', () => showToast(`${m.name} さんのInstagram URLを設定できます`));
-              left.appendChild(igBtn);
-            }
+          if (m.ig && m.igUrl) {
+            const igLink = document.createElement('a');
+            igLink.href = m.igUrl;
+            igLink.target = '_blank';
+            igLink.rel = 'noopener noreferrer';
+            igLink.className = 'mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#d4b475]/90 underline underline-offset-4 hover:text-[#f3e2b8]';
+            igLink.textContent = 'Instagram';
+            left.appendChild(igLink);
           }
 
           const center = document.createElement('div');
@@ -948,7 +932,6 @@
         if (accessMode === 'guest') openUnlockModal();
         else el.gateOverlay.classList.remove('hidden');
       });
-      el.rosterUnlockBtn.addEventListener('click', openUnlockModal);
       el.goodsUnlockBtn.addEventListener('click', openUnlockModal);
       el.closeUnlockModal.addEventListener('click', () => el.unlockModal.classList.add('hidden'));
       el.modalUnlockForm.addEventListener('submit', (e) => {
