@@ -1170,7 +1170,7 @@
           const prefLabel = q ? `<span class="text-[10px] text-stone-500 ml-1">(${m.pref})</span>` : '';
 
           return `
-            <div class="grid grid-cols-[136px_1fr_76px] sm:grid-cols-[164px_1fr_92px] items-center gap-3 py-3.5">
+            <div class="grid grid-cols-[132px_1fr_88px] sm:grid-cols-[164px_1fr_104px] items-start gap-3 py-3.5">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-sm font-semibold text-stone-100 truncate">${m.name}</span>
@@ -1185,7 +1185,7 @@
                 ${m.grade ? `<div class="text-[11px] text-stone-400 leading-snug">${m.grade}</div>` : ''}
               </div>
 
-              <div class="flex items-center justify-end gap-1.5 text-xs text-stone-300 shrink-0">
+              <div class="flex items-center justify-start gap-1.5 text-xs text-stone-300 pt-0.5 shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0" style="background-color:${m.dot}"></span>
                 <span class="truncate">${m.color}</span>
               </div>
