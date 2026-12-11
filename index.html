@@ -723,10 +723,10 @@
 
         list.forEach((m) => {
           const row = document.createElement('div');
-          row.className = 'py-3.5 flex items-center justify-between gap-3';
+          row.className = 'py-3.5 grid grid-cols-[120px_1fr_80px] sm:grid-cols-[152px_1fr_96px] items-center gap-2 sm:gap-3';
 
           const left = document.createElement('div');
-          left.className = 'min-w-[100px]';
+          left.className = 'min-w-0';
 
           const nameRow = document.createElement('div');
           nameRow.className = 'flex items-center gap-1.5 flex-wrap';
@@ -775,9 +775,9 @@
           }
 
           const right = document.createElement('div');
-          right.className = 'flex items-center gap-1.5 shrink-0 text-xs text-[#cfc9bd]';
+          right.className = 'flex items-center gap-1.5 text-xs text-[#cfc9bd] whitespace-nowrap';
           const dot = document.createElement('span');
-          dot.className = 'w-2.5 h-2.5 rounded-full border border-white/25 inline-block';
+          dot.className = 'w-2.5 h-2.5 rounded-full border border-white/25 inline-block shrink-0';
           const bgVal = COLOR_DOT_MAP[m.color] || '#9ca3af';
           if (bgVal.startsWith('linear-gradient')) dot.style.background = bgVal;
           else dot.style.backgroundColor = bgVal;
