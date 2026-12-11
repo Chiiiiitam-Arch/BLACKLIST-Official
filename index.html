@@ -64,10 +64,14 @@
     }
     .chapter-pin {
       cursor: pointer;
-      transition: transform 0.2s ease;
     }
-    .chapter-pin:hover {
-      transform: scale(1.16);
+    .chapter-pin .pin-halo {
+      transition: fill-opacity 0.2s ease, stroke-opacity 0.2s ease;
+    }
+    .chapter-pin:hover .pin-halo {
+      fill-opacity: 0.48;
+      stroke: rgba(243, 223, 177, 0.6);
+      stroke-width: 1;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -1347,7 +1351,8 @@
           pins.append('circle')
             .attr('class', 'pin-halo')
             .attr('r', d => d.members.length > 1 ? 11 : 8)
-            .attr('fill', 'rgba(212,180,117,0.18)');
+            .attr('fill', '#D4B475')
+            .attr('fill-opacity', 0.18);
 
           pins.append('circle')
             .attr('class', 'pin-core')
@@ -1363,6 +1368,7 @@
             .attr('fill', '#0B0B0C')
             .attr('font-size', '8px')
             .attr('font-weight', '700')
+            .attr('pointer-events', 'none')
             .text(d => d.members.length);
 
           mapZoom = d3.zoom()
@@ -1386,7 +1392,8 @@
             .attr('stroke', isSelected ? '#FFFFFF' : '#0B0B0C')
             .attr('stroke-width', isSelected ? 2 : 1.5);
           node.select('.pin-halo')
-            .attr('fill', isSelected ? 'rgba(243,223,177,0.35)' : 'rgba(212,180,117,0.18)');
+            .attr('fill', isSelected ? '#F3DFB1' : '#D4B475')
+            .attr('fill-opacity', isSelected ? 0.35 : 0.18);
         });
       }
 
