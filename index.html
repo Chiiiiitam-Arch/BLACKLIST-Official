@@ -1,961 +1,1185 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BLACKLIST — LEXUS OWNERS TEAM | JAPAN CHAPTERS</title>
+  <meta name="description" content="BLACKLIST — LEXUS OWNERS TEAM. Japan Chapters Network, Member Roster & Member Limited Collection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-obsidian: #0a0a0c;
-      --bg-surface: #121215;
-      --bg-card: #17171b;
-      --brand-taupe: #605243;
-      --gold-primary: #d4b475;
-      --gold-border: rgba(212, 180, 117, 0.24);
-      --text-main: #f3efe6;
-      --text-sub: #9c978d;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0C',
+            surface: '#121215',
+            surfaceLight: '#1A1A1F',
+            brand: '#605243',
+            gold: '#D4B475',
+            goldLight: '#E5C98B',
+            goldMuted: '#9B8255',
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+          }
+        }
+      }
     }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-obsidian);
-      color: var(--text-main);
+  </script>
+  <style>
+    html, body {
+      background-color: #0B0B0C;
+      color: #E7E5E4;
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-
-    body {
-      background-color: var(--bg-obsidian);
-      overflow-x: hidden;
-    }
-
-    .font-serif-luxury {
-      font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
-    }
-
+    .font-cinzel { font-family: 'Cinzel', serif; }
     .gold-gradient-text {
-      background: linear-gradient(135deg, #f3e2b8 0%, #d4b475 50%, #9b8368 100%);
+      background: linear-gradient(135deg, #F3DFB1 0%, #D4B475 55%, #9B8255 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    .gold-border-subtle {
-      border: 1px solid var(--gold-border);
+    .glass-panel {
+      background: rgba(18, 18, 21, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 180, 117, 0.16);
     }
-
-    .prefecture-path {
-      fill: #1b1a18;
-      stroke: #332f28;
-      stroke-width: 0.65px;
-      transition: fill 0.2s ease, stroke 0.2s ease;
+    .map-land {
+      fill: #17171B;
+      stroke: rgba(212, 180, 117, 0.18);
+      stroke-width: 0.6;
+      transition: fill 0.25s ease;
     }
-
-    .prefecture-path.has-chapter {
-      fill: #24211b;
-      stroke: #605243;
+    .map-land:hover {
+      fill: #1F1E24;
+    }
+    .chapter-pin {
       cursor: pointer;
+      transition: transform 0.2s ease;
     }
-
-    .prefecture-path.has-chapter:hover {
-      fill: #332c20;
-      stroke: #d4b475;
+    .chapter-pin:hover {
+      transform: scale(1.16);
     }
-
-    .prefecture-path.active-chapter {
-      fill: #3e3422;
-      stroke: #d4b475;
-      stroke-width: 1.2px;
-    }
-
-    .pin-group {
-      cursor: pointer;
-    }
-
-    .pin-pulse {
-      animation: pinPulse 2.4s infinite ease-out;
-    }
-
-    @keyframes pinPulse {
-      0% { transform: scale(1); opacity: 0.7; }
-      70% { transform: scale(2.1); opacity: 0; }
-      100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #121215;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #332e24;
-      border-radius: 999px;
-    }
-
-    .toast-enter {
-      animation: toastIn 0.25s ease-out forwards;
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-[100dvh] antialiased selection:bg-[#605243]/40 selection:text-[#f3e2b8]">
+<body class="bg-obsidian text-stone-200 antialiased selection:bg-gold/30 selection:text-goldLight">
 
-  <!-- Entrance Gate Overlay -->
-  <div id="gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#08080a]/95 backdrop-blur-xl px-4 py-6 overflow-y-auto">
-    <div class="w-full max-w-2xl rounded-2xl bg-[#121215] border border-[#605243]/50 shadow-2xl overflow-hidden my-auto">
-      <div class="px-6 pt-8 pb-6 text-center border-b border-white/5 bg-gradient-to-b from-[#171513] to-[#121215]">
-        <div class="inline-flex items-center justify-center mb-3">
-          <svg viewBox="0 0 64 72" class="w-12 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 3L58 13V34C58 50.5 46.8 63.2 32 69C17.2 63.2 6 50.5 6 34V13L32 3Z" stroke="#605243" stroke-width="2.4" fill="#0d0c0b"/>
-            <path d="M32 7.5L53.5 16V34C53.5 48 44 59 32 64.2C20 59 10.5 48 10.5 34V16L32 7.5Z" stroke="#605243" stroke-width="1.2"/>
-            <text x="27" y="40" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">B</text>
-            <text x="37" y="48" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">L</text>
+  <!-- ==================== ENTRANCE GATE ==================== -->
+  <div id="entrance-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070708]/95 backdrop-blur-xl overflow-y-auto">
+    <div class="w-full max-w-2xl glass-panel rounded-2xl p-6 sm:p-10 shadow-2xl border border-gold/25 my-auto">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-14 h-14 mb-4">
+          <svg viewBox="0 0 64 72" class="w-full h-full drop-shadow-[0_0_12px_rgba(96,82,67,0.45)]">
+            <path d="M32 3 L58 12 V34 C58 51 46 62 32 69 C18 62 6 51 6 34 V12 Z" fill="#121215" stroke="#605243" stroke-width="2.5"/>
+            <path d="M32 8 L53 15.5 V33.5 C53 47.5 43.5 57 32 63 C20.5 57 11 47.5 11 33.5 V15.5 Z" fill="none" stroke="#605243" stroke-width="1" stroke-opacity="0.55"/>
+            <text x="32" y="42" text-anchor="middle" fill="#605243" font-family="Cinzel, serif" font-weight="700" font-size="22" letter-spacing="1">BL</text>
           </svg>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-[0.3em] text-[#8d7963]">BLACKLIST</h1>
-        <p class="mt-1.5 text-[11px] tracking-[0.32em] text-[#9c978d] uppercase">Lexus Owners Team · Entrance Gate</p>
+        <h1 class="font-cinzel text-2xl sm:text-3xl tracking-[0.28em] text-[#8B7761] font-semibold">BLACKLIST</h1>
+        <p class="text-[11px] tracking-[0.28em] text-stone-400 mt-1.5 uppercase">LEXUS OWNERS TEAM · ENTRANCE GATE</p>
       </div>
 
-      <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <div class="flex flex-col justify-between rounded-xl bg-[#17171b] border border-white/10 p-5 hover:border-[#605243] transition">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Guest Pass -->
+        <div class="bg-[#111114] border border-stone-800 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-white/5 text-[#d4cfc4]">
-                <i data-lucide="globe" class="w-3.5 h-3.5 text-[#d4b475]"></i>
-                Public
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium tracking-wider text-stone-300 uppercase">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-stone-400"></i> PUBLIC
               </span>
-              <span class="text-[11px] text-[#9c978d]">合言葉不要</span>
+              <span class="text-[11px] text-stone-500">合言葉不要</span>
             </div>
-            <h2 class="text-lg font-semibold tracking-wide text-[#f3efe6]">Guest Pass</h2>
-            <p class="mt-2 text-xs leading-relaxed text-[#9c978d]">
-              日本全国の拠点マップ（19拠点・27台）、メンバー・在籍車種・Instagramリンクをご覧いただけます。限定グッズ等のメンバー限定情報は非表示となります。
+            <h2 class="text-lg font-semibold text-stone-100 mb-2">Guest Pass</h2>
+            <p class="text-xs text-stone-400 leading-relaxed mb-5">
+              日本全国の拠点分布マップ（19拠点・27台）、在籍車種ラインナップ、メンバーニックネーム・Instagramリンクをご覧いただけます。限定グッズ・限定トピックは非表示となります。
             </p>
           </div>
-          <button id="enter-guest-btn" type="button" class="mt-5 w-full py-3 px-4 rounded-lg border border-[#d4b475]/50 text-[#d4b475] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#d4b475]/10 active:scale-[0.99] transition cursor-pointer">
-            Guest Pass で入る
+          <button id="guest-enter-btn" type="button" class="w-full py-2.5 px-4 rounded-lg border border-stone-700 hover:border-gold/60 text-xs font-medium tracking-[0.15em] text-stone-200 hover:text-goldLight transition cursor-pointer">
+            GUEST PASS で入る
           </button>
         </div>
 
-        <div class="flex flex-col justify-between rounded-xl bg-gradient-to-b from-[#1e1b15] to-[#17171b] border border-[#d4b475]/40 p-5">
+        <!-- Member Pass -->
+        <div class="bg-[#141311] border border-gold/30 rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-[#d4b475]/15 text-[#d4b475]">
-                <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-                Members Only
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium tracking-wider text-gold uppercase">
+                <i data-lucide="key-round" class="w-3.5 h-3.5 text-gold"></i> MEMBERS ONLY
               </span>
-              <span class="text-[11px] text-[#d4b475]/80">合言葉必須</span>
+              <span class="text-[11px] text-goldMuted">合言葉必須</span>
             </div>
-            <h2 class="text-lg font-semibold tracking-wide text-[#f3efe6]">Member Pass</h2>
-            <p class="mt-2 text-xs leading-relaxed text-[#9c978d]">
-              メンバー限定グッズ案内や今後のメンバー限定トピックを含め、すべてのコンテンツを閲覧できます。
+            <h2 class="text-lg font-semibold text-stone-100 mb-2">Member Pass</h2>
+            <p class="text-xs text-stone-400 leading-relaxed mb-4">
+              限定グッズ（ライセンスプレート）、限定トピック（BLACKLIST COLLECTION カタログ）を含むすべてのコンテンツを閲覧できます。
             </p>
-            <form id="member-gate-form" class="mt-4 space-y-2.5">
-              <div>
-                <label for="gate-passphrase" class="sr-only">合言葉</label>
-                <input
-                  id="gate-passphrase"
-                  type="password"
-                  autocomplete="off"
-                  placeholder="合言葉を入力"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#0c0c0e] border border-[#d4b475]/30 text-base sm:text-sm text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]"
-                />
-              </div>
-              <p id="gate-error" class="hidden text-xs text-rose-400">合言葉が正しくありません。</p>
-              <button type="submit" class="w-full py-3 px-4 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#e2c68b] active:scale-[0.99] transition cursor-pointer">
-                Member Pass で開く
-              </button>
-            </form>
           </div>
+          <form id="gate-member-form" class="space-y-2.5">
+            <input id="gate-passphrase" type="password" placeholder="合言葉を入力" autocomplete="off"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0C] border border-stone-700 focus:border-gold focus:outline-none text-sm text-stone-100 placeholder-stone-500" />
+            <p id="gate-error" class="hidden text-[11px] text-rose-400">合言葉が正しくありません。</p>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs tracking-[0.15em] transition cursor-pointer">
+              MEMBER PASS で開く
+            </button>
+          </form>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Member Pass Unlock Modal -->
-  <div id="unlock-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
-    <div class="w-full max-w-md rounded-2xl bg-[#141417] border border-[#d4b475]/35 p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
+  <!-- ==================== MAIN SITE ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 border-b border-stone-800/80 bg-[#0B0B0C]/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <svg viewBox="0 0 64 72" class="w-8 h-9 shrink-0">
+            <path d="M32 3 L58 12 V34 C58 51 46 62 32 69 C18 62 6 51 6 34 V12 Z" fill="#121215" stroke="#605243" stroke-width="2.5"/>
+            <text x="32" y="42" text-anchor="middle" fill="#605243" font-family="Cinzel, serif" font-weight="700" font-size="22">BL</text>
+          </svg>
+          <div>
+            <div class="font-cinzel text-sm sm:text-base tracking-[0.22em] text-[#8B7761] font-semibold leading-none">BLACKLIST</div>
+            <div class="text-[9px] tracking-[0.22em] text-stone-500 mt-1 leading-none">LEXUS OWNERS TEAM</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-xs tracking-wider text-stone-400">
+          <a href="#chapters-section" class="hover:text-goldLight transition">JAPAN CHAPTERS</a>
+          <a href="#goods-section" class="hover:text-goldLight transition">限定グッズ</a>
+          <a href="#collection-section" id="nav-collection-link" class="hidden hover:text-goldLight transition">COLLECTION</a>
+          <a href="#topics-section" class="hover:text-goldLight transition">トピック</a>
+        </nav>
+
         <div class="flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-5 h-5 text-[#d4b475]"></i>
-          <h3 class="text-base font-semibold tracking-wide text-[#f3efe6]">Member Pass 認証</h3>
+          <span id="access-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-900 border border-stone-700 text-stone-300">
+            <i data-lucide="globe" class="w-3 h-3"></i> Guest Pass
+          </span>
+          <button id="header-switch-btn" type="button" class="px-3 py-1.5 rounded-lg border border-gold/40 hover:border-gold text-[11px] font-medium text-goldLight transition cursor-pointer">
+            Member Passへ
+          </button>
+          <button id="back-to-gate-btn" type="button" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg border border-stone-800 hover:border-stone-600 text-[11px] text-stone-400 hover:text-stone-200 transition cursor-pointer">
+            ゲートへ戻る
+          </button>
         </div>
-        <button id="close-unlock-modal" type="button" class="text-[#9c978d] hover:text-white p-1 cursor-pointer">
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-stone-800/80">
+      <div id="hero-world-map" class="absolute inset-0 opacity-45 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0B0B0C]/40 via-[#0B0B0C]/65 to-[#0B0B0C]"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-full text-[10px] tracking-[0.18em] uppercase bg-stone-900/90 border border-stone-700 text-stone-300">
+              LEXUS OWNERS TEAM
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase bg-gold/10 border border-gold/30 text-goldLight">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+              LA CHAPTER COMING SOON
+            </span>
+          </div>
+
+          <h1 class="font-cinzel text-3xl sm:text-5xl font-semibold tracking-[0.12em] gold-gradient-text mb-4">
+            JAPAN CHAPTERS
+          </h1>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed mb-8">
+            日本全国に広がる BLACKLIST オーナーズ拠点。各都道府県のチャプターと在籍車両ラインナップを確認できます。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-6 sm:gap-10 mb-8 pb-6 border-b border-stone-800/80">
+            <div>
+              <div class="font-cinzel text-2xl sm:text-3xl text-goldLight font-semibold">27</div>
+              <div class="text-[10px] tracking-[0.2em] text-stone-500 uppercase mt-0.5">VEHICLES</div>
+            </div>
+            <div class="h-8 w-px bg-stone-800"></div>
+            <div>
+              <div class="font-cinzel text-2xl sm:text-3xl text-goldLight font-semibold">19</div>
+              <div class="text-[10px] tracking-[0.2em] text-stone-500 uppercase mt-0.5">PREFECTURES</div>
+            </div>
+            <div class="h-8 w-px bg-stone-800"></div>
+            <div>
+              <div class="font-cinzel text-xl sm:text-2xl text-stone-300 font-medium">+ LA</div>
+              <div class="text-[10px] tracking-[0.2em] text-stone-500 uppercase mt-0.5">NEXT BRANCH</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#chapters-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs tracking-wider transition">
+              <i data-lucide="map-pin" class="w-4 h-4"></i> 拠点マップを見る
+            </a>
+            <a href="#goods-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-stone-700 hover:border-gold/60 bg-surface/80 text-stone-200 hover:text-goldLight text-xs tracking-wider transition">
+              <i data-lucide="award" class="w-4 h-4 text-gold"></i> メンバー限定グッズ
+            </a>
+            <a href="#collection-section" id="hero-collection-btn" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-gold/40 hover:border-gold bg-gold/10 text-goldLight text-xs tracking-wider transition">
+              <i data-lucide="shirt" class="w-4 h-4 text-gold"></i> BLACKLIST COLLECTION
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== JAPAN NETWORK & CHAPTER ROSTER ==================== -->
+    <section id="chapters-section" class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Interactive Japan Map -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-cinzel text-xs sm:text-sm tracking-[0.18em] text-goldLight uppercase">JAPAN NETWORK</h2>
+              <p class="text-[11px] text-stone-400 mt-0.5">ピンまたは都道府県をタップして詳細を表示</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-stone-500 hidden sm:inline">19拠点 表示中</span>
+              <button id="reset-map-btn" type="button" class="px-2.5 py-1 rounded-md border border-stone-700 hover:border-gold/50 text-[11px] text-stone-300 hover:text-goldLight transition cursor-pointer">
+                全体表示
+              </button>
+            </div>
+          </div>
+
+          <div id="japan-map-container" class="relative w-full h-[360px] sm:h-[460px] rounded-xl bg-[#080809] border border-stone-800/80 overflow-hidden">
+            <div id="map-loading" class="absolute inset-0 flex items-center justify-center text-xs text-stone-500">
+              地図データを読み込み中...
+            </div>
+          </div>
+          <p class="text-[10px] text-stone-500 mt-2.5">
+            ピンは都道府県庁の位置を使用。地図データ: Natural Earth / 地球地図日本 (Data of Japan)
+          </p>
+        </div>
+
+        <!-- Right: Chapter Roster -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-cinzel text-xs sm:text-sm tracking-[0.18em] text-goldLight uppercase">CHAPTER ROSTER</h2>
+              <p class="text-[11px] text-stone-400 mt-0.5">選択中の拠点メンバー・車両</p>
+            </div>
+            <select id="pref-select" class="bg-[#0B0B0C] border border-gold/40 rounded-lg px-3 py-1.5 text-xs text-stone-100 focus:outline-none focus:border-gold cursor-pointer"></select>
+          </div>
+
+          <div class="relative mb-5">
+            <i data-lucide="search" class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="roster-search" type="text" placeholder="メンバー・車種・カラーで検索 (例: RIKI, LC500h)"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#0B0B0C] border border-stone-800 focus:border-gold/60 focus:outline-none text-xs sm:text-sm text-stone-100 placeholder-stone-500" />
+            <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-200 cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="roster-header" class="flex items-baseline justify-between pb-3 border-b border-stone-800 mb-1">
+            <h3 id="selected-pref-title" class="text-xl sm:text-2xl font-semibold text-stone-100">愛媛</h3>
+            <span id="selected-pref-count" class="text-xs font-medium text-goldLight">4 台</span>
+          </div>
+
+          <div id="roster-list" class="divide-y divide-stone-800/70"></div>
+
+          <div class="mt-6 pt-5 border-t border-stone-800/80">
+            <div class="text-[10px] tracking-[0.18em] text-stone-500 uppercase mb-3">ALL 19 CHAPTERS</div>
+            <div id="chapter-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEMBER EXCLUSIVE SECTION ==================== -->
+    <section id="goods-section" class="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-12">
+      <!-- Locked Card (Visible in Guest Pass mode) -->
+      <div id="goods-locked-card" class="glass-panel rounded-2xl p-8 sm:p-12 text-center border border-gold/20">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gold/10 border border-gold/30 text-gold mb-4">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <h2 class="text-lg sm:text-xl font-semibold text-stone-100 mb-2">Member Pass 限定コンテンツ</h2>
+        <p class="text-xs sm:text-sm text-stone-400 max-w-xl mx-auto leading-relaxed mb-6">
+          メンバー限定グッズ（BLACKLIST ライセンスプレート）および限定トピック（BLACKLIST COLLECTION ウェア・ステッカー・キーホルダーカタログ）は、Member Pass で合言葉を入力すると閲覧できます。
+        </p>
+        <button id="goods-unlock-btn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs tracking-[0.14em] transition cursor-pointer">
+          <i data-lucide="key-round" class="w-4 h-4"></i> MEMBER PASS で解除する
+        </button>
+      </div>
+
+      <!-- Unlocked Member-Only Content -->
+      <div id="member-only-content" class="hidden space-y-14">
+
+        <!-- 1. Member Exclusive Goods: License Plate -->
+        <div>
+          <div class="mb-6">
+            <span class="text-[10px] tracking-[0.22em] text-gold uppercase">MEMBER EXCLUSIVE</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-stone-100 mt-1">メンバー限定グッズ</h2>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 sm:p-8 border border-gold/25 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div class="lg:col-span-5">
+              <button type="button" onclick="openLightbox('./license-plate.jpg', 'BLACKLIST ライセンスプレート')" class="block w-full rounded-xl overflow-hidden border border-stone-800 bg-black group cursor-zoom-in relative">
+                <img src="./license-plate.jpg" alt="BLACKLIST ライセンスプレート" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-300" />
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> 拡大
+                </span>
+              </button>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-goldLight text-[11px] font-medium">
+                BRAND NEW "License plate"
+              </div>
+              <h3 class="text-xl sm:text-2xl font-semibold text-stone-100">BLACKLIST ライセンスプレート</h3>
+              <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                マットブラックベースにマットシャンパンゴールドのシルクスクリーン印刷を施した新仕様プレート。前後2枚セット（リア封印箇所カット済み）・1枚単品購入も可能です。
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="bg-[#0B0B0C] border border-stone-800 rounded-xl p-3.5">
+                  <div class="text-[10px] tracking-wider text-stone-500 uppercase">価格目安（10名注文時）</div>
+                  <div class="text-base font-semibold text-goldLight mt-1">前後セット 約¥4,000</div>
+                  <div class="text-[11px] text-stone-400 mt-0.5">上限 ¥6,000 / 専用マグネット ¥1,275（旧型流用可）</div>
+                </div>
+                <div class="bg-[#0B0B0C] border border-stone-800 rounded-xl p-3.5">
+                  <div class="text-[10px] tracking-wider text-stone-500 uppercase">受付締切</div>
+                  <div class="text-base font-semibold text-stone-100 mt-1">2026年12月16日（水）24:00</div>
+                  <div class="text-[11px] text-stone-400 mt-0.5">遠方メンバーはレターパック発送対応</div>
+                </div>
+              </div>
+
+              <div class="bg-[#0B0B0C]/70 border border-stone-800/80 rounded-xl p-4 text-xs text-stone-300 leading-relaxed">
+                <span class="font-semibold text-goldLight">注文方法：</span>
+                LINE BLACKLIST グループ内ノート「BRAND NEW "License plate"」（RIKI投稿）のコメント欄に、<strong class="text-stone-100">前後セット or 1枚</strong> と <strong class="text-stone-100">マグネット有無</strong> をご記入ください。締切後に金額・振込先が案内されます（到着後振込も可）。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Member Limited Topic: BLACKLIST COLLECTION -->
+        <div id="collection-section" class="pt-4 scroll-mt-20">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="text-[10px] tracking-[0.22em] text-gold uppercase">MEMBER LIMITED TOPIC</span>
+              <h2 class="font-cinzel text-2xl sm:text-3xl font-semibold gold-gradient-text tracking-[0.1em] mt-1">BLACKLIST COLLECTION</h2>
+            </div>
+            <span class="text-xs text-stone-400">画像タップでサイズ表・ディテールを拡大表示できます</span>
+          </div>
+
+          <!-- 1. Collection Cover Banner + Notes -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-7 border border-gold/25 mb-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-.jpg', 'BLACKLIST COLLECTION — KEY VISUAL')" class="block w-full rounded-xl overflow-hidden border border-stone-800 bg-black group cursor-zoom-in relative">
+                <img src="./BLACKLIST-COLLECTION-.jpg" alt="BLACKLIST COLLECTION" class="w-full max-h-[380px] object-cover object-center group-hover:scale-[1.02] transition duration-300" />
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> 拡大
+                </span>
+              </button>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-goldLight text-[11px] font-medium">
+                APPAREL &amp; GOODS LINEUP
+              </div>
+              <h3 class="text-lg sm:text-xl font-semibold text-stone-100">コレクション案内・カスタムについて</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-stone-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                  <span>ウェアはプリント箇所を1つ減らすと <strong class="text-goldLight">-¥1,000</strong> になります。</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                  <span>冬のアウターも制作中です。</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                  <span>ステッカーは新色、エンブレムデザインも相談中です。</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                  <span>ウェアやステッカーの特注サイズは個別連絡にて対応します。</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                  <span>カタログ掲載したものは <strong class="text-stone-100">単品購入可能</strong> です。</span>
+                </li>
+              </ul>
+
+              <div class="bg-[#0B0B0C]/80 border border-stone-800 rounded-xl p-3.5 text-[11px] sm:text-xs text-stone-400 leading-relaxed space-y-1">
+                <p>※最後のモデルはAI生成なので実物とデザインバランスが異なります、あくまでもイメージです。</p>
+                <p>※みんなで揃えて購入すればもっと安く出来ますが、個別に自由に注文した時の金額になってます。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collection Catalog Grid (Order: 2.Tee -> 3.SweatShirt -> 4.TrackJacket -> 5.StadiumJacket -> 6.AcrylicKeychain -> 7.Sticker) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- 2. T-Shirt -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-stone-800/90 hover:border-gold/40 transition flex flex-col">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-Tee.jpg', 'T-SHIRT — ¥5,850')" class="relative block w-full aspect-[4/5] bg-[#0B0B0C] overflow-hidden group cursor-zoom-in">
+                <img src="./BLACKLIST-COLLECTION-Tee.jpg" alt="T-SHIRT" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-gold/40 text-goldLight text-xs font-semibold">¥5,850</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> サイズ表を見る
+                </span>
+              </button>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">TOPS</div>
+                  <h4 class="font-cinzel text-base font-semibold text-stone-100 mt-0.5">T-SHIRT</h4>
+                  <p class="text-xs text-stone-400 mt-1.5">Premium Cotton Blend / Size: S〜XXXL</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Sweat Shirt -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-stone-800/90 hover:border-gold/40 transition flex flex-col">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-SWEATSHIRT.jpg', 'SWEAT SHIRT — ¥7,830')" class="relative block w-full aspect-[4/5] bg-[#0B0B0C] overflow-hidden group cursor-zoom-in">
+                <img src="./BLACKLIST-COLLECTION-SWEATSHIRT.jpg" alt="SWEAT SHIRT" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-gold/40 text-goldLight text-xs font-semibold">¥7,830</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> サイズ表を見る
+                </span>
+              </button>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">TOPS</div>
+                  <h4 class="font-cinzel text-base font-semibold text-stone-100 mt-0.5">SWEAT SHIRT</h4>
+                  <p class="text-xs text-stone-400 mt-1.5">Premium Cotton Blend / Size: S〜XXL</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Track Jacket -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-stone-800/90 hover:border-gold/40 transition flex flex-col">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-TRACKJACKET.jpg', 'TRACK JACKET — ¥10,570')" class="relative block w-full aspect-[4/5] bg-[#0B0B0C] overflow-hidden group cursor-zoom-in">
+                <img src="./BLACKLIST-COLLECTION-TRACKJACKET.jpg" alt="TRACK JACKET" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-gold/40 text-goldLight text-xs font-semibold">¥10,570</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> サイズ表を見る
+                </span>
+              </button>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">OUTERWEAR</div>
+                  <h4 class="font-cinzel text-base font-semibold text-stone-100 mt-0.5">TRACK JACKET</h4>
+                  <p class="text-xs text-stone-400 mt-1.5">Premium Polyester Blend / Size: S〜XXL</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Stadium Jacket -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-stone-800/90 hover:border-gold/40 transition flex flex-col">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-STADIUMJACKET.jpg', 'STADIUM JACKET — ¥13,640')" class="relative block w-full aspect-[4/5] bg-[#0B0B0C] overflow-hidden group cursor-zoom-in">
+                <img src="./BLACKLIST-COLLECTION-STADIUMJACKET.jpg" alt="STADIUM JACKET" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-gold/40 text-goldLight text-xs font-semibold">¥13,640</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> サイズ表を見る
+                </span>
+              </button>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">OUTERWEAR</div>
+                  <h4 class="font-cinzel text-base font-semibold text-stone-100 mt-0.5">STADIUM JACKET</h4>
+                  <p class="text-xs text-stone-400 mt-1.5">Premium Polyester Blend / Size: XS〜XXL</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Acrylic Keychain -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-stone-800/90 hover:border-gold/40 transition flex flex-col">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-ACRYLICKEYCHAIN.jpg', 'ACRYLIC KEYCHAIN — ¥780 / ¥850 / ¥1,400')" class="relative block w-full aspect-[4/5] bg-[#0B0B0C] overflow-hidden group cursor-zoom-in">
+                <img src="./BLACKLIST-COLLECTION-ACRYLICKEYCHAIN.jpg" alt="ACRYLIC KEYCHAIN" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-gold/40 text-goldLight text-xs font-semibold">¥780〜</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> 詳細を見る
+                </span>
+              </button>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">GOODS</div>
+                  <h4 class="font-cinzel text-base font-semibold text-stone-100 mt-0.5">ACRYLIC KEYCHAIN</h4>
+                  <p class="text-xs text-stone-400 mt-1.5">40mm(¥780) / 60mm(¥850) / 20×70mm(¥1,400)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Sticker -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-stone-800/90 hover:border-gold/40 transition flex flex-col">
+              <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-STICKER.jpg', 'BLACKLIST STICKER — ¥1,500')" class="relative block w-full aspect-[4/5] bg-[#0B0B0C] overflow-hidden group cursor-zoom-in">
+                <img src="./BLACKLIST-COLLECTION-STICKER.jpg" alt="BLACKLIST STICKER" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-gold/40 text-goldLight text-xs font-semibold">¥1,500</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> 詳細を見る
+                </span>
+              </button>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">GOODS</div>
+                  <h4 class="font-cinzel text-base font-semibold text-stone-100 mt-0.5">STICKER</h4>
+                  <p class="text-xs text-stone-400 mt-1.5">W200×H20mm / Black・Matte Gray・Matte Silver</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. AI Model Lookbook Wide Card -->
+          <div class="glass-panel rounded-2xl p-4 sm:p-6 border border-stone-800/90 mt-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[10px] tracking-[0.18em] text-goldMuted uppercase">LOOKBOOK (AI IMAGE)</span>
+                <h4 class="text-sm sm:text-base font-semibold text-stone-100">TRACK JACKET &amp; T-SHIRT 着用イメージ</h4>
+              </div>
+              <span class="text-[11px] text-stone-400">※AI生成のため実物とデザインバランスが異なります</span>
+            </div>
+            <button type="button" onclick="openLightbox('./BLACKLIST-COLLECTION-MODEL.jpg', 'LOOKBOOK — TRACK JACKET & T-SHIRT (AI生成イメージ)')" class="block w-full rounded-xl overflow-hidden border border-stone-800 bg-black group cursor-zoom-in relative">
+              <img src="./BLACKLIST-COLLECTION-MODEL.jpg" alt="BLACKLIST COLLECTION MODEL LOOKBOOK" class="w-full h-auto object-cover group-hover:scale-[1.01] transition duration-300" />
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/75 border border-stone-700 text-[10px] text-stone-300 flex items-center gap-1">
+                <i data-lucide="zoom-in" class="w-3 h-3 text-gold"></i> 拡大表示
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TEAM ROADMAP ==================== -->
+    <section id="topics-section" class="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-16">
+      <div class="mb-6">
+        <span class="text-[10px] tracking-[0.22em] text-gold uppercase">TEAM ROADMAP</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-stone-100 mt-1">トピック・今後の拡張予定</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-panel rounded-2xl p-5 border border-stone-800/90">
+          <div class="flex items-center gap-2 text-[10px] tracking-[0.16em] text-gold uppercase mb-3">
+            <i data-lucide="plane" class="w-3.5 h-3.5"></i> LA CHAPTER · OLD LOGO EDITION
+          </div>
+          <div class="rounded-xl bg-[#070708] border border-stone-800 p-5 text-center mb-4">
+            <div class="font-cinzel text-sm tracking-[0.28em] text-white font-semibold">BLACKLIST</div>
+            <div class="h-px bg-stone-600 my-2"></div>
+            <div class="text-[9px] tracking-[0.26em] text-stone-400">LEXUS OWNERS TEAM</div>
+          </div>
+          <h3 class="text-sm font-semibold text-stone-100 mb-1.5">ロサンゼルス支部 開設予定</h3>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            LA支部では白文字の旧ロゴを使用予定。世界地図も日本と北米西海岸をつなぐ構図へアップデート済みです。
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 border border-stone-800/90">
+          <div class="flex items-center gap-2 text-[10px] tracking-[0.16em] text-gold uppercase mb-3">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i> OWNER GALLERY
+          </div>
+          <h3 class="text-sm font-semibold text-stone-100 mb-1.5">愛車フォト（Member Pass限定）</h3>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            各メンバーのお気に入り写真を順次追加予定。メンバー自身で写真をアップロード・更新できる機能も拡張可能です。
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 border border-stone-800/90">
+          <div class="flex items-center gap-2 text-[10px] tracking-[0.16em] text-gold uppercase mb-3">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i> 2-GATE ACCESS
+          </div>
+          <h3 class="text-sm font-semibold text-stone-100 mb-1.5">公開範囲のコントロール</h3>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            Guest Passでは拠点・車種・ニックネーム・Instagramリンクを公開し、限定グッズ・限定コレクションはMember Passで保護しています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-stone-800/80 py-8 text-center">
+      <div class="font-cinzel text-xs tracking-[0.25em] text-stone-400">BLACKLIST — LEXUS OWNERS TEAM</div>
+      <div class="text-[11px] text-stone-600 mt-1">JAPAN CHAPTERS · Member Pass / Guest Pass Edition</div>
+    </footer>
+  </div>
+
+  <!-- ==================== UNLOCK MODAL ==================== -->
+  <div id="unlock-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md glass-panel rounded-2xl p-6 border border-gold/30 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2 text-goldLight font-semibold text-sm">
+          <i data-lucide="key-round" class="w-4 h-4"></i> Member Pass 認証
+        </div>
+        <button id="close-unlock-modal" type="button" class="text-stone-400 hover:text-stone-100 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <p class="text-xs text-[#9c978d] mb-4 leading-relaxed">
-        合言葉を入力すると、メンバー限定グッズ詳細や限定コンテンツが解除されます。
+      <p class="text-xs text-stone-400 mb-4 leading-relaxed">
+        合言葉を入力すると、メンバー限定グッズと BLACKLIST COLLECTION カタログがすべて表示されます。
       </p>
       <form id="modal-unlock-form" class="space-y-3">
-        <input
-          id="modal-passphrase"
-          type="password"
-          autocomplete="off"
-          placeholder="合言葉を入力"
-          class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b0b0d] border border-[#d4b475]/30 text-base sm:text-sm text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]"
-        />
+        <input id="modal-passphrase" type="password" placeholder="合言葉を入力" autocomplete="off"
+          class="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0C] border border-stone-700 focus:border-gold focus:outline-none text-sm text-stone-100" />
         <p id="modal-error" class="hidden text-xs text-rose-400">合言葉が正しくありません。</p>
-        <button type="submit" class="w-full py-3 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#e2c68b] transition cursor-pointer">
-          認証して解除する
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-gold hover:bg-goldLight text-obsidian font-semibold text-xs tracking-[0.15em] transition cursor-pointer">
+          解除する
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-30 bg-[#0a0a0c]/85 backdrop-blur-md border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-        <svg viewBox="0 0 64 72" class="w-8 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 3L58 13V34C58 50.5 46.8 63.2 32 69C17.2 63.2 6 50.5 6 34V13L32 3Z" stroke="#605243" stroke-width="2.6" fill="#0d0c0b"/>
-          <path d="M32 7.5L53.5 16V34C53.5 48 44 59 32 64.2C20 59 10.5 48 10.5 34V16L32 7.5Z" stroke="#605243" stroke-width="1.2"/>
-          <text x="27" y="40" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">B</text>
-          <text x="37" y="48" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">L</text>
-        </svg>
-        <div>
-          <div class="text-sm sm:text-base font-bold tracking-[0.24em] text-[#8d7963]">BLACKLIST</div>
-          <div class="text-[9px] tracking-[0.26em] text-[#9c978d] uppercase hidden sm:block">Lexus Owners Team</div>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-xs tracking-wider text-[#cfc9bd]">
-        <a href="#chapters-section" class="hover:text-[#d4b475] transition">JAPAN CHAPTERS</a>
-        <a href="#goods-section" class="hover:text-[#d4b475] transition">限定グッズ</a>
-        <a href="#topics-section" class="hover:text-[#d4b475] transition">トピック</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/10 bg-white/5 text-[#cfc9bd]">
-          <i data-lucide="globe" class="w-3 h-3 text-[#d4b475]"></i>
-          <span>Guest Pass</span>
-        </span>
-        <button id="switch-pass-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[#d4b475]/45 text-[#d4b475] text-[11px] font-medium tracking-wider hover:bg-[#d4b475]/10 transition cursor-pointer">
-          Member Passへ
+  <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md">
+    <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col items-center">
+      <div class="w-full flex items-center justify-between mb-2.5 px-1">
+        <span id="lightbox-caption" class="text-xs sm:text-sm font-medium text-goldLight tracking-wider"></span>
+        <button id="close-lightbox" type="button" class="p-1.5 rounded-lg bg-stone-900 border border-stone-700 text-stone-300 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-    </div>
-  </header>
-
-  <!-- Hero Section with Pacific-Centered World Map -->
-  <section id="top" class="relative overflow-hidden border-b border-white/5">
-    <div class="absolute inset-0 pointer-events-none select-none opacity-45">
-      <svg id="hero-world-map" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice"></svg>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0c]/75 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-[#0a0a0c]/60"></div>
-    </div>
-
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-      <div class="max-w-2xl">
-        <div class="inline-flex flex-wrap items-center gap-2 mb-4">
-          <span class="px-2.5 py-1 rounded-full bg-[#605243]/25 border border-[#605243]/60 text-[10px] tracking-[0.2em] uppercase text-[#c7b39b]">
-            Lexus Owners Team
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] tracking-[0.16em] uppercase text-[#b5afa4]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#d4b475]"></span>
-            LA Chapter Coming Soon
-          </span>
-        </div>
-
-        <h1 class="font-serif-luxury text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.14em] gold-gradient-text leading-tight">
-          JAPAN CHAPTERS
-        </h1>
-        <p class="mt-3 text-sm text-[#9c978d] max-w-xl leading-relaxed">
-          日本全国に広がる BLACKLIST オーナーズ拠点。各都道府県のチャプターと在籍車両ラインナップを確認できます。
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-5 sm:gap-8">
-          <div class="flex items-baseline gap-2">
-            <span class="text-2xl sm:text-3xl font-semibold text-[#d4b475] font-serif-luxury">27</span>
-            <span class="text-xs tracking-[0.16em] uppercase text-[#9c978d]">Vehicles</span>
-          </div>
-          <div class="h-6 w-px bg-white/10"></div>
-          <div class="flex items-baseline gap-2">
-            <span class="text-2xl sm:text-3xl font-semibold text-[#d4b475] font-serif-luxury">19</span>
-            <span class="text-xs tracking-[0.16em] uppercase text-[#9c978d]">Prefectures</span>
-          </div>
-          <div class="h-6 w-px bg-white/10"></div>
-          <div class="flex items-baseline gap-2">
-            <span class="text-lg sm:text-xl font-semibold text-[#cfc9bd] font-serif-luxury">+ LA</span>
-            <span class="text-xs tracking-[0.14em] uppercase text-[#7a756c]">Next Branch</span>
-          </div>
-        </div>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="#chapters-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-semibold tracking-wider hover:bg-[#e2c68b] transition">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-            拠点マップを見る
-          </a>
-          <a href="#goods-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-[#e6e0d4] text-xs font-medium tracking-wider hover:border-[#d4b475]/50 transition">
-            <i data-lucide="award" class="w-3.5 h-3.5 text-[#d4b475]"></i>
-            メンバー限定グッズ
-          </a>
-        </div>
+      <div class="w-full overflow-auto rounded-xl border border-stone-800 bg-[#0B0B0C] flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[82vh] object-contain" />
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Main Chapters Map + Directory Section -->
-  <main id="chapters-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-12 sm:space-y-14">
-
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-7 rounded-2xl bg-[#121215] gold-border-subtle overflow-hidden">
-        <div class="px-4 sm:px-5 py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-xs font-semibold tracking-[0.2em] uppercase text-[#d4b475]">Japan Network</h2>
-            <p class="text-xs text-[#9c978d] mt-0.5">ピンまたは都道府県をタップして詳細を表示</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="map-loading-badge" class="text-[11px] text-[#9c978d]">地図読込中...</span>
-            <button id="reset-map-btn" type="button" class="px-2.5 py-1 rounded border border-white/10 text-[11px] text-[#cfc9bd] hover:border-[#d4b475]/50 hover:text-[#d4b475] transition cursor-pointer">
-              全体表示
-            </button>
-          </div>
-        </div>
-
-        <div class="relative bg-[#0c0c0e] aspect-[4/3] sm:aspect-[16/12] w-full overflow-hidden">
-          <svg id="japan-map-svg" class="w-full h-full touch-pan-y"></svg>
-          <div id="map-tooltip" class="hidden pointer-events-none absolute z-20 px-3 py-1.5 rounded-lg bg-[#17171b]/95 border border-[#d4b475]/50 text-xs text-[#f3efe6] shadow-lg backdrop-blur-sm"></div>
-        </div>
-
-        <div class="px-4 sm:px-5 py-3 bg-[#101013] border-t border-white/5 text-[11px] text-[#7a756c] leading-relaxed">
-          ピンは都道府県庁の位置を使用。地図データ: Natural Earth / 地球地図日本 (Data of Japan)
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 rounded-2xl bg-[#121215] gold-border-subtle overflow-hidden flex flex-col">
-        <div class="px-4 sm:px-5 py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-semibold tracking-wider text-[#f3efe6] font-serif-luxury">CHAPTER ROSTER</h2>
-            <p class="text-[11px] text-[#9c978d]">選択中の拠点メンバー・車両</p>
-          </div>
-          <div class="relative">
-            <label for="pref-select" class="sr-only">都道府県を選択</label>
-            <select id="pref-select" class="appearance-none pl-3.5 pr-9 py-2 rounded-lg bg-[#0b0b0d] border border-[#d4b475]/40 text-xs font-medium text-[#f3efe6] focus:outline-none focus:border-[#d4b475] cursor-pointer"></select>
-            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-[#d4b475] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
-          </div>
-        </div>
-
-        <div class="px-4 sm:px-5 pt-4">
-          <div class="relative">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-[#7a756c] absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input
-              id="roster-search"
-              type="text"
-              placeholder="メンバー・車種・カラーで検索 (例: RIKI, LC500h)"
-              class="w-full pl-8 pr-8 py-2 rounded-lg bg-[#0b0b0d] border border-white/10 text-base sm:text-xs text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]/60"
-            />
-            <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7a756c] hover:text-white cursor-pointer">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="p-4 sm:p-5 flex-1">
-          <div class="flex items-baseline justify-between mb-3">
-            <h3 id="selected-pref-title" class="text-2xl font-serif-luxury font-semibold text-[#f3efe6]">愛媛</h3>
-            <span id="selected-pref-count" class="text-xs font-medium tracking-wider text-[#d4b475]">4 台</span>
-          </div>
-
-          <div id="member-list" class="divide-y divide-white/5 max-h-[340px] overflow-y-auto custom-scrollbar pr-1"></div>
-        </div>
-
-        <div class="px-4 sm:px-5 py-4 bg-[#0f0f12] border-t border-white/5">
-          <div class="text-[10px] tracking-[0.18em] uppercase text-[#7a756c] mb-2.5">All 19 Chapters</div>
-          <div id="pref-pills" class="flex flex-wrap gap-1.5"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Member Exclusive Goods Section -->
-    <section id="goods-section" class="scroll-mt-20">
-      <div class="flex items-baseline justify-between mb-5">
-        <div>
-          <span class="text-[10px] tracking-[0.24em] uppercase text-[#d4b475]">Member Exclusive</span>
-          <h2 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f3efe6] mt-0.5">メンバー限定グッズ</h2>
-        </div>
-      </div>
-
-      <div id="goods-locked-view" class="hidden rounded-2xl bg-[#121215] gold-border-subtle p-8 sm:p-10 text-center">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#d4b475]/10 border border-[#d4b475]/30 mb-4">
-          <i data-lucide="lock" class="w-5 h-5 text-[#d4b475]"></i>
-        </div>
-        <h3 class="text-lg font-semibold text-[#f3efe6]">Member Pass 限定コンテンツ</h3>
-        <p class="mt-2 text-xs sm:text-sm text-[#9c978d] max-w-md mx-auto leading-relaxed">
-          メンバー限定グッズ（BLACKLIST ライセンスプレート）の仕様・価格・注文方法は、Member Pass で合言葉を入力すると閲覧できます。
-        </p>
-        <button id="goods-unlock-btn" type="button" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-bold tracking-wider uppercase hover:bg-[#e2c68b] transition cursor-pointer">
-          <i data-lucide="key-round" class="w-4 h-4"></i>
-          Member Pass で解除する
-        </button>
-      </div>
-
-      <div id="goods-unlocked-view" class="rounded-2xl bg-[#121215] gold-border-subtle overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-6 relative bg-[#0c0c0e] flex items-center justify-center min-h-[240px]">
-          <img
-            id="license-plate-img"
-            src="./license-plate.jpg"
-            alt="BLACKLIST ライセンスプレート"
-            class="w-full h-full object-cover max-h-[420px]"
-          />
-          <div id="license-plate-fallback" class="hidden w-full h-full min-h-[260px] p-8 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#1d1d21_0%,#0c0c0e_100%)]">
-            <div class="w-full max-w-sm aspect-[2/1] rounded-xl bg-[#111113] border border-[#2a2824] shadow-2xl flex items-center justify-center gap-5 px-6 relative">
-              <div class="absolute top-3 left-14 w-3 h-3 rounded-full bg-[#070708] border border-[#322f2a]"></div>
-              <div class="absolute top-3 right-14 w-3 h-3 rounded-full bg-[#070708] border border-[#322f2a]"></div>
-              <span class="text-lg sm:text-xl font-bold tracking-[0.28em] text-[#9b8368]">BLACKLIST</span>
-            </div>
-          </div>
-
-          <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0a0a0c]/85 border border-[#d4b475]/40 text-[11px] font-medium text-[#d4b475] backdrop-blur-sm">
-            申込締切：2026年12月16日（水）24:00
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div>
-            <div class="text-[11px] tracking-[0.2em] uppercase text-[#d4b475] mb-1">Brand New Item</div>
-            <h3 class="text-xl sm:text-2xl font-semibold text-[#f3efe6]">BLACKLIST ライセンスプレート</h3>
-            <p class="mt-3 text-sm text-[#b5afa4] leading-relaxed">
-              マットブラックに、マットシャンパンゴールドのシルク印刷。前後2枚セットで、リアは封印部分をカット済みです。フロント・リアの単品購入もできます。
-            </p>
-
-            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-3.5 rounded-xl bg-[#17171b] border border-white/5">
-                <div class="text-[11px] text-[#9c978d]">前後2枚セット</div>
-                <div class="mt-1 text-lg font-semibold text-[#d4b475]">約 4,000円</div>
-                <div class="text-[11px] text-[#7a756c] mt-0.5">10人注文時の目安（上限 6,000円）</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-[#17171b] border border-white/5">
-                <div class="text-[11px] text-[#9c978d]">専用マグネット</div>
-                <div class="mt-1 text-lg font-semibold text-[#f3efe6]">1,275円</div>
-                <div class="text-[11px] text-[#7a756c] mt-0.5">旧マグネットプレートの流用可</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#17171b] border border-[#d4b475]/20 space-y-2">
-            <div class="flex items-center gap-2 text-xs font-semibold text-[#d4b475]">
-              <i data-lucide="message-square" class="w-4 h-4"></i>
-              <span>注文方法（LINE ノート）</span>
-            </div>
-            <p class="text-xs text-[#b5afa4] leading-relaxed">
-              LINEのBLACKLISTグループ内ノート「<span class="text-[#f3efe6] font-medium">BRAND NEW "License plate"</span>」（投稿者：RIKI）のコメント欄に、希望するセット／単品とマグネットの要・不要を記入してください。
-            </p>
-            <p class="text-[11px] text-[#7a756c]">
-              遠方の方はレターパック郵送対応。支払い方法は締切後に案内（商品到着後払い可）。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Member Topics & Future Expansion Section -->
-    <section id="topics-section" class="scroll-mt-20">
-      <div class="mb-5">
-        <span class="text-[10px] tracking-[0.24em] uppercase text-[#d4b475]">Team Roadmap</span>
-        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f3efe6] mt-0.5">トピック・今後の拡張予定</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-xl bg-[#121215] gold-border-subtle p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 text-[#d4b475] text-xs font-semibold tracking-wider uppercase mb-3">
-              <i data-lucide="plane" class="w-4 h-4"></i>
-              <span>LA Chapter · Old Logo Edition</span>
-            </div>
-            <div class="p-3.5 rounded-lg bg-[#070709] border border-white/10 text-center mb-3">
-              <div class="text-sm font-bold tracking-[0.28em] text-white">BLACKLIST</div>
-              <div class="h-px bg-white/80 my-1.5 mx-2"></div>
-              <div class="text-[9px] tracking-[0.24em] text-white/90">LEXUS OWNERS TEAM</div>
-            </div>
-            <h3 class="text-sm font-semibold text-[#f3efe6]">ロサンゼルス支部 開設予定</h3>
-            <p class="mt-1.5 text-xs text-[#9c978d] leading-relaxed">
-              LA支部では白文字の旧ロゴを使用予定。世界地図も日本と北米西海岸をつなぐ構図へアップデート済みです。
-            </p>
-          </div>
-        </div>
-
-        <div class="rounded-xl bg-[#121215] gold-border-subtle p-5">
-          <div class="flex items-center gap-2 text-[#d4b475] text-xs font-semibold tracking-wider uppercase mb-2">
-            <i data-lucide="camera" class="w-4 h-4"></i>
-            <span>Owner Gallery</span>
-          </div>
-          <h3 class="text-sm font-semibold text-[#f3efe6]">愛車フォト（Member Pass限定）</h3>
-          <p class="mt-2 text-xs text-[#9c978d] leading-relaxed">
-            各メンバーのお気に入り写真を順次追加予定。メンバー自身で写真をアップロード・更新できる機能も拡張可能です。
-          </p>
-        </div>
-
-        <div class="rounded-xl bg-[#121215] gold-border-subtle p-5">
-          <div class="flex items-center gap-2 text-[#d4b475] text-xs font-semibold tracking-wider uppercase mb-2">
-            <i data-lucide="shield" class="w-4 h-4"></i>
-            <span>2-Gate Access</span>
-          </div>
-          <h3 class="text-sm font-semibold text-[#f3efe6]">公開範囲のコントロール</h3>
-          <p class="mt-2 text-xs text-[#9c978d] leading-relaxed">
-            Guest Passでは拠点・メンバー・Instagramを公開し、限定グッズや内部トピックはMember Passで保護しています。
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-white/5 py-8 mt-10 text-center text-xs text-[#7a756c]">
-    <p class="tracking-[0.2em] text-[#8d7963] uppercase">BLACKLIST — LEXUS OWNERS TEAM</p>
-    <p class="mt-1">JAPAN CHAPTERS · Member Pass / Guest Pass Edition</p>
-  </footer>
-
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-stone-900 border border-gold/40 text-xs text-goldLight shadow-xl"></div>
 
   <script>
-    (() => {
-      const PASSPHRASE = 'BLACKLIST';
+    (function () {
+      const PASS_SECRET = 'BLACKLIST';
 
-      const CHAPTERS_DATA = [
-        { pref: '北海道', coords: [141.3469, 43.0643], members: [{ name: 'JUNICHI', igUrl: 'https://www.instagram.com/junichiuemura/', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' }] },
-        { pref: '宮城', coords: [140.8721, 38.2686], members: [{ name: 'レイヤ', igUrl: 'https://www.instagram.com/reiya_photographer/', ig: true, model: 'LC500h', grade: '', color: 'Red' }] },
-        { pref: '群馬', coords: [139.0605, 36.3907], members: [{ name: 'CHIKA', igUrl: 'https://www.instagram.com/chika_chika_1129/', ig: true, model: 'RX450h', grade: 'version L', color: 'Silver' }] },
-        { pref: '埼玉', coords: [139.6490, 35.8570], members: [{ name: 'KAZUMA', igUrl: 'https://www.instagram.com/kzxx_8800/', ig: true, model: 'NX300h', grade: 'version L', color: 'White' }] },
-        { pref: '山梨', coords: [138.5685, 35.6641], members: [{ name: 'GURI', role: 'Manager', igUrl: 'https://www.instagram.com/griokougen2525/', ig: true, model: 'RX350', grade: 'F SPORT', color: 'White' }] },
-        { pref: '静岡', coords: [138.3831, 34.9769], members: [{ name: 'たくや', igUrl: '', ig: false, model: 'RX450h', grade: 'version L', color: 'Black' }] },
-        { pref: '愛知', coords: [136.9066, 35.1802], members: [{ name: 'シズマ', igUrl: '', ig: false, model: 'IS500', grade: 'F SPORT Performance', color: 'Gray' }] },
-        { pref: '三重', coords: [136.5086, 34.7303], members: [{ name: 'HARU', igUrl: '', ig: false, model: 'IS300h', grade: 'F SPORT', color: 'White' }] },
-        { pref: '滋賀', coords: [135.8686, 35.0045], members: [{ name: 'ちひろ', igUrl: 'https://www.instagram.com/_wisdom_dr_/', ig: true, model: 'NX300', grade: 'Spice & Chic', color: 'Black' }] },
-        { pref: '大阪', coords: [135.5200, 34.6863], members: [{ name: 'ITOKAZU', igUrl: 'https://www.instagram.com/lexus_life33/', ig: true, model: 'RX450h', grade: 'version L', color: 'White' }] },
-        { pref: '兵庫', coords: [135.1831, 34.6913], members: [{ name: 'かっちゃん', igUrl: 'https://www.instagram.com/rc_katsu1001/', ig: true, model: 'RC300h', grade: 'F SPORT', color: 'White' }] },
-        { pref: '奈良', coords: [135.8329, 34.6853], members: [{ name: 'ずーやん', igUrl: 'https://www.instagram.com/lexus200yan/', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' }] },
-        { pref: '和歌山', coords: [135.1675, 34.2261], members: [
-          { name: '悠人', igUrl: '', ig: false, model: 'NX350h', grade: 'F SPORT', color: 'Black' },
-          { name: 'まや', igUrl: 'https://www.instagram.com/maya_8612/', ig: true, model: 'GS250', grade: 'F SPORT', color: 'Black' }
-        ]},
-        { pref: '島根', coords: [133.0505, 35.4723], members: [{ name: '龍翔', igUrl: 'https://www.instagram.com/is_88_ry/', ig: true, model: 'IS300', grade: 'F SPORT', color: 'White' }] },
-        { pref: '広島', coords: [132.4596, 34.3966], members: [
-          { name: 'RYO', role: 'Manager', igUrl: '', ig: false, model: 'RX500h', grade: 'F SPORT Performance', color: 'Black' },
-          { name: 'ハセ', igUrl: 'https://www.instagram.com/tattatar_1005/', ig: true, model: 'IS500', grade: 'F SPORT Performance', color: 'White' }
-        ]},
-        { pref: '香川', coords: [134.0433, 34.3401], members: [
-          { name: 'はるぼむ', igUrl: 'https://www.instagram.com/haruki_rxpomeil/', ig: true, model: 'RX300', grade: 'version L', color: 'White' },
-          { name: 'こーた', igUrl: '', ig: false, model: 'RX300', grade: 'version L', color: 'Black' }
-        ]},
-        { pref: '愛媛', coords: [132.7657, 33.8416], members: [
-          { name: 'RIKI', role: 'Leader', igUrl: 'https://www.instagram.com/blacklist.japan/', ig: true, model: 'LC500h', grade: '', color: 'Red' },
-          { name: '雅旨', igUrl: 'https://www.instagram.com/masamune_fxse/', ig: true, model: 'LC500h', grade: '', color: 'White' },
-          { name: 'たいし', role: 'Manager', igUrl: 'https://www.instagram.com/ls500_ver.l/', ig: true, model: 'LS500', grade: 'version L', color: 'Black' },
-          { name: '大輔', igUrl: '', ig: false, model: 'RX300', grade: 'F SPORT', color: 'White' }
-        ]},
-        { pref: '福岡', coords: [130.4180, 33.6064], members: [
-          { name: 'マサヤ', igUrl: '', ig: false, model: 'RX350', grade: 'F SPORT', color: 'White' },
-          { name: 'HIROKI', igUrl: '', ig: false, model: 'IS500', grade: 'F SPORT Performance', color: 'Black/Gray' },
-          { name: 'MISA', igUrl: '', ig: false, model: 'NX300h', grade: 'F SPORT', color: 'White' }
-        ]},
-        { pref: '大分', coords: [131.6126, 33.2382], members: [{ name: 'TRIPLE', igUrl: 'https://www.instagram.com/aka.tpl/', ig: true, model: 'NX250', grade: 'version L', color: 'Khaki' }] }
+      const CHAPTERS = [
+        {
+          pref: '北海道', coords: [141.3469, 43.0643],
+          members: [
+            { name: 'JUNICHI', car: 'RX200t', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/junichiuemura/' }
+          ]
+        },
+        {
+          pref: '宮城', coords: [140.8721, 38.2686],
+          members: [
+            { name: 'レイヤ', car: 'LC500h', grade: '', color: 'Red', dot: '#DC2626', ig: 'https://www.instagram.com/reiya_photographer/' }
+          ]
+        },
+        {
+          pref: '群馬', coords: [139.0605, 36.3907],
+          members: [
+            { name: 'CHIKA', car: 'RX450h', grade: 'version L', color: 'Silver', dot: '#A8A29E', ig: 'https://www.instagram.com/chika_chika_1129/' }
+          ]
+        },
+        {
+          pref: '埼玉', coords: [139.6490, 35.8570],
+          members: [
+            { name: 'KAZUMA', car: 'NX300h', grade: 'version L', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/kzxx_8800/' }
+          ]
+        },
+        {
+          pref: '山梨', coords: [138.5685, 35.6641],
+          members: [
+            { name: 'GURI', role: 'MANAGER', car: 'RX350', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/griokougen2525/' }
+          ]
+        },
+        {
+          pref: '静岡', coords: [138.3831, 34.9769],
+          members: [
+            { name: 'たくや', car: 'RX450h', grade: 'version L', color: 'Black', dot: '#1C1917', ig: '' }
+          ]
+        },
+        {
+          pref: '愛知', coords: [136.9066, 35.1802],
+          members: [
+            { name: 'シズマ', car: 'IS500', grade: 'F SPORT Performance', color: 'Gray', dot: '#78716C', ig: '' }
+          ]
+        },
+        {
+          pref: '三重', coords: [136.5086, 34.7303],
+          members: [
+            { name: 'HARU', car: 'IS300h', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: '' }
+          ]
+        },
+        {
+          pref: '滋賀', coords: [135.8686, 35.0045],
+          members: [
+            { name: 'ちひろ', car: 'NX300', grade: 'Spice & Chic', color: 'Black', dot: '#1C1917', ig: 'https://www.instagram.com/_wisdom_dr_/' }
+          ]
+        },
+        {
+          pref: '大阪', coords: [135.5200, 34.6863],
+          members: [
+            { name: 'ITOKAZU', car: 'RX450h', grade: 'version L', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/lexus_life33/' }
+          ]
+        },
+        {
+          pref: '兵庫', coords: [135.1831, 34.6913],
+          members: [
+            { name: 'かっちゃん', car: 'RC300h', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/rc_katsu1001/' }
+          ]
+        },
+        {
+          pref: '奈良', coords: [135.8329, 34.6853],
+          members: [
+            { name: 'ずーやん', car: 'RX200t', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/lexus200yan/' }
+          ]
+        },
+        {
+          pref: '和歌山', coords: [135.1675, 34.2261],
+          members: [
+            { name: '悠人', car: 'NX350h', grade: 'F SPORT', color: 'Black', dot: '#1C1917', ig: '' },
+            { name: 'まや', car: 'GS250', grade: 'F SPORT', color: 'Black', dot: '#1C1917', ig: 'https://www.instagram.com/maya_8612/' }
+          ]
+        },
+        {
+          pref: '島根', coords: [133.0505, 35.4723],
+          members: [
+            { name: '龍翔', car: 'IS300', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/is_88_ry/' }
+          ]
+        },
+        {
+          pref: '広島', coords: [132.4596, 34.3966],
+          members: [
+            { name: 'RYO', role: 'MANAGER', car: 'RX500h', grade: 'F SPORT Performance', color: 'Black', dot: '#1C1917', ig: '' },
+            { name: 'ハセ', car: 'IS500', grade: 'F SPORT Performance', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/tattatar_1005/' }
+          ]
+        },
+        {
+          pref: '香川', coords: [134.0433, 34.3401],
+          members: [
+            { name: 'はるぼむ', car: 'RX300', grade: 'version L', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/haruki_rxpomeil/' },
+            { name: 'こーた', car: 'RX300', grade: 'version L', color: 'Black', dot: '#1C1917', ig: '' }
+          ]
+        },
+        {
+          pref: '愛媛', coords: [132.7657, 33.8416],
+          members: [
+            { name: 'RIKI', role: 'LEADER', car: 'LC500h', grade: '', color: 'Red', dot: '#DC2626', ig: 'https://www.instagram.com/blacklist.japan/' },
+            { name: '雅旨', car: 'LC500h', grade: '', color: 'White', dot: '#F5F5F4', ig: 'https://www.instagram.com/masamune_fxse/' },
+            { name: 'たいし', role: 'MANAGER', car: 'LS500', grade: 'version L', color: 'Black', dot: '#1C1917', ig: 'https://www.instagram.com/ls500_ver.l/' },
+            { name: '大輔', car: 'RX300', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: '' }
+          ]
+        },
+        {
+          pref: '福岡', coords: [130.4180, 33.6064],
+          members: [
+            { name: 'マサヤ', car: 'RX350', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: '' },
+            { name: 'HIROKI', car: 'IS500', grade: 'F SPORT Performance', color: 'Black/Gray', dot: '#57534E', ig: '' },
+            { name: 'MISA', car: 'NX300h', grade: 'F SPORT', color: 'White', dot: '#F5F5F4', ig: '' }
+          ]
+        },
+        {
+          pref: '大分', coords: [131.6126, 33.2382],
+          members: [
+            { name: 'TRIPLE', car: 'NX250', grade: 'version L', color: 'Khaki', dot: '#6B705C', ig: 'https://www.instagram.com/aka.tpl/' }
+          ]
+        }
       ];
-
-      const COLOR_DOT_MAP = {
-        'White': '#f2efe9',
-        'Black': '#18181b',
-        'Red': '#b93838',
-        'Silver': '#a1a1aa',
-        'Gray': '#6b7280',
-        'Black/Gray': 'linear-gradient(135deg, #18181b 50%, #6b7280 50%)',
-        'Khaki': '#6b6e4e'
-      };
 
       let accessMode = 'guest';
       let selectedPref = '愛媛';
       let searchQuery = '';
-      let mapSvg, mapG, mapZoom;
+      let mapSvg = null;
+      let mapZoom = null;
 
       const el = {
-        gateOverlay: document.getElementById('gate-overlay'),
-        enterGuestBtn: document.getElementById('enter-guest-btn'),
-        memberGateForm: document.getElementById('member-gate-form'),
+        gate: document.getElementById('entrance-gate'),
+        guestEnterBtn: document.getElementById('guest-enter-btn'),
+        gateMemberForm: document.getElementById('gate-member-form'),
         gatePassphrase: document.getElementById('gate-passphrase'),
         gateError: document.getElementById('gate-error'),
+        accessBadge: document.getElementById('access-badge'),
+        headerSwitchBtn: document.getElementById('header-switch-btn'),
+        backToGateBtn: document.getElementById('back-to-gate-btn'),
+        prefSelect: document.getElementById('pref-select'),
+        rosterSearch: document.getElementById('roster-search'),
+        clearSearchBtn: document.getElementById('clear-search-btn'),
+        selectedPrefTitle: document.getElementById('selected-pref-title'),
+        selectedPrefCount: document.getElementById('selected-pref-count'),
+        rosterList: document.getElementById('roster-list'),
+        chapterPills: document.getElementById('chapter-pills'),
+        goodsLockedCard: document.getElementById('goods-locked-card'),
+        memberOnlyContent: document.getElementById('member-only-content'),
+        goodsUnlockBtn: document.getElementById('goods-unlock-btn'),
+        navCollectionLink: document.getElementById('nav-collection-link'),
+        heroCollectionBtn: document.getElementById('hero-collection-btn'),
         unlockModal: document.getElementById('unlock-modal'),
         closeUnlockModal: document.getElementById('close-unlock-modal'),
         modalUnlockForm: document.getElementById('modal-unlock-form'),
         modalPassphrase: document.getElementById('modal-passphrase'),
         modalError: document.getElementById('modal-error'),
-        modeBadge: document.getElementById('mode-badge'),
-        switchPassBtn: document.getElementById('switch-pass-btn'),
-        prefSelect: document.getElementById('pref-select'),
-        prefPills: document.getElementById('pref-pills'),
-        selectedPrefTitle: document.getElementById('selected-pref-title'),
-        selectedPrefCount: document.getElementById('selected-pref-count'),
-        memberList: document.getElementById('member-list'),
-        rosterSearch: document.getElementById('roster-search'),
-        clearSearchBtn: document.getElementById('clear-search-btn'),
-        goodsLockedView: document.getElementById('goods-locked-view'),
-        goodsUnlockedView: document.getElementById('goods-unlocked-view'),
-        goodsUnlockBtn: document.getElementById('goods-unlock-btn'),
-        licensePlateImg: document.getElementById('license-plate-img'),
-        licensePlateFallback: document.getElementById('license-plate-fallback'),
+        lightboxModal: document.getElementById('lightbox-modal'),
+        lightboxImg: document.getElementById('lightbox-img'),
+        lightboxCaption: document.getElementById('lightbox-caption'),
+        closeLightbox: document.getElementById('close-lightbox'),
         resetMapBtn: document.getElementById('reset-map-btn'),
-        mapLoadingBadge: document.getElementById('map-loading-badge'),
-        mapTooltip: document.getElementById('map-tooltip'),
-        toastContainer: document.getElementById('toast-container')
+        toast: document.getElementById('toast'),
       };
 
-      el.licensePlateImg.addEventListener('error', () => {
-        el.licensePlateImg.classList.add('hidden');
-        el.licensePlateFallback.classList.remove('hidden');
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.toast.classList.add('hidden'), 2600);
+      }
+
+      window.openLightbox = function (src, caption) {
+        el.lightboxImg.src = src;
+        el.lightboxImg.alt = caption || '';
+        el.lightboxCaption.textContent = caption || '';
+        el.lightboxModal.classList.remove('hidden');
+      };
+
+      function closeLightbox() {
+        el.lightboxModal.classList.add('hidden');
+        el.lightboxImg.src = '';
+      }
+
+      el.closeLightbox.addEventListener('click', closeLightbox);
+      el.lightboxModal.addEventListener('click', (e) => {
+        if (e.target === el.lightboxModal) closeLightbox();
       });
-
-      function showToast(message) {
-        const toast = document.createElement('div');
-        toast.className = 'toast-enter px-4 py-2.5 rounded-lg bg-[#17171b] border border-[#d4b475]/50 text-xs text-[#f3efe6] shadow-xl flex items-center gap-2';
-        toast.textContent = message;
-        el.toastContainer.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => toast.remove(), 260);
-        }, 2800);
-      }
-
-      function normalizePrefName(namJa) {
-        if (!namJa) return '';
-        if (namJa === '北海道') return '北海道';
-        return namJa.replace(/[都府県]$/, '');
-      }
 
       function setAccessMode(mode) {
         accessMode = mode;
         const isMember = mode === 'member';
+
         if (isMember) {
-          el.modeBadge.innerHTML = '<i data-lucide="shield-check" class="w-3 h-3 text-[#d4b475]"></i><span>Member Pass</span>';
-          el.modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-[#d4b475]/45 bg-[#d4b475]/15 text-[#d4b475]';
-          el.switchPassBtn.textContent = 'ゲートへ戻る';
-          el.goodsLockedView.classList.add('hidden');
-          el.goodsUnlockedView.classList.remove('hidden');
+          el.accessBadge.innerHTML = '<i data-lucide="shield-check" class="w-3 h-3 text-gold"></i> Member Pass';
+          el.accessBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-gold/15 border border-gold/40 text-goldLight';
+          el.headerSwitchBtn.textContent = 'Guest Passへ';
+          el.goodsLockedCard.classList.add('hidden');
+          el.memberOnlyContent.classList.remove('hidden');
+          el.navCollectionLink.classList.remove('hidden');
+          el.heroCollectionBtn.classList.remove('hidden');
         } else {
-          el.modeBadge.innerHTML = '<i data-lucide="globe" class="w-3 h-3 text-[#d4b475]"></i><span>Guest Pass</span>';
-          el.modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/10 bg-white/5 text-[#cfc9bd]';
-          el.switchPassBtn.textContent = 'Member Passへ';
-          el.goodsLockedView.classList.remove('hidden');
-          el.goodsUnlockedView.classList.add('hidden');
+          el.accessBadge.innerHTML = '<i data-lucide="globe" class="w-3 h-3 text-stone-400"></i> Guest Pass';
+          el.accessBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-900 border border-stone-700 text-stone-300';
+          el.headerSwitchBtn.textContent = 'Member Passへ';
+          el.goodsLockedCard.classList.remove('hidden');
+          el.memberOnlyContent.classList.add('hidden');
+          el.navCollectionLink.classList.add('hidden');
+          el.heroCollectionBtn.classList.add('hidden');
         }
+
         renderRoster();
         if (window.lucide) window.lucide.createIcons();
       }
 
       function populateControls() {
-        el.prefSelect.innerHTML = '';
-        CHAPTERS_DATA.forEach((ch) => {
-          const opt = document.createElement('option');
-          opt.value = ch.pref;
-          opt.textContent = `${ch.pref} · ${ch.members.length}台`;
-          if (ch.pref === selectedPref) opt.selected = true;
-          el.prefSelect.appendChild(opt);
-        });
-        renderPrefPills();
-      }
+        el.prefSelect.innerHTML = CHAPTERS.map(c =>
+          `<option value="${c.pref}" ${c.pref === selectedPref ? 'selected' : ''}>${c.pref}・${c.members.length}台</option>`
+        ).join('');
 
-      function renderPrefPills() {
-        el.prefPills.innerHTML = '';
-        CHAPTERS_DATA.forEach((ch) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const isActive = ch.pref === selectedPref;
-          btn.className = isActive
-            ? 'px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#d4b475]/20 border border-[#d4b475] text-[#f3efe6] transition cursor-pointer'
-            : 'px-2.5 py-1.5 rounded-md text-xs bg-[#17171b] border border-white/10 text-[#9c978d] hover:border-[#d4b475]/45 hover:text-[#f3efe6] transition cursor-pointer';
-          btn.textContent = ch.pref;
-          btn.addEventListener('click', () => selectPrefecture(ch.pref));
-          el.prefPills.appendChild(btn);
+        el.chapterPills.innerHTML = CHAPTERS.map(c => {
+          const active = c.pref === selectedPref && !searchQuery;
+          return `<button type="button" data-pref="${c.pref}" class="chapter-pill px-2.5 py-1 rounded-md text-xs border transition cursor-pointer ${
+            active
+              ? 'bg-gold/20 border-gold text-goldLight font-medium'
+              : 'bg-[#0B0B0C] border-stone-800 text-stone-400 hover:border-stone-600 hover:text-stone-200'
+          }">${c.pref}</button>`;
+        }).join('');
+
+        document.querySelectorAll('.chapter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            searchQuery = '';
+            el.rosterSearch.value = '';
+            el.clearSearchBtn.classList.add('hidden');
+            selectPrefecture(btn.dataset.pref);
+          });
         });
       }
 
       function selectPrefecture(pref) {
         selectedPref = pref;
         el.prefSelect.value = pref;
-        renderPrefPills();
+        populateControls();
         renderRoster();
-        updateMapHighlight();
+        updateMapSelection();
       }
 
       function renderRoster() {
-        const chapter = CHAPTERS_DATA.find((c) => c.pref === selectedPref) || CHAPTERS_DATA[0];
         const q = searchQuery.trim().toLowerCase();
+        let rows = [];
 
         if (q) {
-          const matched = [];
-          CHAPTERS_DATA.forEach((ch) => {
-            ch.members.forEach((m, idx) => {
-              const haystack = `${ch.pref} ${m.name} ${m.model} ${m.grade} ${m.color}`.toLowerCase();
-              if (haystack.includes(q)) {
-                matched.push({ ...m, pref: ch.pref, idx });
-              }
+          CHAPTERS.forEach(ch => {
+            ch.members.forEach(m => {
+              const hay = `${ch.pref} ${m.name} ${m.role || ''} ${m.car} ${m.grade} ${m.color}`.toLowerCase();
+              if (hay.includes(q)) rows.push({ ...m, pref: ch.pref });
             });
           });
-          el.selectedPrefTitle.textContent = '検索結果';
-          el.selectedPrefCount.textContent = `${matched.length} 台`;
-          renderMemberRows(matched, true);
+          el.selectedPrefTitle.textContent = `検索結果: "${searchQuery.trim()}"`;
+          el.selectedPrefCount.textContent = `${rows.length} 台`;
+        } else {
+          const ch = CHAPTERS.find(c => c.pref === selectedPref) || CHAPTERS[0];
+          rows = ch.members.map(m => ({ ...m, pref: ch.pref }));
+          el.selectedPrefTitle.textContent = ch.pref;
+          el.selectedPrefCount.textContent = `${rows.length} 台`;
+        }
+
+        if (!rows.length) {
+          el.rosterList.innerHTML = `<div class="py-10 text-center text-xs text-stone-500">該当する車両・メンバーが見つかりませんでした。</div>`;
           return;
         }
 
-        el.selectedPrefTitle.textContent = chapter.pref;
-        el.selectedPrefCount.textContent = `${chapter.members.length} 台`;
-        renderMemberRows(chapter.members.map((m, idx) => ({ ...m, pref: chapter.pref, idx })), false);
-      }
+        el.rosterList.innerHTML = rows.map(m => {
+          const roleBadge = m.role
+            ? `<span class="inline-block px-1.5 py-0.5 rounded text-[9px] tracking-wider font-semibold border ${
+                m.role === 'LEADER'
+                  ? 'bg-gold/15 border-gold/50 text-goldLight'
+                  : 'bg-stone-800/80 border-stone-600 text-stone-300'
+              }">${m.role}</span>`
+            : '';
 
-      function renderMemberRows(list, showPrefLabel) {
-        el.memberList.innerHTML = '';
-        if (list.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'py-8 text-center text-xs text-[#7a756c]';
-          empty.textContent = '該当する車両が見つかりませんでした。';
-          el.memberList.appendChild(empty);
-          return;
-        }
+          const igLink = m.ig
+            ? `<a href="${m.ig}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-goldMuted hover:text-goldLight underline underline-offset-2 mt-1">Instagram</a>`
+            : '';
 
-        list.forEach((m) => {
-          const row = document.createElement('div');
-          row.className = 'py-3.5 grid grid-cols-[120px_1fr_80px] sm:grid-cols-[152px_1fr_96px] items-center gap-2 sm:gap-3';
+          const prefLabel = q ? `<span class="text-[10px] text-stone-500 ml-1">(${m.pref})</span>` : '';
 
-          const left = document.createElement('div');
-          left.className = 'min-w-0';
+          return `
+            <div class="grid grid-cols-[136px_1fr_76px] sm:grid-cols-[164px_1fr_92px] items-center gap-3 py-3.5">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-sm font-semibold text-stone-100 truncate">${m.name}</span>
+                  ${roleBadge}
+                  ${prefLabel}
+                </div>
+                ${igLink}
+              </div>
 
-          const nameRow = document.createElement('div');
-          nameRow.className = 'flex items-center gap-1.5 flex-wrap';
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-stone-100 leading-snug">${m.car}</div>
+                ${m.grade ? `<div class="text-[11px] text-stone-400 leading-snug">${m.grade}</div>` : ''}
+              </div>
 
-          const nameEl = document.createElement('span');
-          nameEl.className = 'text-sm font-semibold text-[#f3efe6]';
-          nameEl.textContent = m.name;
-          nameRow.appendChild(nameEl);
-
-          if (m.role) {
-            const roleBadge = document.createElement('span');
-            roleBadge.className = 'px-1.5 py-0.5 rounded bg-[#d4b475]/15 border border-[#d4b475]/35 text-[9px] tracking-wider uppercase text-[#d4b475]';
-            roleBadge.textContent = m.role;
-            nameRow.appendChild(roleBadge);
-          }
-          left.appendChild(nameRow);
-
-          if (showPrefLabel) {
-            const prefTag = document.createElement('div');
-            prefTag.className = 'text-[10px] text-[#d4b475] mt-0.5';
-            prefTag.textContent = m.pref;
-            left.appendChild(prefTag);
-          }
-
-          if (m.ig && m.igUrl) {
-            const igLink = document.createElement('a');
-            igLink.href = m.igUrl;
-            igLink.target = '_blank';
-            igLink.rel = 'noopener noreferrer';
-            igLink.className = 'mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#d4b475]/90 underline underline-offset-4 hover:text-[#f3e2b8]';
-            igLink.textContent = 'Instagram';
-            left.appendChild(igLink);
-          }
-
-          const center = document.createElement('div');
-          center.className = 'flex-1 min-w-0';
-          const modelEl = document.createElement('div');
-          modelEl.className = 'text-sm font-medium text-[#e6e0d4] truncate';
-          modelEl.textContent = m.model;
-          center.appendChild(modelEl);
-          if (m.grade) {
-            const gradeEl = document.createElement('div');
-            gradeEl.className = 'text-[11px] text-[#8c877d] truncate';
-            gradeEl.textContent = m.grade;
-            center.appendChild(gradeEl);
-          }
-
-          const right = document.createElement('div');
-          right.className = 'flex items-center gap-1.5 text-xs text-[#cfc9bd] whitespace-nowrap';
-          const dot = document.createElement('span');
-          dot.className = 'w-2.5 h-2.5 rounded-full border border-white/25 inline-block shrink-0';
-          const bgVal = COLOR_DOT_MAP[m.color] || '#9ca3af';
-          if (bgVal.startsWith('linear-gradient')) dot.style.background = bgVal;
-          else dot.style.backgroundColor = bgVal;
-          const colorText = document.createElement('span');
-          colorText.textContent = m.color;
-          right.appendChild(dot);
-          right.appendChild(colorText);
-
-          row.appendChild(left);
-          row.appendChild(center);
-          row.appendChild(right);
-          el.memberList.appendChild(row);
-        });
+              <div class="flex items-center justify-end gap-1.5 text-xs text-stone-300 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0" style="background-color:${m.dot}"></span>
+                <span class="truncate">${m.color}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
       async function initHeroWorldMap() {
-        const svg = d3.select('#hero-world-map');
-        const width = 1200, height = 520;
-        svg.attr('viewBox', `0 0 ${width} ${height}`);
+        const container = document.getElementById('hero-world-map');
+        if (!container || !window.d3 || !window.topojson) return;
         try {
-          const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json');
+          const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json');
+          const world = await res.json();
           const land = topojson.feature(world, world.objects.land);
-          const projection = d3.geoNaturalEarth1().rotate([-165, -12]).fitExtent([[40, 20], [width - 40, height - 20]], land);
-          const path = d3.geoPath().projection(projection);
-          svg.append('path').datum(land).attr('d', path).attr('fill', '#221f19').attr('stroke', '#443c2c').attr('stroke-width', 0.8);
 
-          const hubs = [{ coords: [137.0, 36.2] }, { coords: [-118.2437, 34.0522] }];
+          const w = container.clientWidth || 1200;
+          const h = container.clientHeight || 420;
+          const svg = d3.select(container).append('svg')
+            .attr('viewBox', `0 0 ${w} ${h}`)
+            .attr('class', 'w-full h-full')
+            .attr('preserveAspectRatio', 'xMidYMid slice');
+
+          const projection = d3.geoNaturalEarth1()
+            .rotate([-175, 0])
+            .fitExtent([[20, 20], [w - 20, h - 20]], land);
+
+          const path = d3.geoPath(projection);
           svg.append('path')
-            .datum({ type: 'LineString', coordinates: [hubs[0].coords, hubs[1].coords] })
-            .attr('d', path).attr('fill', 'none').attr('stroke', '#d4b475').attr('stroke-width', 1.2).attr('stroke-dasharray', '4 4').attr('opacity', 0.45);
-          hubs.forEach((h) => {
-            const pt = projection(h.coords);
-            if (!pt) return;
-            const g = svg.append('g').attr('transform', `translate(${pt[0]}, ${pt[1]})`);
-            g.append('circle').attr('r', 10).attr('fill', '#d4b475').attr('opacity', 0.14);
-            g.append('circle').attr('r', 3.5).attr('fill', '#d4b475');
-          });
-        } catch (e) {}
+            .datum(land)
+            .attr('d', path)
+            .attr('fill', '#18181C')
+            .attr('stroke', 'rgba(212,180,117,0.16)')
+            .attr('stroke-width', 0.6);
+
+          const jp = projection([136.5, 35.5]);
+          const la = projection([-118.24, 34.05]);
+          if (jp && la) {
+            const midX = (jp[0] + la[0]) / 2;
+            const midY = Math.min(jp[1], la[1]) - 55;
+            svg.append('path')
+              .attr('d', `M${jp[0]},${jp[1]} Q${midX},${midY} ${la[0]},${la[1]}`)
+              .attr('fill', 'none')
+              .attr('stroke', 'rgba(212,180,117,0.35)')
+              .attr('stroke-width', 1.2)
+              .attr('stroke-dasharray', '4 4');
+
+            [jp, la].forEach((pt, idx) => {
+              svg.append('circle')
+                .attr('cx', pt[0]).attr('cy', pt[1])
+                .attr('r', idx === 0 ? 4 : 3.5)
+                .attr('fill', idx === 0 ? '#D4B475' : '#8B7761');
+            });
+          }
+        } catch (err) {
+          // Silent fallback if offline
+        }
       }
 
       async function initJapanMap() {
-        const width = 720, height = 560;
-        mapSvg = d3.select('#japan-map-svg').attr('viewBox', `0 0 ${width} ${height}`);
-        mapG = mapSvg.append('g');
-        mapZoom = d3.zoom().scaleExtent([1, 5]).on('zoom', (event) => mapG.attr('transform', event.transform));
-        mapSvg.call(mapZoom);
+        const container = document.getElementById('japan-map-container');
+        const loading = document.getElementById('map-loading');
+        if (!container || !window.d3 || !window.topojson) return;
 
-        const urls = [
-          'https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson',
-          'https://raw.githubusercontent.com/dataofjapan/land/master/japan.topojson'
-        ];
-        let topo = null;
-        for (const url of urls) {
-          try { topo = await d3.json(url); if (topo) break; } catch (e) {}
-        }
-        if (!topo) { el.mapLoadingBadge.textContent = '地図データの取得に失敗'; return; }
-
-        el.mapLoadingBadge.textContent = '19拠点 表示中';
-        const geo = topojson.feature(topo, topo.objects.japan);
-        const projection = d3.geoMercator().fitExtent([[30, 24], [width - 30, height - 24]], geo);
-        const path = d3.geoPath().projection(projection);
-        const chapterPrefs = new Set(CHAPTERS_DATA.map((c) => c.pref));
-
-        mapG.selectAll('.prefecture-path')
-          .data(geo.features)
-          .enter()
-          .append('path')
-          .attr('class', (d) => {
-            const pName = normalizePrefName(d.properties.nam_ja);
-            const classes = ['prefecture-path'];
-            if (chapterPrefs.has(pName)) classes.push('has-chapter');
-            if (pName === selectedPref) classes.push('active-chapter');
-            return classes.join(' ');
-          })
-          .attr('d', path)
-          .attr('data-pref', (d) => normalizePrefName(d.properties.nam_ja))
-          .on('click', (event, d) => {
-            const pName = normalizePrefName(d.properties.nam_ja);
-            if (chapterPrefs.has(pName)) selectPrefecture(pName);
-          })
-          .on('mousemove', (event, d) => {
-            const pName = normalizePrefName(d.properties.nam_ja);
-            const ch = CHAPTERS_DATA.find((c) => c.pref === pName);
-            if (!ch) { el.mapTooltip.classList.add('hidden'); return; }
-            el.mapTooltip.textContent = `${ch.pref} · ${ch.members.length}台`;
-            el.mapTooltip.classList.remove('hidden');
-            const rect = el.mapTooltip.parentElement.getBoundingClientRect();
-            el.mapTooltip.style.left = `${event.clientX - rect.left + 12}px`;
-            el.mapTooltip.style.top = `${event.clientY - rect.top - 28}px`;
-          })
-          .on('mouseleave', () => el.mapTooltip.classList.add('hidden'));
-
-        const pinsG = mapG.append('g').attr('class', 'pins-layer');
-        CHAPTERS_DATA.forEach((ch) => {
-          const pos = projection(ch.coords);
-          if (!pos) return;
-          const count = ch.members.length;
-          const g = pinsG.append('g')
-            .attr('class', 'pin-group')
-            .attr('data-pref', ch.pref)
-            .attr('transform', `translate(${pos[0]}, ${pos[1]})`)
-            .on('click', () => selectPrefecture(ch.pref))
-            .on('mousemove', (event) => {
-              el.mapTooltip.textContent = `${ch.pref} · ${count}台`;
-              el.mapTooltip.classList.remove('hidden');
-              const rect = el.mapTooltip.parentElement.getBoundingClientRect();
-              el.mapTooltip.style.left = `${event.clientX - rect.left + 12}px`;
-              el.mapTooltip.style.top = `${event.clientY - rect.top - 28}px`;
-            })
-            .on('mouseleave', () => el.mapTooltip.classList.add('hidden'));
-
-          g.append('circle').attr('class', 'pin-active-ring').attr('r', count > 1 ? 9 : 6).attr('fill', 'none').attr('stroke', '#d4b475').attr('stroke-width', 1.5).attr('opacity', ch.pref === selectedPref ? 0.9 : 0);
-          if (count > 1) {
-            g.append('circle').attr('r', 7.5).attr('fill', '#d4b475').attr('stroke', '#0a0a0c').attr('stroke-width', 1.5);
-            g.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').attr('fill', '#0a0a0c').attr('font-size', '9px').attr('font-weight', '700').text(count);
-          } else {
-            g.append('circle').attr('r', 4.2).attr('fill', '#e3caa0').attr('stroke', '#0a0a0c').attr('stroke-width', 1.2);
+        try {
+          let topo;
+          try {
+            const r1 = await fetch('https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson');
+            if (!r1.ok) throw new Error('CDN fail');
+            topo = await r1.json();
+          } catch {
+            const r2 = await fetch('https://raw.githubusercontent.com/dataofjapan/land/master/japan.topojson');
+            topo = await r2.json();
           }
-        });
-        updateMapHighlight();
+
+          const geo = topojson.feature(topo, topo.objects.japan);
+          if (loading) loading.remove();
+
+          const w = 640;
+          const h = 560;
+          mapSvg = d3.select(container).append('svg')
+            .attr('viewBox', `0 0 ${w} ${h}`)
+            .attr('class', 'w-full h-full select-none');
+
+          const g = mapSvg.append('g');
+          const projection = d3.geoMercator().fitExtent([[24, 24], [w - 24, h - 24]], geo);
+          const path = d3.geoPath(projection);
+
+          g.selectAll('path')
+            .data(geo.features)
+            .join('path')
+            .attr('d', path)
+            .attr('class', 'map-land');
+
+          const pins = g.selectAll('g.chapter-pin')
+            .data(CHAPTERS)
+            .join('g')
+            .attr('class', 'chapter-pin')
+            .attr('transform', d => {
+              const [x, y] = projection(d.coords);
+              return `translate(${x}, ${y})`;
+            })
+            .on('click', (event, d) => {
+              event.stopPropagation();
+              searchQuery = '';
+              el.rosterSearch.value = '';
+              el.clearSearchBtn.classList.add('hidden');
+              selectPrefecture(d.pref);
+            });
+
+          pins.append('circle')
+            .attr('class', 'pin-halo')
+            .attr('r', d => d.members.length > 1 ? 11 : 8)
+            .attr('fill', 'rgba(212,180,117,0.18)');
+
+          pins.append('circle')
+            .attr('class', 'pin-core')
+            .attr('r', d => d.members.length > 1 ? 6.5 : 4.5)
+            .attr('fill', '#D4B475')
+            .attr('stroke', '#0B0B0C')
+            .attr('stroke-width', 1.5);
+
+          pins.filter(d => d.members.length > 1)
+            .append('text')
+            .attr('text-anchor', 'middle')
+            .attr('dy', '0.35em')
+            .attr('fill', '#0B0B0C')
+            .attr('font-size', '8px')
+            .attr('font-weight', '700')
+            .text(d => d.members.length);
+
+          mapZoom = d3.zoom()
+            .scaleExtent([1, 6])
+            .on('zoom', (event) => g.attr('transform', event.transform));
+
+          mapSvg.call(mapZoom);
+          updateMapSelection();
+        } catch (err) {
+          if (loading) loading.textContent = '地図の読み込みに失敗しました。右のリストから拠点を選択できます。';
+        }
       }
 
-      function updateMapHighlight() {
-        if (!mapG) return;
-        mapG.selectAll('.prefecture-path').classed('active-chapter', function () { return this.getAttribute('data-pref') === selectedPref; });
-        mapG.selectAll('.pin-group').each(function () {
-          const isSelected = this.getAttribute('data-pref') === selectedPref;
-          d3.select(this).select('.pin-active-ring').attr('opacity', isSelected ? 0.95 : 0).classed('pin-pulse', isSelected);
+      function updateMapSelection() {
+        if (!mapSvg) return;
+        mapSvg.selectAll('g.chapter-pin').each(function (d) {
+          const isSelected = d.pref === selectedPref;
+          const node = d3.select(this);
+          node.select('.pin-core')
+            .attr('fill', isSelected ? '#F3DFB1' : '#D4B475')
+            .attr('stroke', isSelected ? '#FFFFFF' : '#0B0B0C')
+            .attr('stroke-width', isSelected ? 2 : 1.5);
+          node.select('.pin-halo')
+            .attr('fill', isSelected ? 'rgba(243,223,177,0.35)' : 'rgba(212,180,117,0.18)');
         });
       }
 
-      el.enterGuestBtn.addEventListener('click', () => { setAccessMode('guest'); el.gateOverlay.classList.add('hidden'); });
-      el.memberGateForm.addEventListener('submit', (e) => {
+      el.guestEnterBtn.addEventListener('click', () => {
+        el.gate.classList.add('hidden');
+        setAccessMode('guest');
+      });
+
+      el.gateMemberForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (el.gatePassphrase.value.trim().toUpperCase() === PASSPHRASE) {
+        if (el.gatePassphrase.value.trim().toUpperCase() === PASS_SECRET) {
           el.gateError.classList.add('hidden');
-          el.gatePassphrase.value = '';
+          el.gate.classList.add('hidden');
           setAccessMode('member');
-          el.gateOverlay.classList.add('hidden');
           showToast('Member Pass でログインしました');
-        } else { el.gateError.classList.remove('hidden'); }
+        } else {
+          el.gateError.classList.remove('hidden');
+        }
       });
 
       function openUnlockModal() {
         el.modalError.classList.add('hidden');
         el.modalPassphrase.value = '';
         el.unlockModal.classList.remove('hidden');
-        el.modalPassphrase.focus();
+        setTimeout(() => el.modalPassphrase.focus(), 50);
       }
 
-      el.switchPassBtn.addEventListener('click', () => {
-        if (accessMode === 'guest') openUnlockModal();
-        else el.gateOverlay.classList.remove('hidden');
+      el.headerSwitchBtn.addEventListener('click', () => {
+        if (accessMode === 'member') {
+          setAccessMode('guest');
+          showToast('Guest Pass に切り替えました');
+        } else {
+          openUnlockModal();
+        }
       });
+
+      el.backToGateBtn.addEventListener('click', () => {
+        el.gatePassphrase.value = '';
+        el.gateError.classList.add('hidden');
+        el.gate.classList.remove('hidden');
+      });
+
       el.goodsUnlockBtn.addEventListener('click', openUnlockModal);
       el.closeUnlockModal.addEventListener('click', () => el.unlockModal.classList.add('hidden'));
       el.modalUnlockForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (el.modalPassphrase.value.trim().toUpperCase() === PASSPHRASE) {
+        if (el.modalPassphrase.value.trim().toUpperCase() === PASS_SECRET) {
           el.modalError.classList.add('hidden');
           el.unlockModal.classList.add('hidden');
           setAccessMode('member');
           showToast('Member Pass を解除しました');
-        } else { el.modalError.classList.remove('hidden'); }
+        } else {
+          el.modalError.classList.remove('hidden');
+        }
       });
 
       el.prefSelect.addEventListener('change', (e) => {
-        searchQuery = ''; el.rosterSearch.value = ''; el.clearSearchBtn.classList.add('hidden');
+        searchQuery = '';
+        el.rosterSearch.value = '';
+        el.clearSearchBtn.classList.add('hidden');
         selectPrefecture(e.target.value);
       });
+
       el.rosterSearch.addEventListener('input', (e) => {
-        searchQuery = e.target.value; el.clearSearchBtn.classList.toggle('hidden', !searchQuery); renderRoster();
+        searchQuery = e.target.value;
+        el.clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        populateControls();
+        renderRoster();
       });
+
       el.clearSearchBtn.addEventListener('click', () => {
-        searchQuery = ''; el.rosterSearch.value = ''; el.clearSearchBtn.classList.add('hidden'); renderRoster();
+        searchQuery = '';
+        el.rosterSearch.value = '';
+        el.clearSearchBtn.classList.add('hidden');
+        populateControls();
+        renderRoster();
       });
+
       el.resetMapBtn.addEventListener('click', () => {
-        if (mapSvg && mapZoom) mapSvg.transition().duration(400).call(mapZoom.transform, d3.zoomIdentity);
+        if (mapSvg && mapZoom) mapSvg.transition().duration(350).call(mapZoom.transform, d3.zoomIdentity);
       });
 
       populateControls();
