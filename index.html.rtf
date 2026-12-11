@@ -1,0 +1,994 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ja">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\
+  <meta name="theme-color" content="#0a0a0c" />\
+  <title>BLACKLIST \'97 LEXUS OWNERS TEAM | JAPAN CHAPTERS</title>\
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>\
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>\
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>\
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>\
+  <link rel="preconnect" href="https://fonts.googleapis.com" />\
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet" />\
+  <style>\
+    :root \{\
+      --bg-obsidian: #0a0a0c;\
+      --bg-surface: #121215;\
+      --bg-card: #17171b;\
+      --brand-taupe: #605243;\
+      --gold-primary: #d4b475;\
+      --gold-border: rgba(212, 180, 117, 0.24);\
+      --text-main: #f3efe6;\
+      --text-sub: #9c978d;\
+    \}\
+\
+    html \{\
+      scroll-behavior: smooth;\
+      background-color: var(--bg-obsidian);\
+      color: var(--text-main);\
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;\
+      -webkit-tap-highlight-color: transparent;\
+    \}\
+\
+    body \{\
+      background-color: var(--bg-obsidian);\
+      overflow-x: hidden;\
+    \}\
+\
+    .font-serif-luxury \{\
+      font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;\
+    \}\
+\
+    .gold-gradient-text \{\
+      background: linear-gradient(135deg, #f3e2b8 0%, #d4b475 50%, #9b8368 100%);\
+      -webkit-background-clip: text;\
+      -webkit-text-fill-color: transparent;\
+    \}\
+\
+    .gold-border-subtle \{\
+      border: 1px solid var(--gold-border);\
+    \}\
+\
+    .prefecture-path \{\
+      fill: #1b1a18;\
+      stroke: #332f28;\
+      stroke-width: 0.65px;\
+      transition: fill 0.2s ease, stroke 0.2s ease;\
+    \}\
+\
+    .prefecture-path.has-chapter \{\
+      fill: #24211b;\
+      stroke: #605243;\
+      cursor: pointer;\
+    \}\
+\
+    .prefecture-path.has-chapter:hover \{\
+      fill: #332c20;\
+      stroke: #d4b475;\
+    \}\
+\
+    .prefecture-path.active-chapter \{\
+      fill: #3e3422;\
+      stroke: #d4b475;\
+      stroke-width: 1.2px;\
+    \}\
+\
+    .pin-group \{\
+      cursor: pointer;\
+    \}\
+\
+    .pin-pulse \{\
+      animation: pinPulse 2.4s infinite ease-out;\
+    \}\
+\
+    @keyframes pinPulse \{\
+      0% \{ transform: scale(1); opacity: 0.7; \}\
+      70% \{ transform: scale(2.1); opacity: 0; \}\
+      100% \{ transform: scale(2.1); opacity: 0; \}\
+    \}\
+\
+    .custom-scrollbar::-webkit-scrollbar \{\
+      width: 6px;\
+    \}\
+    .custom-scrollbar::-webkit-scrollbar-track \{\
+      background: #121215;\
+    \}\
+    .custom-scrollbar::-webkit-scrollbar-thumb \{\
+      background: #332e24;\
+      border-radius: 999px;\
+    \}\
+\
+    .toast-enter \{\
+      animation: toastIn 0.25s ease-out forwards;\
+    \}\
+    @keyframes toastIn \{\
+      from \{ opacity: 0; transform: translateY(10px); \}\
+      to \{ opacity: 1; transform: translateY(0); \}\
+    \}\
+  </style>\
+</head>\
+<body class="min-h-[100dvh] antialiased selection:bg-[#605243]/40 selection:text-[#f3e2b8]">\
+\
+  <!-- Entrance Gate Overlay -->\
+  <div id="gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#08080a]/95 backdrop-blur-xl px-4 py-6 overflow-y-auto">\
+    <div class="w-full max-w-2xl rounded-2xl bg-[#121215] border border-[#605243]/50 shadow-2xl overflow-hidden my-auto">\
+      <div class="px-6 pt-8 pb-6 text-center border-b border-white/5 bg-gradient-to-b from-[#171513] to-[#121215]">\
+        <div class="inline-flex items-center justify-center mb-3">\
+          <svg viewBox="0 0 64 72" class="w-12 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">\
+            <path d="M32 3L58 13V34C58 50.5 46.8 63.2 32 69C17.2 63.2 6 50.5 6 34V13L32 3Z" stroke="#605243" stroke-width="2.4" fill="#0d0c0b"/>\
+            <path d="M32 7.5L53.5 16V34C53.5 48 44 59 32 64.2C20 59 10.5 48 10.5 34V16L32 7.5Z" stroke="#605243" stroke-width="1.2"/>\
+            <text x="27" y="40" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">B</text>\
+            <text x="37" y="48" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">L</text>\
+          </svg>\
+        </div>\
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-[0.3em] text-[#8d7963]">BLACKLIST</h1>\
+        <p class="mt-1.5 text-[11px] tracking-[0.32em] text-[#9c978d] uppercase">Lexus Owners Team \'b7 Entrance Gate</p>\
+      </div>\
+\
+      <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">\
+        <div class="flex flex-col justify-between rounded-xl bg-[#17171b] border border-white/10 p-5 hover:border-[#605243] transition">\
+          <div>\
+            <div class="flex items-center justify-between mb-3">\
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-white/5 text-[#d4cfc4]">\
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-[#d4b475]"></i>\
+                Public\
+              </span>\
+              <span class="text-[11px] text-[#9c978d]">\uc0\u21512 \u35328 \u33865 \u19981 \u35201 </span>\
+            </div>\
+            <h2 class="text-lg font-semibold tracking-wide text-[#f3efe6]">Guest Pass</h2>\
+            <p class="mt-2 text-xs leading-relaxed text-[#9c978d]">\
+              \uc0\u26085 \u26412 \u20840 \u22269 \u12398 \u25312 \u28857 \u20998 \u24067 \u12510 \u12483 \u12503 \u65288 19\u25312 \u28857 \u12539 27\u21488 \u65289 \u12392 \u22312 \u31821 \u36554 \u31278 \u12521 \u12452 \u12531 \u12490 \u12483 \u12503 \u12434 \u12372 \u35239 \u12356 \u12383 \u12384 \u12369 \u12414 \u12377 \u12290 \u20491 \u20154 \u21517 \u12539 SNS\u12522 \u12531 \u12463 \u12539 \u38480 \u23450 \u12464 \u12483 \u12474 \u12399 \u38750 \u34920 \u31034 \u12392 \u12394 \u12426 \u12414 \u12377 \u12290 \
+            </p>\
+          </div>\
+          <button id="enter-guest-btn" type="button" class="mt-5 w-full py-3 px-4 rounded-lg border border-[#d4b475]/50 text-[#d4b475] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#d4b475]/10 active:scale-[0.99] transition cursor-pointer">\
+            Guest Pass \uc0\u12391 \u20837 \u12427 \
+          </button>\
+        </div>\
+\
+        <div class="flex flex-col justify-between rounded-xl bg-gradient-to-b from-[#1e1b15] to-[#17171b] border border-[#d4b475]/40 p-5">\
+          <div>\
+            <div class="flex items-center justify-between mb-3">\
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-[#d4b475]/15 text-[#d4b475]">\
+                <i data-lucide="key-round" class="w-3.5 h-3.5"></i>\
+                Members Only\
+              </span>\
+              <span class="text-[11px] text-[#d4b475]/80">\uc0\u21512 \u35328 \u33865 \u24517 \u38920 </span>\
+            </div>\
+            <h2 class="text-lg font-semibold tracking-wide text-[#f3efe6]">Member Pass</h2>\
+            <p class="mt-2 text-xs leading-relaxed text-[#9c978d]">\
+              \uc0\u12513 \u12531 \u12496 \u12540 \u21517 \u12539 Instagram\u12522 \u12531 \u12463 \u12539 \u38480 \u23450 \u12464 \u12483 \u12474 \u26696 \u20869 \u12539 \u12513 \u12531 \u12496 \u12540 \u38480 \u23450 \u12488 \u12500 \u12483 \u12463 \u12434 \u12377 \u12409 \u12390 \u38322 \u35239 \u12391 \u12365 \u12414 \u12377 \u12290 \
+            </p>\
+            <form id="member-gate-form" class="mt-4 space-y-2.5">\
+              <div>\
+                <label for="gate-passphrase" class="sr-only">\uc0\u21512 \u35328 \u33865 </label>\
+                <input\
+                  id="gate-passphrase"\
+                  type="password"\
+                  autocomplete="off"\
+                  placeholder="\uc0\u21512 \u35328 \u33865 \u12434 \u20837 \u21147 "\
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#0c0c0e] border border-[#d4b475]/30 text-base sm:text-sm text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]"\
+                />\
+              </div>\
+              <p id="gate-error" class="hidden text-xs text-rose-400">\uc0\u21512 \u35328 \u33865 \u12364 \u27491 \u12375 \u12367 \u12354 \u12426 \u12414 \u12379 \u12435 \u12290 </p>\
+              <button type="submit" class="w-full py-3 px-4 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-bold tracking-[0.16em] uppercase hover:bg-[#e2c68b] active:scale-[0.99] transition cursor-pointer">\
+                Member Pass \uc0\u12391 \u38283 \u12367 \
+              </button>\
+            </form>\
+          </div>\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Member Pass Unlock Modal -->\
+  <div id="unlock-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">\
+    <div class="w-full max-w-md rounded-2xl bg-[#141417] border border-[#d4b475]/35 p-6 shadow-2xl">\
+      <div class="flex items-center justify-between mb-4">\
+        <div class="flex items-center gap-2">\
+          <i data-lucide="shield-check" class="w-5 h-5 text-[#d4b475]"></i>\
+          <h3 class="text-base font-semibold tracking-wide text-[#f3efe6]">Member Pass \uc0\u35469 \u35388 </h3>\
+        </div>\
+        <button id="close-unlock-modal" type="button" class="text-[#9c978d] hover:text-white p-1 cursor-pointer">\
+          <i data-lucide="x" class="w-5 h-5"></i>\
+        </button>\
+      </div>\
+      <p class="text-xs text-[#9c978d] mb-4 leading-relaxed">\
+        \uc0\u21512 \u35328 \u33865 \u12434 \u20837 \u21147 \u12377 \u12427 \u12392 \u12289 \u12513 \u12531 \u12496 \u12540 \u21517 \u12539 Instagram\u12522 \u12531 \u12463 \u12539 \u38480 \u23450 \u12464 \u12483 \u12474 \u35443 \u32048 \u12364 \u12377 \u12409 \u12390 \u35299 \u38500 \u12373 \u12428 \u12414 \u12377 \u12290 \
+      </p>\
+      <form id="modal-unlock-form" class="space-y-3">\
+        <input\
+          id="modal-passphrase"\
+          type="password"\
+          autocomplete="off"\
+          placeholder="\uc0\u21512 \u35328 \u33865 \u12434 \u20837 \u21147 "\
+          class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b0b0d] border border-[#d4b475]/30 text-base sm:text-sm text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]"\
+        />\
+        <p id="modal-error" class="hidden text-xs text-rose-400">\uc0\u21512 \u35328 \u33865 \u12364 \u27491 \u12375 \u12367 \u12354 \u12426 \u12414 \u12379 \u12435 \u12290 </p>\
+        <button type="submit" class="w-full py-3 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#e2c68b] transition cursor-pointer">\
+          \uc0\u35469 \u35388 \u12375 \u12390 \u35299 \u38500 \u12377 \u12427 \
+        </button>\
+      </form>\
+    </div>\
+  </div>\
+\
+  <!-- Top Sticky Header -->\
+  <header class="sticky top-0 z-30 bg-[#0a0a0c]/85 backdrop-blur-md border-b border-white/5">\
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">\
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">\
+        <svg viewBox="0 0 64 72" class="w-8 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">\
+          <path d="M32 3L58 13V34C58 50.5 46.8 63.2 32 69C17.2 63.2 6 50.5 6 34V13L32 3Z" stroke="#605243" stroke-width="2.6" fill="#0d0c0b"/>\
+          <path d="M32 7.5L53.5 16V34C53.5 48 44 59 32 64.2C20 59 10.5 48 10.5 34V16L32 7.5Z" stroke="#605243" stroke-width="1.2"/>\
+          <text x="27" y="40" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">B</text>\
+          <text x="37" y="48" text-anchor="middle" fill="#605243" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25">L</text>\
+        </svg>\
+        <div>\
+          <div class="text-sm sm:text-base font-bold tracking-[0.24em] text-[#8d7963]">BLACKLIST</div>\
+          <div class="text-[9px] tracking-[0.26em] text-[#9c978d] uppercase hidden sm:block">Lexus Owners Team</div>\
+        </div>\
+      </a>\
+\
+      <nav class="hidden md:flex items-center gap-6 text-xs tracking-wider text-[#cfc9bd]">\
+        <a href="#chapters-section" class="hover:text-[#d4b475] transition">JAPAN CHAPTERS</a>\
+        <a href="#goods-section" class="hover:text-[#d4b475] transition">\uc0\u38480 \u23450 \u12464 \u12483 \u12474 </a>\
+        <a href="#topics-section" class="hover:text-[#d4b475] transition">\uc0\u12488 \u12500 \u12483 \u12463 </a>\
+      </nav>\
+\
+      <div class="flex items-center gap-2">\
+        <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/10 bg-white/5 text-[#cfc9bd]">\
+          <i data-lucide="globe" class="w-3 h-3 text-[#d4b475]"></i>\
+          <span>Guest Pass</span>\
+        </span>\
+        <button id="switch-pass-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[#d4b475]/45 text-[#d4b475] text-[11px] font-medium tracking-wider hover:bg-[#d4b475]/10 transition cursor-pointer">\
+          Member Pass\uc0\u12408 \
+        </button>\
+      </div>\
+    </div>\
+  </header>\
+\
+  <!-- Hero Section with Pacific-Centered World Map -->\
+  <section id="top" class="relative overflow-hidden border-b border-white/5">\
+    <div class="absolute inset-0 pointer-events-none select-none opacity-45">\
+      <svg id="hero-world-map" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice"></svg>\
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0c]/75 to-transparent"></div>\
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-[#0a0a0c]/60"></div>\
+    </div>\
+\
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">\
+      <div class="max-w-2xl">\
+        <div class="inline-flex flex-wrap items-center gap-2 mb-4">\
+          <span class="px-2.5 py-1 rounded-full bg-[#605243]/25 border border-[#605243]/60 text-[10px] tracking-[0.2em] uppercase text-[#c7b39b]">\
+            Lexus Owners Team\
+          </span>\
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] tracking-[0.16em] uppercase text-[#b5afa4]">\
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d4b475]"></span>\
+            LA Chapter Coming Soon\
+          </span>\
+        </div>\
+\
+        <h1 class="font-serif-luxury text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.14em] gold-gradient-text leading-tight">\
+          JAPAN CHAPTERS\
+        </h1>\
+        <p class="mt-3 text-sm text-[#9c978d] max-w-xl leading-relaxed">\
+          \uc0\u26085 \u26412 \u20840 \u22269 \u12395 \u24195 \u12364 \u12427  BLACKLIST \u12458 \u12540 \u12490 \u12540 \u12474 \u25312 \u28857 \u12290 \u21508 \u37117 \u36947 \u24220 \u30476 \u12398 \u12481 \u12515 \u12503 \u12479 \u12540 \u12392 \u22312 \u31821 \u36554 \u20001 \u12521 \u12452 \u12531 \u12490 \u12483 \u12503 \u12434 \u30906 \u35469 \u12391 \u12365 \u12414 \u12377 \u12290 \
+        </p>\
+\
+        <div class="mt-6 flex flex-wrap items-center gap-5 sm:gap-8">\
+          <div class="flex items-baseline gap-2">\
+            <span class="text-2xl sm:text-3xl font-semibold text-[#d4b475] font-serif-luxury">27</span>\
+            <span class="text-xs tracking-[0.16em] uppercase text-[#9c978d]">Vehicles</span>\
+          </div>\
+          <div class="h-6 w-px bg-white/10"></div>\
+          <div class="flex items-baseline gap-2">\
+            <span class="text-2xl sm:text-3xl font-semibold text-[#d4b475] font-serif-luxury">19</span>\
+            <span class="text-xs tracking-[0.16em] uppercase text-[#9c978d]">Prefectures</span>\
+          </div>\
+          <div class="h-6 w-px bg-white/10"></div>\
+          <div class="flex items-baseline gap-2">\
+            <span class="text-lg sm:text-xl font-semibold text-[#cfc9bd] font-serif-luxury">+ LA</span>\
+            <span class="text-xs tracking-[0.14em] uppercase text-[#7a756c]">Next Branch</span>\
+          </div>\
+        </div>\
+\
+        <div class="mt-7 flex flex-wrap items-center gap-3">\
+          <a href="#chapters-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-semibold tracking-wider hover:bg-[#e2c68b] transition">\
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>\
+            \uc0\u25312 \u28857 \u12510 \u12483 \u12503 \u12434 \u35211 \u12427 \
+          </a>\
+          <a href="#goods-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-[#e6e0d4] text-xs font-medium tracking-wider hover:border-[#d4b475]/50 transition">\
+            <i data-lucide="award" class="w-3.5 h-3.5 text-[#d4b475]"></i>\
+            \uc0\u12513 \u12531 \u12496 \u12540 \u38480 \u23450 \u12464 \u12483 \u12474 \
+          </a>\
+        </div>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <!-- Main Chapters Map + Directory Section -->\
+  <main id="chapters-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-12 sm:space-y-14">\
+\
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">\
+      <div class="lg:col-span-7 rounded-2xl bg-[#121215] gold-border-subtle overflow-hidden">\
+        <div class="px-4 sm:px-5 py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-2">\
+          <div>\
+            <h2 class="text-xs font-semibold tracking-[0.2em] uppercase text-[#d4b475]">Japan Network</h2>\
+            <p class="text-xs text-[#9c978d] mt-0.5">\uc0\u12500 \u12531 \u12414 \u12383 \u12399 \u37117 \u36947 \u24220 \u30476 \u12434 \u12479 \u12483 \u12503 \u12375 \u12390 \u35443 \u32048 \u12434 \u34920 \u31034 </p>\
+          </div>\
+          <div class="flex items-center gap-2">\
+            <span id="map-loading-badge" class="text-[11px] text-[#9c978d]">\uc0\u22320 \u22259 \u35501 \u36796 \u20013 ...</span>\
+            <button id="reset-map-btn" type="button" class="px-2.5 py-1 rounded border border-white/10 text-[11px] text-[#cfc9bd] hover:border-[#d4b475]/50 hover:text-[#d4b475] transition cursor-pointer">\
+              \uc0\u20840 \u20307 \u34920 \u31034 \
+            </button>\
+          </div>\
+        </div>\
+\
+        <div class="relative bg-[#0c0c0e] aspect-[4/3] sm:aspect-[16/12] w-full overflow-hidden">\
+          <svg id="japan-map-svg" class="w-full h-full touch-pan-y"></svg>\
+          <div id="map-tooltip" class="hidden pointer-events-none absolute z-20 px-3 py-1.5 rounded-lg bg-[#17171b]/95 border border-[#d4b475]/50 text-xs text-[#f3efe6] shadow-lg backdrop-blur-sm"></div>\
+        </div>\
+\
+        <div class="px-4 sm:px-5 py-3 bg-[#101013] border-t border-white/5 text-[11px] text-[#7a756c] leading-relaxed">\
+          \uc0\u12500 \u12531 \u12399 \u37117 \u36947 \u24220 \u30476 \u24193 \u12398 \u20301 \u32622 \u12434 \u20351 \u29992 \u12290 \u22320 \u22259 \u12487 \u12540 \u12479 : Natural Earth / \u22320 \u29699 \u22320 \u22259 \u26085 \u26412  (Data of Japan)\
+        </div>\
+      </div>\
+\
+      <div class="lg:col-span-5 rounded-2xl bg-[#121215] gold-border-subtle overflow-hidden flex flex-col">\
+        <div class="px-4 sm:px-5 py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-3">\
+          <div>\
+            <h2 class="text-base font-semibold tracking-wider text-[#f3efe6] font-serif-luxury">CHAPTER ROSTER</h2>\
+            <p class="text-[11px] text-[#9c978d]">\uc0\u36984 \u25246 \u20013 \u12398 \u25312 \u28857 \u12513 \u12531 \u12496 \u12540 \u12539 \u36554 \u20001 </p>\
+          </div>\
+          <div class="relative">\
+            <label for="pref-select" class="sr-only">\uc0\u37117 \u36947 \u24220 \u30476 \u12434 \u36984 \u25246 </label>\
+            <select id="pref-select" class="appearance-none pl-3.5 pr-9 py-2 rounded-lg bg-[#0b0b0d] border border-[#d4b475]/40 text-xs font-medium text-[#f3efe6] focus:outline-none focus:border-[#d4b475] cursor-pointer"></select>\
+            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-[#d4b475] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>\
+          </div>\
+        </div>\
+\
+        <div class="px-4 sm:px-5 pt-4">\
+          <div class="relative">\
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#7a756c] absolute left-3 top-1/2 -translate-y-1/2"></i>\
+            <input\
+              id="roster-search"\
+              type="text"\
+              placeholder="\uc0\u36554 \u31278 \u12539 \u12459 \u12521 \u12540 \u12391 \u32094 \u12426 \u36796 \u12415  (\u20363 : LC500h, White)"\
+              class="w-full pl-8 pr-8 py-2 rounded-lg bg-[#0b0b0d] border border-white/10 text-base sm:text-xs text-[#f3efe6] placeholder-[#6e6a62] focus:outline-none focus:border-[#d4b475]/60"\
+            />\
+            <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7a756c] hover:text-white cursor-pointer">\
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>\
+            </button>\
+          </div>\
+        </div>\
+\
+        <div class="p-4 sm:p-5 flex-1">\
+          <div class="flex items-baseline justify-between mb-3">\
+            <h3 id="selected-pref-title" class="text-2xl font-serif-luxury font-semibold text-[#f3efe6]">\uc0\u24859 \u23195 </h3>\
+            <span id="selected-pref-count" class="text-xs font-medium tracking-wider text-[#d4b475]">4 \uc0\u21488 </span>\
+          </div>\
+\
+          <div id="member-list" class="divide-y divide-white/5 max-h-[320px] overflow-y-auto custom-scrollbar pr-1"></div>\
+\
+          <div id="roster-guest-notice" class="hidden mt-4 p-3 rounded-xl bg-[#1a1813] border border-[#d4b475]/25 flex items-center justify-between gap-3">\
+            <div class="text-[11px] text-[#b5afa4] leading-snug">\
+              <span class="text-[#d4b475] font-medium">Guest Pass \uc0\u34920 \u31034 \u20013 \u65306 </span>\u12513 \u12531 \u12496 \u12540 \u21517 \u12392 Instagram\u12522 \u12531 \u12463 \u12399 \u38750 \u20844 \u38283 \u12391 \u12377 \u12290 \
+            </div>\
+            <button id="roster-unlock-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded bg-[#d4b475]/15 border border-[#d4b475]/40 text-[#d4b475] text-[11px] font-medium hover:bg-[#d4b475]/25 transition cursor-pointer">\
+              \uc0\u35299 \u38500 \u12377 \u12427 \
+            </button>\
+          </div>\
+        </div>\
+\
+        <div class="px-4 sm:px-5 py-4 bg-[#0f0f12] border-t border-white/5">\
+          <div class="text-[10px] tracking-[0.18em] uppercase text-[#7a756c] mb-2.5">All 19 Chapters</div>\
+          <div id="pref-pills" class="flex flex-wrap gap-1.5"></div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- Member Exclusive Goods Section -->\
+    <section id="goods-section" class="scroll-mt-20">\
+      <div class="flex items-baseline justify-between mb-5">\
+        <div>\
+          <span class="text-[10px] tracking-[0.24em] uppercase text-[#d4b475]">Member Exclusive</span>\
+          <h2 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f3efe6] mt-0.5">\uc0\u12513 \u12531 \u12496 \u12540 \u38480 \u23450 \u12464 \u12483 \u12474 </h2>\
+        </div>\
+      </div>\
+\
+      <div id="goods-locked-view" class="hidden rounded-2xl bg-[#121215] gold-border-subtle p-8 sm:p-10 text-center">\
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#d4b475]/10 border border-[#d4b475]/30 mb-4">\
+          <i data-lucide="lock" class="w-5 h-5 text-[#d4b475]"></i>\
+        </div>\
+        <h3 class="text-lg font-semibold text-[#f3efe6]">Member Pass \uc0\u38480 \u23450 \u12467 \u12531 \u12486 \u12531 \u12484 </h3>\
+        <p class="mt-2 text-xs sm:text-sm text-[#9c978d] max-w-md mx-auto leading-relaxed">\
+          \uc0\u12513 \u12531 \u12496 \u12540 \u38480 \u23450 \u12464 \u12483 \u12474 \u65288 BLACKLIST \u12521 \u12452 \u12475 \u12531 \u12473 \u12503 \u12524 \u12540 \u12488 \u65289 \u12398 \u20181 \u27096 \u12539 \u20385 \u26684 \u12539 \u27880 \u25991 \u26041 \u27861 \u12399 \u12289 Member Pass \u12391 \u21512 \u35328 \u33865 \u12434 \u20837 \u21147 \u12377 \u12427 \u12392 \u38322 \u35239 \u12391 \u12365 \u12414 \u12377 \u12290 \
+        </p>\
+        <button id="goods-unlock-btn" type="button" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#d4b475] text-[#0a0a0c] text-xs font-bold tracking-wider uppercase hover:bg-[#e2c68b] transition cursor-pointer">\
+          <i data-lucide="key-round" class="w-4 h-4"></i>\
+          Member Pass \uc0\u12391 \u35299 \u38500 \u12377 \u12427 \
+        </button>\
+      </div>\
+\
+      <div id="goods-unlocked-view" class="rounded-2xl bg-[#121215] gold-border-subtle overflow-hidden grid grid-cols-1 lg:grid-cols-12">\
+        <div class="lg:col-span-6 relative bg-[#0c0c0e] flex items-center justify-center min-h-[240px]">\
+          <img\
+            id="license-plate-img"\
+            src="./license-plate.jpg"\
+            alt="BLACKLIST \uc0\u12521 \u12452 \u12475 \u12531 \u12473 \u12503 \u12524 \u12540 \u12488 "\
+            class="w-full h-full object-cover max-h-[420px]"\
+          />\
+          <div id="license-plate-fallback" class="hidden w-full h-full min-h-[260px] p-8 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#1d1d21_0%,#0c0c0e_100%)]">\
+            <div class="w-full max-w-sm aspect-[2/1] rounded-xl bg-[#111113] border border-[#2a2824] shadow-2xl flex items-center justify-center gap-5 px-6 relative">\
+              <div class="absolute top-3 left-14 w-3 h-3 rounded-full bg-[#070708] border border-[#322f2a]"></div>\
+              <div class="absolute top-3 right-14 w-3 h-3 rounded-full bg-[#070708] border border-[#322f2a]"></div>\
+              <span class="text-lg sm:text-xl font-bold tracking-[0.28em] text-[#9b8368]">BLACKLIST</span>\
+            </div>\
+          </div>\
+\
+          <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0a0a0c]/85 border border-[#d4b475]/40 text-[11px] font-medium text-[#d4b475] backdrop-blur-sm">\
+            \uc0\u30003 \u36796 \u32224 \u20999 \u65306 2026\u24180 12\u26376 16\u26085 \u65288 \u27700 \u65289 24:00\
+          </div>\
+        </div>\
+\
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">\
+          <div>\
+            <div class="text-[11px] tracking-[0.2em] uppercase text-[#d4b475] mb-1">Brand New Item</div>\
+            <h3 class="text-xl sm:text-2xl font-semibold text-[#f3efe6]">BLACKLIST \uc0\u12521 \u12452 \u12475 \u12531 \u12473 \u12503 \u12524 \u12540 \u12488 </h3>\
+            <p class="mt-3 text-sm text-[#b5afa4] leading-relaxed">\
+              \uc0\u12510 \u12483 \u12488 \u12502 \u12521 \u12483 \u12463 \u12395 \u12289 \u12510 \u12483 \u12488 \u12471 \u12515 \u12531 \u12497 \u12531 \u12468 \u12540 \u12523 \u12489 \u12398 \u12471 \u12523 \u12463 \u21360 \u21047 \u12290 \u21069 \u24460 2\u26522 \u12475 \u12483 \u12488 \u12391 \u12289 \u12522 \u12450 \u12399 \u23553 \u21360 \u37096 \u20998 \u12434 \u12459 \u12483 \u12488 \u28168 \u12415 \u12391 \u12377 \u12290 \u12501 \u12525 \u12531 \u12488 \u12539 \u12522 \u12450 \u12398 \u21336 \u21697 \u36092 \u20837 \u12418 \u12391 \u12365 \u12414 \u12377 \u12290 \
+            </p>\
+\
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">\
+              <div class="p-3.5 rounded-xl bg-[#17171b] border border-white/5">\
+                <div class="text-[11px] text-[#9c978d]">\uc0\u21069 \u24460 2\u26522 \u12475 \u12483 \u12488 </div>\
+                <div class="mt-1 text-lg font-semibold text-[#d4b475]">\uc0\u32004  4,000\u20870 </div>\
+                <div class="text-[11px] text-[#7a756c] mt-0.5">10\uc0\u20154 \u27880 \u25991 \u26178 \u12398 \u30446 \u23433 \u65288 \u19978 \u38480  6,000\u20870 \u65289 </div>\
+              </div>\
+              <div class="p-3.5 rounded-xl bg-[#17171b] border border-white/5">\
+                <div class="text-[11px] text-[#9c978d]">\uc0\u23554 \u29992 \u12510 \u12464 \u12493 \u12483 \u12488 </div>\
+                <div class="mt-1 text-lg font-semibold text-[#f3efe6]">1,275\uc0\u20870 </div>\
+                <div class="text-[11px] text-[#7a756c] mt-0.5">\uc0\u26087 \u12510 \u12464 \u12493 \u12483 \u12488 \u12503 \u12524 \u12540 \u12488 \u12398 \u27969 \u29992 \u21487 </div>\
+              </div>\
+            </div>\
+          </div>\
+\
+          <div class="p-4 rounded-xl bg-[#17171b] border border-[#d4b475]/20 space-y-2">\
+            <div class="flex items-center gap-2 text-xs font-semibold text-[#d4b475]">\
+              <i data-lucide="message-square" class="w-4 h-4"></i>\
+              <span>\uc0\u27880 \u25991 \u26041 \u27861 \u65288 LINE \u12494 \u12540 \u12488 \u65289 </span>\
+            </div>\
+            <p class="text-xs text-[#b5afa4] leading-relaxed">\
+              LINE\uc0\u12398 BLACKLIST\u12464 \u12523 \u12540 \u12503 \u20869 \u12494 \u12540 \u12488 \u12300 <span class="text-[#f3efe6] font-medium">BRAND NEW "License plate"</span>\u12301 \u65288 \u25237 \u31295 \u32773 \u65306 RIKI\u65289 \u12398 \u12467 \u12513 \u12531 \u12488 \u27396 \u12395 \u12289 \u24076 \u26395 \u12377 \u12427 \u12475 \u12483 \u12488 \u65295 \u21336 \u21697 \u12392 \u12510 \u12464 \u12493 \u12483 \u12488 \u12398 \u35201 \u12539 \u19981 \u35201 \u12434 \u35352 \u20837 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 \
+            </p>\
+            <p class="text-[11px] text-[#7a756c]">\
+              \uc0\u36960 \u26041 \u12398 \u26041 \u12399 \u12524 \u12479 \u12540 \u12497 \u12483 \u12463 \u37109 \u36865 \u23550 \u24540 \u12290 \u25903 \u25173 \u12356 \u26041 \u27861 \u12399 \u32224 \u20999 \u24460 \u12395 \u26696 \u20869 \u65288 \u21830 \u21697 \u21040 \u30528 \u24460 \u25173 \u12356 \u21487 \u65289 \u12290 \
+            </p>\
+          </div>\
+        </div>\
+      </div>\
+    </section>\
+\
+    <!-- Member Topics & Future Expansion Section -->\
+    <section id="topics-section" class="scroll-mt-20">\
+      <div class="mb-5">\
+        <span class="text-[10px] tracking-[0.24em] uppercase text-[#d4b475]">Team Roadmap</span>\
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-[#f3efe6] mt-0.5">\uc0\u12488 \u12500 \u12483 \u12463 \u12539 \u20170 \u24460 \u12398 \u25313 \u24373 \u20104 \u23450 </h2>\
+      </div>\
+\
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">\
+        <div class="rounded-xl bg-[#121215] gold-border-subtle p-5 flex flex-col justify-between">\
+          <div>\
+            <div class="flex items-center gap-2 text-[#d4b475] text-xs font-semibold tracking-wider uppercase mb-3">\
+              <i data-lucide="plane" class="w-4 h-4"></i>\
+              <span>LA Chapter \'b7 Old Logo Edition</span>\
+            </div>\
+            <div class="p-3.5 rounded-lg bg-[#070709] border border-white/10 text-center mb-3">\
+              <div class="text-sm font-bold tracking-[0.28em] text-white">BLACKLIST</div>\
+              <div class="h-px bg-white/80 my-1.5 mx-2"></div>\
+              <div class="text-[9px] tracking-[0.24em] text-white/90">LEXUS OWNERS TEAM</div>\
+            </div>\
+            <h3 class="text-sm font-semibold text-[#f3efe6]">\uc0\u12525 \u12469 \u12531 \u12476 \u12523 \u12473 \u25903 \u37096  \u38283 \u35373 \u20104 \u23450 </h3>\
+            <p class="mt-1.5 text-xs text-[#9c978d] leading-relaxed">\
+              LA\uc0\u25903 \u37096 \u12391 \u12399 \u30333 \u25991 \u23383 \u12398 \u26087 \u12525 \u12468 \u12434 \u20351 \u29992 \u20104 \u23450 \u12290 \u19990 \u30028 \u22320 \u22259 \u12418 \u26085 \u26412 \u12392 \u21271 \u31859 \u35199 \u28023 \u23736 \u12434 \u12388 \u12394 \u12368 \u27083 \u22259 \u12408 \u12450 \u12483 \u12503 \u12487 \u12540 \u12488 \u28168 \u12415 \u12391 \u12377 \u12290 \
+            </p>\
+          </div>\
+        </div>\
+\
+        <div class="rounded-xl bg-[#121215] gold-border-subtle p-5">\
+          <div class="flex items-center gap-2 text-[#d4b475] text-xs font-semibold tracking-wider uppercase mb-2">\
+            <i data-lucide="camera" class="w-4 h-4"></i>\
+            <span>Owner Gallery</span>\
+          </div>\
+          <h3 class="text-sm font-semibold text-[#f3efe6]">\uc0\u24859 \u36554 \u12501 \u12457 \u12488 \u65288 Member Pass\u38480 \u23450 \u65289 </h3>\
+          <p class="mt-2 text-xs text-[#9c978d] leading-relaxed">\
+            \uc0\u21508 \u12513 \u12531 \u12496 \u12540 \u12398 \u12362 \u27671 \u12395 \u20837 \u12426 \u20889 \u30495 \u12434 \u38918 \u27425 \u36861 \u21152 \u20104 \u23450 \u12290 \u12513 \u12531 \u12496 \u12540 \u33258 \u36523 \u12391 \u20889 \u30495 \u12434 \u12450 \u12483 \u12503 \u12525 \u12540 \u12489 \u12539 \u26356 \u26032 \u12391 \u12365 \u12427 \u27231 \u33021 \u12418 \u25313 \u24373 \u21487 \u33021 \u12391 \u12377 \u12290 \
+          </p>\
+        </div>\
+\
+        <div class="rounded-xl bg-[#121215] gold-border-subtle p-5">\
+          <div class="flex items-center gap-2 text-[#d4b475] text-xs font-semibold tracking-wider uppercase mb-2">\
+            <i data-lucide="shield" class="w-4 h-4"></i>\
+            <span>2-Gate Access</span>\
+          </div>\
+          <h3 class="text-sm font-semibold text-[#f3efe6]">\uc0\u20844 \u38283 \u31684 \u22258 \u12398 \u12467 \u12531 \u12488 \u12525 \u12540 \u12523 </h3>\
+          <p class="mt-2 text-xs text-[#9c978d] leading-relaxed">\
+            Guest Pass\uc0\u12391 \u12399 \u25312 \u28857 \u12392 \u36554 \u31278 \u12398 \u12415 \u12434 \u20844 \u38283 \u12375 \u12289 \u12513 \u12531 \u12496 \u12540 \u21517 \u12539 Instagram\u12539 \u38480 \u23450 \u12464 \u12483 \u12474 \u24773 \u22577 \u12399 Member Pass\u12391 \u20445 \u35703 \u12375 \u12390 \u12356 \u12414 \u12377 \u12290 \
+          </p>\
+        </div>\
+      </div>\
+    </section>\
+\
+  </main>\
+\
+  <footer class="border-t border-white/5 py-8 mt-10 text-center text-xs text-[#7a756c]">\
+    <p class="tracking-[0.2em] text-[#8d7963] uppercase">BLACKLIST \'97 LEXUS OWNERS TEAM</p>\
+    <p class="mt-1">JAPAN CHAPTERS \'b7 Member Pass / Guest Pass Edition</p>\
+  </footer>\
+\
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>\
+\
+  <script>\
+    (() => \{\
+      const PASSPHRASE = 'BLACKLIST';\
+\
+      const CHAPTERS_DATA = [\
+        \{ pref: '\uc0\u21271 \u28023 \u36947 ', coords: [141.3469, 43.0643], members: [\{ name: 'JUNICHI', igUrl: '', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' \}] \},\
+        \{ pref: '\uc0\u23470 \u22478 ', coords: [140.8721, 38.2686], members: [\{ name: '\u12524 \u12452 \u12516 ', igUrl: '', ig: true, model: 'LC500h', grade: '', color: 'Red' \}] \},\
+        \{ pref: '\uc0\u32676 \u39340 ', coords: [139.0605, 36.3907], members: [\{ name: 'CHIKA', igUrl: '', ig: true, model: 'RX450h', grade: 'version L', color: 'Silver' \}] \},\
+        \{ pref: '\uc0\u22524 \u29577 ', coords: [139.6490, 35.8570], members: [\{ name: 'KAZUMA', igUrl: '', ig: true, model: 'NX300h', grade: 'version L', color: 'White' \}] \},\
+        \{ pref: '\uc0\u23665 \u26792 ', coords: [138.5685, 35.6641], members: [\{ name: 'GURI', igUrl: '', ig: true, model: 'RX350', grade: 'F SPORT', color: 'White' \}] \},\
+        \{ pref: '\uc0\u38745 \u23713 ', coords: [138.3831, 34.9769], members: [\{ name: '\u12383 \u12367 \u12420 ', igUrl: '', ig: false, model: 'RX450h', grade: 'version L', color: 'Black' \}] \},\
+        \{ pref: '\uc0\u24859 \u30693 ', coords: [136.9066, 35.1802], members: [\{ name: '\u12471 \u12474 \u12510 ', igUrl: '', ig: false, model: 'IS500', grade: 'F SPORT Performance', color: 'Gray' \}] \},\
+        \{ pref: '\uc0\u19977 \u37325 ', coords: [136.5086, 34.7303], members: [\{ name: 'HARU', igUrl: '', ig: false, model: 'IS300h', grade: 'F SPORT', color: 'White' \}] \},\
+        \{ pref: '\uc0\u28363 \u36032 ', coords: [135.8686, 35.0045], members: [\{ name: '\u12385 \u12402 \u12429 ', igUrl: '', ig: true, model: 'NX300', grade: 'Spice & Chic', color: 'Black' \}] \},\
+        \{ pref: '\uc0\u22823 \u38442 ', coords: [135.5200, 34.6863], members: [\{ name: 'ITOKAZU', igUrl: '', ig: true, model: 'RX450h', grade: 'version L', color: 'White' \}] \},\
+        \{ pref: '\uc0\u20853 \u24235 ', coords: [135.1831, 34.6913], members: [\{ name: '\u12363 \u12387 \u12385 \u12419 \u12435 ', igUrl: '', ig: true, model: 'RC300h', grade: 'F SPORT', color: 'White' \}] \},\
+        \{ pref: '\uc0\u22856 \u33391 ', coords: [135.8329, 34.6853], members: [\{ name: '\u12378 \u12540 \u12420 \u12435 ', igUrl: '', ig: true, model: 'RX200t', grade: 'F SPORT', color: 'White' \}] \},\
+        \{ pref: '\uc0\u21644 \u27468 \u23665 ', coords: [135.1675, 34.2261], members: [\
+          \{ name: '\uc0\u24736 \u20154 ', igUrl: '', ig: false, model: 'NX350h', grade: 'F SPORT', color: 'Black' \},\
+          \{ name: '\uc0\u12414 \u12420 ', igUrl: '', ig: true, model: 'GS250', grade: 'F SPORT', color: 'Black' \}\
+        ]\},\
+        \{ pref: '\uc0\u23798 \u26681 ', coords: [133.0505, 35.4723], members: [\{ name: '\u40845 \u32724 ', igUrl: '', ig: true, model: 'IS300', grade: 'F SPORT', color: 'White' \}] \},\
+        \{ pref: '\uc0\u24195 \u23798 ', coords: [132.4596, 34.3966], members: [\
+          \{ name: 'RYO', igUrl: '', ig: false, model: 'RX500h', grade: 'F SPORT Performance', color: 'Black' \},\
+          \{ name: '\uc0\u12495 \u12475 ', igUrl: '', ig: true, model: 'IS500', grade: 'F SPORT Performance', color: 'White' \}\
+        ]\},\
+        \{ pref: '\uc0\u39321 \u24029 ', coords: [134.0433, 34.3401], members: [\
+          \{ name: '\uc0\u12399 \u12427 \u12412 \u12416 ', igUrl: '', ig: true, model: 'RX300', grade: 'version L', color: 'White' \},\
+          \{ name: '\uc0\u12371 \u12540 \u12383 ', igUrl: '', ig: false, model: 'RX300', grade: 'version L', color: 'Black' \}\
+        ]\},\
+        \{ pref: '\uc0\u24859 \u23195 ', coords: [132.7657, 33.8416], members: [\
+          \{ name: 'RIKI', igUrl: '', ig: true, model: 'LC500h', grade: '', color: 'Red' \},\
+          \{ name: '\uc0\u38597 \u26088 ', igUrl: '', ig: true, model: 'LC500h', grade: '', color: 'White' \},\
+          \{ name: '\uc0\u12383 \u12356 \u12375 ', igUrl: '', ig: true, model: 'LS500', grade: 'version L', color: 'Black' \},\
+          \{ name: '\uc0\u22823 \u36628 ', igUrl: '', ig: false, model: 'RX300', grade: 'F SPORT', color: 'White' \}\
+        ]\},\
+        \{ pref: '\uc0\u31119 \u23713 ', coords: [130.4180, 33.6064], members: [\
+          \{ name: '\uc0\u12510 \u12469 \u12516 ', igUrl: '', ig: false, model: 'RX350', grade: 'F SPORT', color: 'White' \},\
+          \{ name: 'HIROKI', igUrl: '', ig: false, model: 'IS500', grade: 'F SPORT Performance', color: 'Black/Gray' \},\
+          \{ name: 'MISA', igUrl: '', ig: false, model: 'NX300h', grade: 'F SPORT', color: 'White' \}\
+        ]\},\
+        \{ pref: '\uc0\u22823 \u20998 ', coords: [131.6126, 33.2382], members: [\{ name: 'TRIPLE', igUrl: '', ig: true, model: 'NX250', grade: 'version L', color: 'Khaki' \}] \}\
+      ];\
+\
+      const COLOR_DOT_MAP = \{\
+        'White': '#f2efe9',\
+        'Black': '#18181b',\
+        'Red': '#b93838',\
+        'Silver': '#a1a1aa',\
+        'Gray': '#6b7280',\
+        'Black/Gray': 'linear-gradient(135deg, #18181b 50%, #6b7280 50%)',\
+        'Khaki': '#6b6e4e'\
+      \};\
+\
+      let accessMode = 'guest';\
+      let selectedPref = '\uc0\u24859 \u23195 ';\
+      let searchQuery = '';\
+      let mapSvg, mapG, mapZoom;\
+\
+      const el = \{\
+        gateOverlay: document.getElementById('gate-overlay'),\
+        enterGuestBtn: document.getElementById('enter-guest-btn'),\
+        memberGateForm: document.getElementById('member-gate-form'),\
+        gatePassphrase: document.getElementById('gate-passphrase'),\
+        gateError: document.getElementById('gate-error'),\
+        unlockModal: document.getElementById('unlock-modal'),\
+        closeUnlockModal: document.getElementById('close-unlock-modal'),\
+        modalUnlockForm: document.getElementById('modal-unlock-form'),\
+        modalPassphrase: document.getElementById('modal-passphrase'),\
+        modalError: document.getElementById('modal-error'),\
+        modeBadge: document.getElementById('mode-badge'),\
+        switchPassBtn: document.getElementById('switch-pass-btn'),\
+        prefSelect: document.getElementById('pref-select'),\
+        prefPills: document.getElementById('pref-pills'),\
+        selectedPrefTitle: document.getElementById('selected-pref-title'),\
+        selectedPrefCount: document.getElementById('selected-pref-count'),\
+        memberList: document.getElementById('member-list'),\
+        rosterGuestNotice: document.getElementById('roster-guest-notice'),\
+        rosterUnlockBtn: document.getElementById('roster-unlock-btn'),\
+        rosterSearch: document.getElementById('roster-search'),\
+        clearSearchBtn: document.getElementById('clear-search-btn'),\
+        goodsLockedView: document.getElementById('goods-locked-view'),\
+        goodsUnlockedView: document.getElementById('goods-unlocked-view'),\
+        goodsUnlockBtn: document.getElementById('goods-unlock-btn'),\
+        licensePlateImg: document.getElementById('license-plate-img'),\
+        licensePlateFallback: document.getElementById('license-plate-fallback'),\
+        resetMapBtn: document.getElementById('reset-map-btn'),\
+        mapLoadingBadge: document.getElementById('map-loading-badge'),\
+        mapTooltip: document.getElementById('map-tooltip'),\
+        toastContainer: document.getElementById('toast-container')\
+      \};\
+\
+      el.licensePlateImg.addEventListener('error', () => \{\
+        el.licensePlateImg.classList.add('hidden');\
+        el.licensePlateFallback.classList.remove('hidden');\
+      \});\
+\
+      function showToast(message) \{\
+        const toast = document.createElement('div');\
+        toast.className = 'toast-enter px-4 py-2.5 rounded-lg bg-[#17171b] border border-[#d4b475]/50 text-xs text-[#f3efe6] shadow-xl flex items-center gap-2';\
+        toast.textContent = message;\
+        el.toastContainer.appendChild(toast);\
+        setTimeout(() => \{\
+          toast.style.opacity = '0';\
+          toast.style.transition = 'opacity 0.25s ease';\
+          setTimeout(() => toast.remove(), 260);\
+        \}, 2800);\
+      \}\
+\
+      function normalizePrefName(namJa) \{\
+        if (!namJa) return '';\
+        if (namJa === '\uc0\u21271 \u28023 \u36947 ') return '\u21271 \u28023 \u36947 ';\
+        return namJa.replace(/[\uc0\u37117 \u24220 \u30476 ]$/, '');\
+      \}\
+\
+      function setAccessMode(mode) \{\
+        accessMode = mode;\
+        const isMember = mode === 'member';\
+        if (isMember) \{\
+          el.modeBadge.innerHTML = '<i data-lucide="shield-check" class="w-3 h-3 text-[#d4b475]"></i><span>Member Pass</span>';\
+          el.modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-[#d4b475]/45 bg-[#d4b475]/15 text-[#d4b475]';\
+          el.switchPassBtn.textContent = '\uc0\u12466 \u12540 \u12488 \u12408 \u25147 \u12427 ';\
+          el.rosterGuestNotice.classList.add('hidden');\
+          el.goodsLockedView.classList.add('hidden');\
+          el.goodsUnlockedView.classList.remove('hidden');\
+        \} else \{\
+          el.modeBadge.innerHTML = '<i data-lucide="globe" class="w-3 h-3 text-[#d4b475]"></i><span>Guest Pass</span>';\
+          el.modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/10 bg-white/5 text-[#cfc9bd]';\
+          el.switchPassBtn.textContent = 'Member Pass\uc0\u12408 ';\
+          el.rosterGuestNotice.classList.remove('hidden');\
+          el.goodsLockedView.classList.remove('hidden');\
+          el.goodsUnlockedView.classList.add('hidden');\
+        \}\
+        renderRoster();\
+        if (window.lucide) window.lucide.createIcons();\
+      \}\
+\
+      function populateControls() \{\
+        el.prefSelect.innerHTML = '';\
+        CHAPTERS_DATA.forEach((ch) => \{\
+          const opt = document.createElement('option');\
+          opt.value = ch.pref;\
+          opt.textContent = `$\{ch.pref\} \'b7 $\{ch.members.length\}\uc0\u21488 `;\
+          if (ch.pref === selectedPref) opt.selected = true;\
+          el.prefSelect.appendChild(opt);\
+        \});\
+        renderPrefPills();\
+      \}\
+\
+      function renderPrefPills() \{\
+        el.prefPills.innerHTML = '';\
+        CHAPTERS_DATA.forEach((ch) => \{\
+          const btn = document.createElement('button');\
+          btn.type = 'button';\
+          const isActive = ch.pref === selectedPref;\
+          btn.className = isActive\
+            ? 'px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#d4b475]/20 border border-[#d4b475] text-[#f3efe6] transition cursor-pointer'\
+            : 'px-2.5 py-1.5 rounded-md text-xs bg-[#17171b] border border-white/10 text-[#9c978d] hover:border-[#d4b475]/45 hover:text-[#f3efe6] transition cursor-pointer';\
+          btn.textContent = ch.pref;\
+          btn.addEventListener('click', () => selectPrefecture(ch.pref));\
+          el.prefPills.appendChild(btn);\
+        \});\
+      \}\
+\
+      function selectPrefecture(pref) \{\
+        selectedPref = pref;\
+        el.prefSelect.value = pref;\
+        renderPrefPills();\
+        renderRoster();\
+        updateMapHighlight();\
+      \}\
+\
+      function renderRoster() \{\
+        const chapter = CHAPTERS_DATA.find((c) => c.pref === selectedPref) || CHAPTERS_DATA[0];\
+        const q = searchQuery.trim().toLowerCase();\
+\
+        if (q) \{\
+          const matched = [];\
+          CHAPTERS_DATA.forEach((ch) => \{\
+            ch.members.forEach((m, idx) => \{\
+              const haystack = `$\{ch.pref\} $\{m.model\} $\{m.grade\} $\{m.color\} $\{accessMode === 'member' ? m.name : ''\}`.toLowerCase();\
+              if (haystack.includes(q)) \{\
+                matched.push(\{ ...m, pref: ch.pref, idx \});\
+              \}\
+            \});\
+          \});\
+          el.selectedPrefTitle.textContent = '\uc0\u26908 \u32034 \u32080 \u26524 ';\
+          el.selectedPrefCount.textContent = `$\{matched.length\} \uc0\u21488 `;\
+          renderMemberRows(matched, true);\
+          return;\
+        \}\
+\
+        el.selectedPrefTitle.textContent = chapter.pref;\
+        el.selectedPrefCount.textContent = `$\{chapter.members.length\} \uc0\u21488 `;\
+        renderMemberRows(chapter.members.map((m, idx) => (\{ ...m, pref: chapter.pref, idx \})), false);\
+      \}\
+\
+      function renderMemberRows(list, showPrefLabel) \{\
+        el.memberList.innerHTML = '';\
+        if (list.length === 0) \{\
+          const empty = document.createElement('div');\
+          empty.className = 'py-8 text-center text-xs text-[#7a756c]';\
+          empty.textContent = '\uc0\u35442 \u24403 \u12377 \u12427 \u36554 \u20001 \u12364 \u35211 \u12388 \u12363 \u12426 \u12414 \u12379 \u12435 \u12391 \u12375 \u12383 \u12290 ';\
+          el.memberList.appendChild(empty);\
+          return;\
+        \}\
+\
+        list.forEach((m) => \{\
+          const row = document.createElement('div');\
+          row.className = 'py-3.5 flex items-center justify-between gap-3';\
+\
+          const left = document.createElement('div');\
+          left.className = 'min-w-[92px]';\
+\
+          const nameEl = document.createElement('div');\
+          nameEl.className = 'text-sm font-semibold text-[#f3efe6]';\
+          if (accessMode === 'member') \{\
+            nameEl.textContent = m.name;\
+          \} else \{\
+            nameEl.textContent = `Member #$\{String(m.idx + 1).padStart(2, '0')\}`;\
+            nameEl.classList.add('text-[#cfc9bd]');\
+          \}\
+          left.appendChild(nameEl);\
+\
+          if (showPrefLabel) \{\
+            const prefTag = document.createElement('div');\
+            prefTag.className = 'text-[10px] text-[#d4b475] mt-0.5';\
+            prefTag.textContent = m.pref;\
+            left.appendChild(prefTag);\
+          \}\
+\
+          if (accessMode === 'member' && m.ig) \{\
+            if (m.igUrl) \{\
+              const igLink = document.createElement('a');\
+              igLink.href = m.igUrl;\
+              igLink.target = '_blank';\
+              igLink.rel = 'noopener noreferrer';\
+              igLink.className = 'mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#d4b475]/90 underline underline-offset-4 hover:text-[#f3e2b8]';\
+              igLink.textContent = 'Instagram';\
+              left.appendChild(igLink);\
+            \} else \{\
+              const igBtn = document.createElement('button');\
+              igBtn.type = 'button';\
+              igBtn.className = 'mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#d4b475]/90 underline underline-offset-4 hover:text-[#f3e2b8] cursor-pointer';\
+              igBtn.textContent = 'Instagram';\
+              igBtn.addEventListener('click', () => showToast(`$\{m.name\} \uc0\u12373 \u12435 \u12398 Instagram URL\u12434 \u35373 \u23450 \u12391 \u12365 \u12414 \u12377 `));\
+              left.appendChild(igBtn);\
+            \}\
+          \}\
+\
+          const center = document.createElement('div');\
+          center.className = 'flex-1 min-w-0';\
+          const modelEl = document.createElement('div');\
+          modelEl.className = 'text-sm font-medium text-[#e6e0d4] truncate';\
+          modelEl.textContent = m.model;\
+          center.appendChild(modelEl);\
+          if (m.grade) \{\
+            const gradeEl = document.createElement('div');\
+            gradeEl.className = 'text-[11px] text-[#8c877d] truncate';\
+            gradeEl.textContent = m.grade;\
+            center.appendChild(gradeEl);\
+          \}\
+\
+          const right = document.createElement('div');\
+          right.className = 'flex items-center gap-1.5 shrink-0 text-xs text-[#cfc9bd]';\
+          const dot = document.createElement('span');\
+          dot.className = 'w-2.5 h-2.5 rounded-full border border-white/25 inline-block';\
+          const bgVal = COLOR_DOT_MAP[m.color] || '#9ca3af';\
+          if (bgVal.startsWith('linear-gradient')) dot.style.background = bgVal;\
+          else dot.style.backgroundColor = bgVal;\
+          const colorText = document.createElement('span');\
+          colorText.textContent = m.color;\
+          right.appendChild(dot);\
+          right.appendChild(colorText);\
+\
+          row.appendChild(left);\
+          row.appendChild(center);\
+          row.appendChild(right);\
+          el.memberList.appendChild(row);\
+        \});\
+      \}\
+\
+      async function initHeroWorldMap() \{\
+        const svg = d3.select('#hero-world-map');\
+        const width = 1200, height = 520;\
+        svg.attr('viewBox', `0 0 $\{width\} $\{height\}`);\
+        try \{\
+          const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json');\
+          const land = topojson.feature(world, world.objects.land);\
+          const projection = d3.geoNaturalEarth1().rotate([-165, -12]).fitExtent([[40, 20], [width - 40, height - 20]], land);\
+          const path = d3.geoPath().projection(projection);\
+          svg.append('path').datum(land).attr('d', path).attr('fill', '#221f19').attr('stroke', '#443c2c').attr('stroke-width', 0.8);\
+\
+          const hubs = [\{ coords: [137.0, 36.2] \}, \{ coords: [-118.2437, 34.0522] \}];\
+          svg.append('path')\
+            .datum(\{ type: 'LineString', coordinates: [hubs[0].coords, hubs[1].coords] \})\
+            .attr('d', path).attr('fill', 'none').attr('stroke', '#d4b475').attr('stroke-width', 1.2).attr('stroke-dasharray', '4 4').attr('opacity', 0.45);\
+          hubs.forEach((h) => \{\
+            const pt = projection(h.coords);\
+            if (!pt) return;\
+            const g = svg.append('g').attr('transform', `translate($\{pt[0]\}, $\{pt[1]\})`);\
+            g.append('circle').attr('r', 10).attr('fill', '#d4b475').attr('opacity', 0.14);\
+            g.append('circle').attr('r', 3.5).attr('fill', '#d4b475');\
+          \});\
+        \} catch (e) \{\}\
+      \}\
+\
+      async function initJapanMap() \{\
+        const width = 720, height = 560;\
+        mapSvg = d3.select('#japan-map-svg').attr('viewBox', `0 0 $\{width\} $\{height\}`);\
+        mapG = mapSvg.append('g');\
+        mapZoom = d3.zoom().scaleExtent([1, 5]).on('zoom', (event) => mapG.attr('transform', event.transform));\
+        mapSvg.call(mapZoom);\
+\
+        const urls = [\
+          'https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson',\
+          'https://raw.githubusercontent.com/dataofjapan/land/master/japan.topojson'\
+        ];\
+        let topo = null;\
+        for (const url of urls) \{\
+          try \{ topo = await d3.json(url); if (topo) break; \} catch (e) \{\}\
+        \}\
+        if (!topo) \{ el.mapLoadingBadge.textContent = '\uc0\u22320 \u22259 \u12487 \u12540 \u12479 \u12398 \u21462 \u24471 \u12395 \u22833 \u25943 '; return; \}\
+\
+        el.mapLoadingBadge.textContent = '19\uc0\u25312 \u28857  \u34920 \u31034 \u20013 ';\
+        const geo = topojson.feature(topo, topo.objects.japan);\
+        const projection = d3.geoMercator().fitExtent([[30, 24], [width - 30, height - 24]], geo);\
+        const path = d3.geoPath().projection(projection);\
+        const chapterPrefs = new Set(CHAPTERS_DATA.map((c) => c.pref));\
+\
+        mapG.selectAll('.prefecture-path')\
+          .data(geo.features)\
+          .enter()\
+          .append('path')\
+          .attr('class', (d) => \{\
+            const pName = normalizePrefName(d.properties.nam_ja);\
+            const classes = ['prefecture-path'];\
+            if (chapterPrefs.has(pName)) classes.push('has-chapter');\
+            if (pName === selectedPref) classes.push('active-chapter');\
+            return classes.join(' ');\
+          \})\
+          .attr('d', path)\
+          .attr('data-pref', (d) => normalizePrefName(d.properties.nam_ja))\
+          .on('click', (event, d) => \{\
+            const pName = normalizePrefName(d.properties.nam_ja);\
+            if (chapterPrefs.has(pName)) selectPrefecture(pName);\
+          \})\
+          .on('mousemove', (event, d) => \{\
+            const pName = normalizePrefName(d.properties.nam_ja);\
+            const ch = CHAPTERS_DATA.find((c) => c.pref === pName);\
+            if (!ch) \{ el.mapTooltip.classList.add('hidden'); return; \}\
+            el.mapTooltip.textContent = `$\{ch.pref\} \'b7 $\{ch.members.length\}\uc0\u21488 `;\
+            el.mapTooltip.classList.remove('hidden');\
+            const rect = el.mapTooltip.parentElement.getBoundingClientRect();\
+            el.mapTooltip.style.left = `$\{event.clientX - rect.left + 12\}px`;\
+            el.mapTooltip.style.top = `$\{event.clientY - rect.top - 28\}px`;\
+          \})\
+          .on('mouseleave', () => el.mapTooltip.classList.add('hidden'));\
+\
+        const pinsG = mapG.append('g').attr('class', 'pins-layer');\
+        CHAPTERS_DATA.forEach((ch) => \{\
+          const pos = projection(ch.coords);\
+          if (!pos) return;\
+          const count = ch.members.length;\
+          const g = pinsG.append('g')\
+            .attr('class', 'pin-group')\
+            .attr('data-pref', ch.pref)\
+            .attr('transform', `translate($\{pos[0]\}, $\{pos[1]\})`)\
+            .on('click', () => selectPrefecture(ch.pref))\
+            .on('mousemove', (event) => \{\
+              el.mapTooltip.textContent = `$\{ch.pref\} \'b7 $\{count\}\uc0\u21488 `;\
+              el.mapTooltip.classList.remove('hidden');\
+              const rect = el.mapTooltip.parentElement.getBoundingClientRect();\
+              el.mapTooltip.style.left = `$\{event.clientX - rect.left + 12\}px`;\
+              el.mapTooltip.style.top = `$\{event.clientY - rect.top - 28\}px`;\
+            \})\
+            .on('mouseleave', () => el.mapTooltip.classList.add('hidden'));\
+\
+          g.append('circle').attr('class', 'pin-active-ring').attr('r', count > 1 ? 9 : 6).attr('fill', 'none').attr('stroke', '#d4b475').attr('stroke-width', 1.5).attr('opacity', ch.pref === selectedPref ? 0.9 : 0);\
+          if (count > 1) \{\
+            g.append('circle').attr('r', 7.5).attr('fill', '#d4b475').attr('stroke', '#0a0a0c').attr('stroke-width', 1.5);\
+            g.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').attr('fill', '#0a0a0c').attr('font-size', '9px').attr('font-weight', '700').text(count);\
+          \} else \{\
+            g.append('circle').attr('r', 4.2).attr('fill', '#e3caa0').attr('stroke', '#0a0a0c').attr('stroke-width', 1.2);\
+          \}\
+        \});\
+        updateMapHighlight();\
+      \}\
+\
+      function updateMapHighlight() \{\
+        if (!mapG) return;\
+        mapG.selectAll('.prefecture-path').classed('active-chapter', function () \{ return this.getAttribute('data-pref') === selectedPref; \});\
+        mapG.selectAll('.pin-group').each(function () \{\
+          const isSelected = this.getAttribute('data-pref') === selectedPref;\
+          d3.select(this).select('.pin-active-ring').attr('opacity', isSelected ? 0.95 : 0).classed('pin-pulse', isSelected);\
+        \});\
+      \}\
+\
+      el.enterGuestBtn.addEventListener('click', () => \{ setAccessMode('guest'); el.gateOverlay.classList.add('hidden'); \});\
+      el.memberGateForm.addEventListener('submit', (e) => \{\
+        e.preventDefault();\
+        if (el.gatePassphrase.value.trim().toUpperCase() === PASSPHRASE) \{\
+          el.gateError.classList.add('hidden');\
+          el.gatePassphrase.value = '';\
+          setAccessMode('member');\
+          el.gateOverlay.classList.add('hidden');\
+          showToast('Member Pass \uc0\u12391 \u12525 \u12464 \u12452 \u12531 \u12375 \u12414 \u12375 \u12383 ');\
+        \} else \{ el.gateError.classList.remove('hidden'); \}\
+      \});\
+\
+      function openUnlockModal() \{\
+        el.modalError.classList.add('hidden');\
+        el.modalPassphrase.value = '';\
+        el.unlockModal.classList.remove('hidden');\
+        el.modalPassphrase.focus();\
+      \}\
+\
+      el.switchPassBtn.addEventListener('click', () => \{\
+        if (accessMode === 'guest') openUnlockModal();\
+        else el.gateOverlay.classList.remove('hidden');\
+      \});\
+      el.rosterUnlockBtn.addEventListener('click', openUnlockModal);\
+      el.goodsUnlockBtn.addEventListener('click', openUnlockModal);\
+      el.closeUnlockModal.addEventListener('click', () => el.unlockModal.classList.add('hidden'));\
+      el.modalUnlockForm.addEventListener('submit', (e) => \{\
+        e.preventDefault();\
+        if (el.modalPassphrase.value.trim().toUpperCase() === PASSPHRASE) \{\
+          el.modalError.classList.add('hidden');\
+          el.unlockModal.classList.add('hidden');\
+          setAccessMode('member');\
+          showToast('Member Pass \uc0\u12434 \u35299 \u38500 \u12375 \u12414 \u12375 \u12383 ');\
+        \} else \{ el.modalError.classList.remove('hidden'); \}\
+      \});\
+\
+      el.prefSelect.addEventListener('change', (e) => \{\
+        searchQuery = ''; el.rosterSearch.value = ''; el.clearSearchBtn.classList.add('hidden');\
+        selectPrefecture(e.target.value);\
+      \});\
+      el.rosterSearch.addEventListener('input', (e) => \{\
+        searchQuery = e.target.value; el.clearSearchBtn.classList.toggle('hidden', !searchQuery); renderRoster();\
+      \});\
+      el.clearSearchBtn.addEventListener('click', () => \{\
+        searchQuery = ''; el.rosterSearch.value = ''; el.clearSearchBtn.classList.add('hidden'); renderRoster();\
+      \});\
+      el.resetMapBtn.addEventListener('click', () => \{\
+        if (mapSvg && mapZoom) mapSvg.transition().duration(400).call(mapZoom.transform, d3.zoomIdentity);\
+      \});\
+\
+      populateControls();\
+      setAccessMode('guest');\
+      initHeroWorldMap();\
+      initJapanMap();\
+      if (window.lucide) window.lucide.createIcons();\
+    \})();\
+  </script>\
+</body>\
+</html>\
+}
