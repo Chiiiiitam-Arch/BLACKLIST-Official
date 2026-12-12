@@ -844,42 +844,48 @@
         title: 'T-SHIRT',
         price: '¥5,850',
         spec: 'サイズ展開：S 〜 XXXL',
-        btnLabel: 'サイズ表を見る'
+        btnLabel: 'サイズ表を見る',
+        isFull: false
       },
       {
         img: './BLACKLIST-COLLECTION-SWEATSHIRT.jpg',
         title: 'SWEAT SHIRT',
         price: '¥7,830',
         spec: 'サイズ展開：S 〜 XXL',
-        btnLabel: 'サイズ表を見る'
+        btnLabel: 'サイズ表を見る',
+        isFull: false
       },
       {
         img: './BLACKLIST-COLLECTION-TRACKJACKET.jpg',
         title: 'TRACK JACKET',
         price: '¥10,570',
         spec: 'サイズ展開：S 〜 XXL',
-        btnLabel: 'サイズ表を見る'
+        btnLabel: 'サイズ表を見る',
+        isFull: false
       },
       {
         img: './BLACKLIST-COLLECTION-STADIUMJACKET.jpg',
         title: 'STADIUM JACKET',
         price: '¥13,640',
         spec: 'サイズ展開：XS 〜 XXL',
-        btnLabel: 'サイズ表を見る'
+        btnLabel: 'サイズ表を見る',
+        isFull: false
       },
       {
         img: './BLACKLIST-COLLECTION-ACRYLICKEYCHAIN.jpg',
         title: 'ACRYLIC KEYCHAIN',
         price: '¥780 〜 ¥1,400',
         spec: 'Diamond 40mm ¥780 / 60mm ¥850 / Rectangle 20×70mm ¥1,400',
-        btnLabel: '詳細を見る'
+        btnLabel: '詳細を見る',
+        isFull: true
       },
       {
         img: './BLACKLIST-COLLECTION-STICKER.jpg',
         title: 'STICKER',
         price: '¥1,500',
         spec: 'W200×H20mm · Black / Matte Gray / Matte Silver',
-        btnLabel: '詳細を見る'
+        btnLabel: '詳細を見る',
+        isFull: true
       }
     ];
 
@@ -952,31 +958,36 @@
 
     // ---------- 3. COLLECTION RENDERING ----------
     const collectionGrid = document.getElementById('collection-grid');
-    collectionGrid.innerHTML = COLLECTION_ITEMS.map(item => `
-      <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between">
-        <div class="relative bg-black">
-          <img src="${item.img}" alt="${item.title}" class="w-full aspect-[5/4] object-cover object-top" />
-          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/85 border border-gold/40 text-[11px] font-semibold text-gold">
-            ${item.price}
-          </span>
-        </div>
-        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-          <div>
-            <h3 class="text-base font-semibold text-white">${item.title}</h3>
-            <p class="text-xs text-zinc-400 mt-1">${item.spec}</p>
+    collectionGrid.innerHTML = COLLECTION_ITEMS.map(item => {
+      const imgClass = item.isFull
+        ? 'w-full h-full object-contain'
+        : 'w-full h-full object-cover object-top';
+      return `
+        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div class="relative bg-black aspect-[5/6] overflow-hidden">
+            <img src="${item.img}" alt="${item.title}" class="${imgClass}" />
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/85 border border-gold/40 text-[11px] font-semibold text-gold">
+              ${item.price}
+            </span>
           </div>
-          <div class="flex justify-end">
-            <button
-              type="button"
-              onclick="openLightbox('${item.img}', '${item.title}', '${item.price} · ${item.spec}')"
-              class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-[11px] text-zinc-200 transition"
-            >
-              ${item.btnLabel}
-            </button>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-base font-semibold text-white">${item.title}</h3>
+              <p class="text-xs text-zinc-400 mt-1">${item.spec}</p>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                onclick="openLightbox('${item.img}', '${item.title}', '${item.price} · ${item.spec}')"
+                class="px-3 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-[11px] text-zinc-200 transition"
+              >
+                ${item.btnLabel}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     // ---------- 4. ROSTER & SELECTION ----------
     let selectedPref = '愛媛';
