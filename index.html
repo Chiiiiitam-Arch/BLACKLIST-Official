@@ -367,15 +367,15 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
 
         <!-- MT 1: 12/27 Ehime -->
         <article class="glass-panel rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative bg-black">
+          <div class="relative bg-black aspect-[4/5] flex items-center justify-center overflow-hidden">
             <img
               src="./ehime-mt-1227.jpg"
               alt="12/27 愛媛ミーティング フライヤー"
-              class="w-full h-auto block cursor-pointer hover:opacity-95 transition"
+              class="w-full h-full object-contain cursor-pointer hover:opacity-95 transition"
               onclick="openLightbox('./ehime-mt-1227.jpg', '12/27 EHIME MEETING', '2026年12月27日（日）愛媛開催')"
             />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 border border-gold/40 text-[11px] font-semibold text-gold tracking-wider">
@@ -409,11 +409,11 @@
 
         <!-- MT 2: 2/6 Kyushu -->
         <article class="glass-panel rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative bg-black">
+          <div class="relative bg-black aspect-[4/5] flex items-center justify-center overflow-hidden">
             <img
               src="./lexlinks-mt-0206.jpg"
               alt="2/6 大分 LEXLINKS × BLACKLIST 合同MT フライヤー"
-              class="w-full h-auto block cursor-pointer hover:opacity-95 transition"
+              class="w-full h-full object-contain cursor-pointer hover:opacity-95 transition"
               onclick="openLightbox('./lexlinks-mt-0206.jpg', '2/6 KYUSHU MEETING', '2027年2月6日（土）12:00〜17:00 大分開催')"
             />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 border border-gold/40 text-[11px] font-semibold text-gold tracking-wider">
@@ -964,7 +964,7 @@
         : 'w-full h-full object-cover object-top';
       return `
         <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div class="relative bg-black aspect-[5/6] overflow-hidden">
+          <div class="relative bg-black aspect-[7/8] overflow-hidden">
             <img src="${item.img}" alt="${item.title}" class="${imgClass}" />
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/85 border border-gold/40 text-[11px] font-semibold text-gold">
               ${item.price}
