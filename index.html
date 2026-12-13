@@ -99,8 +99,8 @@
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-white">
 
   <!-- ================= ENTRANCE GATE ================= -->
-  <div id="entrance-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/95 backdrop-blur-xl px-4 py-8 overflow-y-auto">
-    <div class="w-full max-w-2xl rounded-2xl bg-black border border-gold/20 shadow-[0_30px_90px_rgba(0,0,0,0.9)] p-6 sm:p-10">
+  <div id="entrance-gate" class="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-obsidian/95 backdrop-blur-xl px-4 py-8 overflow-y-auto">
+    <div class="my-auto w-full max-w-2xl rounded-2xl bg-black border border-gold/20 shadow-[0_30px_90px_rgba(0,0,0,0.9)] p-6 sm:p-10">
       <div class="text-center mb-8">
         <img
           src="./BLACKLIST-605243-03-stacked-black-bg.jpg"
@@ -996,8 +996,19 @@
     const memberNavs = document.querySelectorAll('.member-only-nav');
     const memberBlocks = document.querySelectorAll('.member-only-block');
 
+    function scrollToTopInstant() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
     function setAccessMode(isMember) {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
       gateEl.classList.add('hidden');
+      document.body.style.overflow = '';
+
       if (isMember) {
         accessBadge.textContent = 'MEMBER PASS';
         accessBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-gold/50 text-gold bg-gold/10';
@@ -1016,6 +1027,11 @@
         memberBlocks.forEach(el => el.classList.add('hidden'));
         sessionStorage.setItem('blacklist_access', 'guest');
       }
+
+      scrollToTopInstant();
+      requestAnimationFrame(scrollToTopInstant);
+      setTimeout(scrollToTopInstant, 80);
+      setTimeout(scrollToTopInstant, 250);
     }
 
     document.getElementById('btn-guest-enter').addEventListener('click', () => setAccessMode(false));
@@ -1036,6 +1052,8 @@
       document.getElementById('gate-error-msg').classList.add('hidden');
       document.getElementById('gate-passphrase-input').value = '';
       gateEl.classList.remove('hidden');
+      gateEl.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
     }
 
     document.getElementById('btn-switch-pass').addEventListener('click', openGate);
@@ -1044,6 +1062,7 @@
     const savedAccess = sessionStorage.getItem('blacklist_access');
     if (savedAccess === 'member') setAccessMode(true);
     else if (savedAccess === 'guest') setAccessMode(false);
+    else document.body.style.overflow = 'hidden';
 
     // ---------- 3. COLLECTION RENDERING ----------
     const collectionGrid = document.getElementById('collection-grid');
