@@ -187,6 +187,7 @@
       <nav class="hidden md:flex items-center gap-6 text-xs tracking-wider text-zinc-400">
         <a href="#network-section" class="hover:text-gold transition">JAPAN NETWORK</a>
         <a href="#events-section" class="hover:text-gold transition">MEETINGS</a>
+        <a href="#youtube-section" class="hover:text-gold transition">YOUTUBE</a>
         <a href="#collection-section" class="member-only-nav hidden hover:text-gold transition">COLLECTION</a>
         <a href="#la-section" class="member-only-nav hidden hover:text-gold transition">LA CHAPTER</a>
         <a href="#roadmap-section" class="hover:text-gold transition">ROADMAP</a>
@@ -533,6 +534,30 @@
       </div>
     </section>
 
+    <!-- OFFICIAL YOUTUBE (PUBLIC: VISIBLE TO BOTH GUEST & MEMBER) -->
+    <section id="youtube-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-[11px] tracking-[0.26em] text-gold uppercase mb-1.5">OFFICIAL MOVIE · YOUTUBE</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white">BLACKLIST JAPAN YouTube</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
+            ミーティングのダイジェストやメンバー車両の走行ムービーを公開中。
+          </p>
+        </div>
+        <a
+          href="https://www.youtube.com/@BLACKLISTJAPAN"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-lg border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 text-xs font-semibold tracking-wider transition shrink-0"
+        >
+          <span>公式チャンネルを見る</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div id="youtube-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
     <!-- GUEST LOCK CARD (Visible only in Guest mode) -->
     <section id="guest-lock-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12">
       <div class="rounded-2xl bg-[#0e0c09] border border-gold/25 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
@@ -754,9 +779,14 @@
   <footer class="border-t border-white/10 bg-black/80 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p>© 2026 BLACKLIST — LEXUS OWNERS TEAM. All rights reserved.</p>
-      <a href="https://www.instagram.com/blacklist.japan/" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-gold transition">
-        Official Instagram (@blacklist.japan)
-      </a>
+      <div class="flex items-center gap-5">
+        <a href="https://www.youtube.com/@BLACKLISTJAPAN" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-gold transition">
+          YouTube (@BLACKLISTJAPAN)
+        </a>
+        <a href="https://www.instagram.com/blacklist.japan/" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-gold transition">
+          Official Instagram (@blacklist.japan)
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -927,6 +957,27 @@
       }
     ];
 
+    const YOUTUBE_VIDEOS = [
+      {
+        id: 'yFmBCAv8Axk',
+        title: 'LEXUS LC＆RC 2026.10.18 EHIME JAPAN',
+        tag: 'EHIME · 4:04',
+        date: '2026.10.19'
+      },
+      {
+        id: 'jd5VurzWZeg',
+        title: 'LEXUS SPECIAL MEETING vol.5 2026.9.22 PRODUCED BY BLACKLIST',
+        tag: 'OSAKA · SPECIAL MT',
+        date: '2026.09.24'
+      },
+      {
+        id: '2-BDcescuSU',
+        title: '2024.10.13 LEXUS SPECIAL MEETING vol.4 ダイジェストムービー',
+        tag: 'OSAKA · 157 LEXUS',
+        date: '2024.10.16'
+      }
+    ];
+
     const COLLECTION_ITEMS = [
       {
         img: './BLACKLIST-COLLECTION-Tee.jpg',
@@ -1064,7 +1115,45 @@
     else if (savedAccess === 'guest') setAccessMode(false);
     else document.body.style.overflow = 'hidden';
 
-    // ---------- 3. COLLECTION RENDERING ----------
+    // ---------- 3. YOUTUBE & COLLECTION RENDERING ----------
+    const youtubeGrid = document.getElementById('youtube-grid');
+    youtubeGrid.innerHTML = YOUTUBE_VIDEOS.map(v => `
+      <a
+        href="https://www.youtube.com/watch?v=${v.id}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group glass-panel rounded-2xl overflow-hidden flex flex-col justify-between hover:border-gold/40 transition"
+      >
+        <div class="relative bg-black aspect-video overflow-hidden">
+          <img
+            src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg"
+            onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg';"
+            alt="${v.title}"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/80 border border-gold/40 text-[10px] font-semibold text-gold tracking-wider">
+            ${v.tag}
+          </span>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-full bg-black/75 border border-gold/60 group-hover:bg-gold group-hover:text-black text-gold flex items-center justify-center shadow-lg transition">
+              <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2">
+          <h3 class="text-sm font-semibold text-white leading-snug group-hover:text-gold transition line-clamp-2">
+            ${v.title}
+          </h3>
+          <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+            <span>${v.date}</span>
+            <span class="text-gold/90 group-hover:translate-x-0.5 transition">YouTubeで視聴 ↗</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
+
     const collectionGrid = document.getElementById('collection-grid');
     collectionGrid.innerHTML = COLLECTION_ITEMS.map(item => {
       const imgClass = item.isFull
