@@ -82,6 +82,14 @@
       stroke: #d4af63;
       stroke-width: 1.2px;
     }
+    /* 横スワイプカルーセル用スクロールバー非表示 */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -241,6 +249,9 @@
           <a href="#events-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/15 text-zinc-200 text-xs font-medium tracking-wider hover:bg-white/10 transition">
             <span>開催予定ミーティング</span>
           </a>
+          <a href="#youtube-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/15 text-zinc-200 text-xs font-medium tracking-wider hover:bg-white/10 transition">
+            <span>YouTube</span>
+          </a>
           <a href="#collection-section" class="member-only-nav hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-gold/35 text-gold text-xs font-medium tracking-wider hover:bg-gold/10 transition">
             <span>BLACKLIST COLLECTION</span>
           </a>
@@ -382,18 +393,21 @@
 
     <!-- UPCOMING MEETINGS (PATTERN B: PUBLIC PR / MEMBER DETAIL) -->
     <section id="events-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
-      <div class="mb-6">
-        <p class="text-[11px] tracking-[0.26em] text-gold uppercase mb-1.5">UPCOMING MEETINGS · PR</p>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-white">開催予定ミーティング</h2>
-        <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
-          参加希望・詳細のお問い合わせはリーダーまたは各マネージャーまでご連絡ください。
-        </p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p class="text-[11px] tracking-[0.26em] text-gold uppercase mb-1.5">UPCOMING MEETINGS · PR</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white">開催予定ミーティング</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
+            参加希望・詳細のお問い合わせはリーダーまたは各マネージャーまでご連絡ください。
+          </p>
+        </div>
+        <span class="lg:hidden text-[11px] text-gold/80 tracking-wider">← スワイプで切り替え →</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div class="flex lg:grid lg:grid-cols-2 gap-4 lg:gap-6 items-start overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0 no-scrollbar">
 
         <!-- MT 1: 12/27 Ehime -->
-        <article class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+        <article class="w-[88%] sm:w-[75%] lg:w-auto shrink-0 snap-center glass-panel rounded-2xl overflow-hidden flex flex-col">
           <div class="relative bg-black aspect-[4/5] flex items-center justify-center overflow-hidden">
             <img
               src="./ehime-mt-1227.jpg"
@@ -498,7 +512,7 @@
         </article>
 
         <!-- MT 2: 2/6 Kyushu -->
-        <article class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+        <article class="w-[88%] sm:w-[75%] lg:w-auto shrink-0 snap-center glass-panel rounded-2xl overflow-hidden flex flex-col">
           <div class="relative bg-black aspect-[4/5] flex items-center justify-center overflow-hidden">
             <img
               src="./lexlinks-mt-0206.jpg"
@@ -541,21 +555,24 @@
           <p class="text-[11px] tracking-[0.26em] text-gold uppercase mb-1.5">OFFICIAL MOVIE · YOUTUBE</p>
           <h2 class="text-2xl sm:text-3xl font-semibold text-white">BLACKLIST JAPAN YouTube</h2>
           <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
-            ミーティングのダイジェストやメンバー車両の走行ムービーを公開中。
+            LEXUS SPECIAL MEETING のダイジェストムービーを公開中。
           </p>
         </div>
-        <a
-          href="https://www.youtube.com/@BLACKLISTJAPAN"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-lg border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 text-xs font-semibold tracking-wider transition shrink-0"
-        >
-          <span>公式チャンネルを見る</span>
-          <span>↗</span>
-        </a>
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span class="lg:hidden text-[11px] text-gold/80 tracking-wider">← スワイプで切り替え →</span>
+          <a
+            href="https://www.youtube.com/@BLACKLISTJAPAN"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 text-xs font-semibold tracking-wider transition shrink-0"
+          >
+            <span>公式チャンネルを見る</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
 
-      <div id="youtube-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      <div id="youtube-grid" class="flex lg:grid lg:grid-cols-2 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0 no-scrollbar"></div>
     </section>
 
     <!-- GUEST LOCK CARD (Visible only in Guest mode) -->
@@ -589,7 +606,10 @@
           <p class="text-[11px] tracking-[0.26em] text-gold uppercase mb-1.5">MEMBER EXCLUSIVE · APPAREL &amp; GOODS</p>
           <h2 class="text-2xl sm:text-3xl font-semibold text-white">BLACKLIST COLLECTION</h2>
         </div>
-        <p class="text-xs text-zinc-400">単品購入可能・個別自由注文時の価格</p>
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span class="sm:hidden text-[11px] text-gold/80 tracking-wider">← スワイプで切り替え →</span>
+          <p class="text-xs text-zinc-400">単品購入可能・個別自由注文時の価格</p>
+        </div>
       </div>
 
       <!-- 1. Cover Image (Uncropped) -->
@@ -601,8 +621,8 @@
         />
       </div>
 
-      <!-- 2 ~ 7. Catalog Items Grid -->
-      <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6"></div>
+      <!-- 2 ~ 7. Catalog Items Grid (Mobile: Horizontal Swipe / PC: Grid) -->
+      <div id="collection-grid" class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 no-scrollbar"></div>
 
       <!-- 8. AI Model Lookbook -->
       <div class="glass-panel rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
@@ -959,21 +979,15 @@
 
     const YOUTUBE_VIDEOS = [
       {
-        id: 'yFmBCAv8Axk',
-        title: 'LEXUS LC＆RC 2026.10.18 EHIME JAPAN',
-        tag: 'EHIME · 4:04',
-        date: '2026.10.19'
-      },
-      {
         id: 'jd5VurzWZeg',
         title: 'LEXUS SPECIAL MEETING vol.5 2026.9.22 PRODUCED BY BLACKLIST',
-        tag: 'OSAKA · SPECIAL MT',
+        tag: 'VOL.5 · OSAKA',
         date: '2026.09.24'
       },
       {
         id: '2-BDcescuSU',
         title: '2024.10.13 LEXUS SPECIAL MEETING vol.4 ダイジェストムービー',
-        tag: 'OSAKA · 157 LEXUS',
+        tag: 'VOL.4 · 157 LEXUS',
         date: '2024.10.16'
       }
     ];
@@ -1122,7 +1136,7 @@
         href="https://www.youtube.com/watch?v=${v.id}"
         target="_blank"
         rel="noopener noreferrer"
-        class="group glass-panel rounded-2xl overflow-hidden flex flex-col justify-between hover:border-gold/40 transition"
+        class="w-[88%] sm:w-[75%] lg:w-auto shrink-0 snap-center group glass-panel rounded-2xl overflow-hidden flex flex-col justify-between hover:border-gold/40 transition"
       >
         <div class="relative bg-black aspect-video overflow-hidden">
           <img
@@ -1133,20 +1147,20 @@
             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-          <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/80 border border-gold/40 text-[10px] font-semibold text-gold tracking-wider">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 border border-gold/40 text-[11px] font-semibold text-gold tracking-wider">
             ${v.tag}
           </span>
           <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-black/75 border border-gold/60 group-hover:bg-gold group-hover:text-black text-gold flex items-center justify-center shadow-lg transition">
-              <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <div class="w-14 h-14 rounded-full bg-black/75 border border-gold/60 group-hover:bg-gold group-hover:text-black text-gold flex items-center justify-center shadow-lg transition">
+              <svg class="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
         </div>
-        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2">
-          <h3 class="text-sm font-semibold text-white leading-snug group-hover:text-gold transition line-clamp-2">
+        <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-semibold text-white leading-snug group-hover:text-gold transition">
             ${v.title}
           </h3>
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
+          <div class="flex items-center justify-between text-xs text-zinc-400 pt-1">
             <span>${v.date}</span>
             <span class="text-gold/90 group-hover:translate-x-0.5 transition">YouTubeで視聴 ↗</span>
           </div>
@@ -1160,7 +1174,7 @@
         ? 'w-full h-full object-contain'
         : 'w-full h-full object-cover object-top';
       return `
-        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div class="w-[82%] shrink-0 snap-center sm:w-auto glass-panel rounded-2xl overflow-hidden flex flex-col justify-between">
           <div class="relative bg-black aspect-[15/16] overflow-hidden">
             <img src="${item.img}" alt="${item.title}" class="${imgClass}" />
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/85 border border-gold/40 text-[11px] font-semibold text-gold">
