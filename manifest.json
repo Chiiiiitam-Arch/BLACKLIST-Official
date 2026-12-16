@@ -1,0 +1,17 @@
+{
+  "name": "BLACKLIST — LEXUS OWNERS TEAM",
+  "short_name": "BLACKLIST",
+  "description": "LEXUS OWNERS TEAM 公式ウェブサイト",
+  "start_url": "/BLACKLIST-Official/",
+  "scope": "/BLACKLIST-Official/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    {
+      "src": "./BLACKLIST-605243-03-stacked-black-bg.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
