@@ -2356,6 +2356,20 @@
     renderRoster();
     renderJapanMap();
     renderHeroWorldMap();
+
+     // ---------- メンバー限定グッズ 時限公開（2026/12/16 23:59まで） ----------
+    const GOODS_DEADLINE = new Date('2026-12-17T00:00:00+09:00').getTime();
+    function syncGoodsSchedule() {
+      const goodsEl = document.getElementById('goods-section');
+      if (goodsEl && Date.now() >= GOODS_DEADLINE) {
+        goodsEl.remove();
+      }
+    }
+    syncGoodsSchedule();
+    if (Date.now() < GOODS_DEADLINE) {
+      setTimeout(syncGoodsSchedule, GOODS_DEADLINE - Date.now() + 500);
+    }
+
   </script>
 </body>
 </html>
