@@ -49,7 +49,6 @@
     .subtle-border {
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    /* ピンの位置ズレを防ぐため外側の .chapter-pin には transform ホバーを付けない */
     .chapter-pin {
       cursor: pointer;
     }
@@ -82,7 +81,6 @@
       stroke: #d4af63;
       stroke-width: 1.2px;
     }
-    /* 横スワイプカルーセル用スクロールバー非表示 */
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -90,7 +88,6 @@
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -108,7 +105,7 @@
 
   <!-- ================= ENTRANCE GATE ================= -->
   <div id="entrance-gate" class="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-obsidian/95 backdrop-blur-xl px-4 py-8 overflow-y-auto">
-    <div class="my-auto w-full max-w-2xl rounded-2xl bg-black border border-gold/20 shadow-[0_30px_90px_rgba(0,0,0,0.9)] p-6 sm:p-10">
+    <div class="my-auto w-full max-w-4xl rounded-2xl bg-black border border-gold/20 shadow-[0_30px_90px_rgba(0,0,0,0.9)] p-6 sm:p-10">
       <div class="text-center mb-8">
         <img
           src="./BLACKLIST-605243-03-stacked-black-bg.jpg"
@@ -120,20 +117,19 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
         <!-- Guest Pass -->
         <div class="rounded-xl bg-[#0b0b0f] border border-white/10 p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-[11px] text-zinc-400 mb-3">
               <span class="inline-flex items-center gap-1.5 font-medium tracking-wider text-zinc-300">
-                <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
                 PUBLIC
               </span>
               <span class="text-zinc-500">合言葉不要</span>
             </div>
             <h2 class="text-lg font-semibold text-white mb-2">Guest Pass</h2>
             <p class="text-xs leading-relaxed text-zinc-400">
-              日本全国の拠点分布マップ（19拠点・27台）、在籍車種ラインナップ、メンバーニックネーム・Instagramリンク、MT開催予告をご覧いただけます。
+              全国の拠点マップ（19拠点・27台）、在籍車種、MT開催予告の閲覧、および幹部への直接チャットが可能です。
             </p>
           </div>
           <button
@@ -150,14 +146,13 @@
           <div>
             <div class="flex items-center justify-between text-[11px] mb-3">
               <span class="inline-flex items-center gap-1.5 font-medium tracking-wider text-gold">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
                 MEMBERS ONLY
               </span>
               <span class="text-gold/70">合言葉必須</span>
             </div>
             <h2 class="text-lg font-semibold text-white mb-2">Member Pass</h2>
             <p class="text-xs leading-relaxed text-zinc-400 mb-4">
-              メンバー限定グッズ、MT詳細、BLACKLIST COLLECTION カタログ、LA CHAPTER（First Edition）をすべて閲覧できます。
+              限定グッズ、MT詳細、COLLECTION、LA CHAPTERの閲覧、および幹部との専用チャットが可能です。
             </p>
           </div>
           <form id="member-gate-form" class="space-y-2.5">
@@ -165,7 +160,7 @@
               id="gate-passphrase-input"
               type="password"
               autocomplete="off"
-              placeholder="合言葉を入力"
+              placeholder="メンバー合言葉を入力"
               class="w-full rounded-lg bg-black/70 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold transition"
             />
             <p id="gate-error-msg" class="hidden text-[11px] text-rose-400">合言葉が正しくありません。</p>
@@ -174,6 +169,38 @@
               class="w-full py-2.5 px-4 rounded-lg bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-widest transition"
             >
               MEMBER PASS で開く
+            </button>
+          </form>
+        </div>
+
+        <!-- Executive Pass (幹部専用) -->
+        <div class="rounded-xl bg-[#120d08] border border-amber-500/40 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-3">
+              <span class="inline-flex items-center gap-1.5 font-semibold tracking-wider text-amber-400">
+                EXECUTIVE ONLY
+              </span>
+              <span class="text-amber-400/70">幹部専用パス</span>
+            </div>
+            <h2 class="text-lg font-semibold text-white mb-2">Executive Pass</h2>
+            <p class="text-xs leading-relaxed text-zinc-400 mb-4">
+              リーダー・マネージャー専用。メンバー全機能に加え、外部・一般メンバー全スレッドのチャット返信管理ができます。
+            </p>
+          </div>
+          <form id="exec-gate-form" class="space-y-2.5">
+            <input
+              id="gate-exec-input"
+              type="password"
+              autocomplete="off"
+              placeholder="幹部専用パスワードを入力"
+              class="w-full rounded-lg bg-black/70 border border-amber-500/30 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition"
+            />
+            <p id="gate-exec-error-msg" class="hidden text-[11px] text-rose-400">幹部パスワードが正しくありません。</p>
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-semibold tracking-widest transition"
+            >
+              幹部パスで開く
             </button>
           </form>
         </div>
@@ -201,14 +228,21 @@
         <a href="#roadmap-section" class="hover:text-gold transition">ROADMAP</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <span id="access-badge" class="px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-white/15 text-zinc-300 bg-white/5">
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-header-chat"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-gold/15 border border-gold/40 text-gold hover:bg-gold/25 transition"
+        >
+          幹部チャット
+        </button>
+        <span id="access-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-white/15 text-zinc-300 bg-white/5">
           GUEST PASS
         </span>
         <button
           id="btn-switch-pass"
           type="button"
-          class="px-3 py-1.5 rounded-lg text-[11px] font-medium border border-gold/40 text-gold hover:bg-gold/10 transition"
+          class="px-3 py-1.5 rounded-lg text-[11px] font-medium border border-white/15 text-zinc-300 hover:border-gold/40 hover:text-gold transition"
         >
           PASS 切替
         </button>
@@ -391,14 +425,14 @@
       </div>
     </section>
 
-    <!-- UPCOMING MEETINGS (PATTERN B: PUBLIC PR / MEMBER DETAIL) -->
+    <!-- UPCOMING MEETINGS -->
     <section id="events-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <p class="text-[11px] tracking-[0.26em] text-gold uppercase mb-1.5">UPCOMING MEETINGS · PR</p>
           <h2 class="text-2xl sm:text-3xl font-semibold text-white">開催予定ミーティング</h2>
           <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
-            参加希望・詳細のお問い合わせはリーダーまたは各マネージャーまでご連絡ください。
+            参加希望・詳細のお問い合わせは幹部チャット、またはリーダー・各マネージャーまでご連絡ください。
           </p>
         </div>
         <span class="lg:hidden text-[11px] text-gold/80 tracking-wider">← スワイプで切り替え →</span>
@@ -427,7 +461,7 @@
               </div>
               <h3 class="text-lg font-semibold text-white mb-2">BLACKLIST プライベートMT（愛媛）</h3>
               <p class="text-xs text-zinc-400 leading-relaxed">
-                BLACKLIST主体・交流LEXUSオーナーを含むプライベートミーティング。参加ご希望の方はリーダーまたはマネージャーまでお問い合わせください。
+                BLACKLIST主体・交流LEXUSオーナーを含むプライベートミーティング。参加ご希望の方は幹部チャットまたはマネージャーまでお問い合わせください。
               </p>
 
               <!-- Member-only detail -->
@@ -532,7 +566,7 @@
               </div>
               <h3 class="text-lg font-semibold text-white mb-2">LEXLINKS × BLACKLIST 合同MT</h3>
               <p class="text-xs text-zinc-400 leading-relaxed">
-                大分エリアにて開催予定の合同ミーティング（画像PRシェアOK）。詳細・参加のお問い合わせはリーダーまたはマネージャーまでご連絡ください。
+                大分エリアにて開催予定の合同ミーティング（画像PRシェアOK）。詳細・参加のお問い合わせは幹部チャットまたはマネージャーまでご連絡ください。
               </p>
 
               <!-- Member-only detail -->
@@ -548,7 +582,7 @@
       </div>
     </section>
 
-    <!-- OFFICIAL YOUTUBE (PUBLIC: VISIBLE TO BOTH GUEST & MEMBER) -->
+    <!-- OFFICIAL YOUTUBE -->
     <section id="youtube-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
@@ -599,7 +633,7 @@
       </div>
     </section>
 
-    <!-- MEMBER EXCLUSIVE: BLACKLIST COLLECTION (1 -> 8 Exact Order) -->
+    <!-- MEMBER EXCLUSIVE: BLACKLIST COLLECTION -->
     <section id="collection-section" class="member-only-section hidden max-w-7xl mx-auto px-4 sm:px-6 pt-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
@@ -612,7 +646,7 @@
         </div>
       </div>
 
-      <!-- 1. Cover Image (Uncropped) -->
+      <!-- 1. Cover Image -->
       <div class="glass-panel rounded-2xl overflow-hidden mb-6 bg-black">
         <img
           src="./BLACKLIST-COLLECTION-.jpg"
@@ -621,7 +655,7 @@
         />
       </div>
 
-      <!-- 2 ~ 7. Catalog Items Grid (Mobile: Horizontal Swipe / PC: Grid) -->
+      <!-- 2 ~ 7. Catalog Items Grid -->
       <div id="collection-grid" class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 no-scrollbar"></div>
 
       <!-- 8. AI Model Lookbook -->
@@ -701,7 +735,6 @@
           <div>
             <p class="font-display text-xs tracking-[0.22em] text-gold uppercase mb-4">FOUNDING MEMBERS</p>
             <div class="divide-y divide-white/10">
-              <!-- Caroline -->
               <div class="py-4 first:pt-0">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div class="flex items-center gap-2">
@@ -717,7 +750,6 @@
                 </p>
               </div>
 
-              <!-- Tony -->
               <div class="py-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div class="flex items-center gap-2">
@@ -730,7 +762,6 @@
                 </p>
               </div>
 
-              <!-- Steve -->
               <div class="py-4 last:pb-0">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <div class="flex items-center gap-2">
@@ -785,9 +816,9 @@
 
         <div class="glass-panel rounded-2xl p-6">
           <span class="inline-block text-[10px] tracking-widest uppercase text-gold mb-3">PHASE 03</span>
-          <h3 class="text-base font-semibold text-white mb-2">2-GATE ACCESS</h3>
+          <h3 class="text-base font-semibold text-white mb-2">3-GATE ACCESS</h3>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            一般向けPR情報とメンバー限定コンテンツ（MT詳細・アパレル・海外支部情報）を明確に分けた運用体制。
+            一般向けPR情報・メンバー限定コンテンツ・幹部専用チャット管理の3段階で安全に運用する体制。
           </p>
         </div>
       </div>
@@ -810,6 +841,147 @@
     </div>
   </footer>
 
+  <!-- ================= FLOATING CHAT BUTTON ================= -->
+  <button
+    id="btn-floating-chat"
+    type="button"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-wider shadow-[0_12px_32px_rgba(212,175,99,0.35)] transition"
+  >
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+    <span id="floating-chat-label">幹部へチャット</span>
+  </button>
+
+  <!-- ================= CHAT DRAWER MODAL ================= -->
+  <div id="chat-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm sm:p-4">
+    <div class="w-full sm:max-w-2xl h-[88vh] sm:h-[640px] rounded-t-2xl sm:rounded-2xl bg-[#0c0c10] border border-gold/25 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Chat Header -->
+      <div class="px-5 py-4 border-b border-white/10 bg-black/80 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="chat-header-title" class="text-sm sm:text-base font-semibold text-white">幹部直通チャット</span>
+            <span id="chat-role-pill" class="px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-white/10 text-zinc-300">GUEST</span>
+          </div>
+          <p id="chat-header-sub" class="text-[11px] text-zinc-400 mt-0.5">
+            一般メンバー・他の外部閲覧者には内容が見えない個別チャットです
+          </p>
+        </div>
+        <button
+          id="btn-close-chat"
+          type="button"
+          class="w-8 h-8 rounded-full bg-white/5 border border-white/15 text-zinc-300 hover:text-gold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- VIEW A: USER (Guest / Member) -->
+      <div id="chat-user-view" class="flex-1 flex flex-col overflow-hidden">
+        <!-- Nickname Setup -->
+        <div id="chat-name-setup" class="p-6 flex-1 flex flex-col justify-center max-w-md mx-auto w-full">
+          <p class="text-xs font-semibold tracking-wider text-gold uppercase mb-2">DIRECT MESSAGE TO EXECUTIVES</p>
+          <h3 class="text-lg font-semibold text-white mb-2">幹部との個別チャットを開始</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-5">
+            リーダー・マネージャーのみが閲覧・返信できる専用チャットです。最初に表示名（ニックネームや車種など）を入力してください。
+          </p>
+          <form id="chat-name-form" class="space-y-3">
+            <input
+              id="chat-nickname-input"
+              type="text"
+              required
+              maxlength="30"
+              placeholder="例：RIKI / 愛媛 LC500h / 加入希望 田中"
+              class="w-full rounded-xl bg-black border border-white/15 px-4 py-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
+            />
+            <button
+              type="submit"
+              class="w-full py-3 rounded-xl bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-widest transition"
+            >
+              チャットを始める
+            </button>
+          </form>
+        </div>
+
+        <!-- User Active Thread -->
+        <div id="chat-user-thread" class="hidden flex-1 flex flex-col overflow-hidden">
+          <div class="px-5 py-2.5 bg-white/[0.03] border-b border-white/10 flex items-center justify-between text-xs shrink-0">
+            <span class="text-zinc-400">送信者名：<strong id="chat-current-name" class="text-white"></strong></span>
+            <button id="btn-change-nickname" type="button" class="text-[11px] text-gold hover:underline">名前変更</button>
+          </div>
+          <div id="user-messages-box" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+          <form id="user-send-form" class="p-3 sm:p-4 border-t border-white/10 bg-black/70 flex items-center gap-2 shrink-0">
+            <input
+              id="user-message-input"
+              type="text"
+              required
+              maxlength="500"
+              placeholder="幹部へのメッセージを入力..."
+              class="flex-1 rounded-xl bg-[#121218] border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-xl bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-wider shrink-0 transition"
+            >
+              送信
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- VIEW B: EXECUTIVE (幹部専用管理画面) -->
+      <div id="chat-exec-view" class="hidden flex-1 flex flex-col sm:flex-row overflow-hidden">
+        <!-- Thread List -->
+        <div id="exec-thread-list-pane" class="w-full sm:w-64 border-b sm:border-b-0 sm:border-r border-white/10 flex flex-col overflow-hidden shrink-0 max-h-[42%] sm:max-h-none">
+          <div class="px-4 py-2.5 bg-white/[0.03] border-b border-white/10 flex items-center justify-between text-[11px]">
+            <span class="font-semibold text-amber-400 tracking-wider">受信スレッド一覧</span>
+            <span id="exec-thread-count" class="text-zinc-400">0件</span>
+          </div>
+          <div id="exec-threads-list" class="flex-1 overflow-y-auto divide-y divide-white/10"></div>
+        </div>
+
+        <!-- Selected Thread Conversation -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+          <div id="exec-no-thread" class="flex-1 flex items-center justify-center p-6 text-center text-xs text-zinc-500">
+            左のリストから相手を選択するとメッセージの閲覧・返信ができます。
+          </div>
+
+          <div id="exec-active-thread" class="hidden flex-1 flex flex-col overflow-hidden">
+            <div class="px-4 py-2.5 bg-white/[0.03] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="exec-peer-name" class="text-xs font-semibold text-white truncate"></span>
+                <span id="exec-peer-badge" class="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase shrink-0"></span>
+              </div>
+              <input
+                id="exec-sender-name"
+                type="text"
+                value="幹部"
+                maxlength="20"
+                placeholder="返信者名(例: RIKI)"
+                class="w-28 rounded bg-black/70 border border-white/15 px-2 py-1 text-[11px] text-gold focus:outline-none focus:border-gold"
+              />
+            </div>
+            <div id="exec-messages-box" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <form id="exec-send-form" class="p-3 border-t border-white/10 bg-black/70 flex items-center gap-2 shrink-0">
+              <input
+                id="exec-message-input"
+                type="text"
+                required
+                maxlength="500"
+                placeholder="返信を入力..."
+                class="flex-1 rounded-xl bg-[#121218] border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-semibold tracking-wider shrink-0 transition"
+              >
+                返信
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= LIGHTBOX MODAL ================= -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="relative max-w-4xl w-full rounded-2xl bg-[#0e0e12] border border-white/15 overflow-hidden shadow-2xl">
@@ -830,230 +1002,79 @@
     </div>
   </div>
 
-  <!-- ================= SCRIPTS ================= -->
-  <script>
-    // ---------- 1. CHAPTER ROSTER DATA (19 Prefectures, 27 Vehicles) ----------
+  <!-- ================= APP & FIREBASE SCRIPTS ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // ---------- FIREBASE CONFIGURATION ----------
+    const firebaseConfig = {
+      apiKey: "AIzaSyCrm_i8lm-2-y6ciSR8I0sOIasnw2lmEZg",
+      authDomain: "blacklist-official.firebaseapp.com",
+      projectId: "blacklist-official",
+      storageBucket: "blacklist-official.firebasestorage.app",
+      messagingSenderId: "571740965514",
+      appId: "1:571740965514:web:8d973b7d95e33cc49ebb73"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ---------- PASSWORDS (必要に応じて変更可) ----------
+    const MEMBER_PASS = 'BLACKRIST';
+    const EXEC_PASS = 'BLACKRIST-EXEC';
+
+    // ---------- CHAPTER ROSTER DATA ----------
     const CHAPTERS = [
-      {
-        pref: '北海道',
-        coords: [141.3469, 43.0643],
-        members: [
-          { name: 'JUNICHI', role: null, model: 'RX200t', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/junichiuemura/' }
-        ]
-      },
-      {
-        pref: '宮城',
-        coords: [140.8721, 38.2686],
-        members: [
-          { name: 'レイヤ', role: null, model: 'LC500h', grade: '', color: 'Red', ig: 'https://www.instagram.com/reiya_photographer/' }
-        ]
-      },
-      {
-        pref: '群馬',
-        coords: [139.0605, 36.3907],
-        members: [
-          { name: 'CHIKA', role: null, model: 'RX450h', grade: 'version L', color: 'Silver', ig: 'https://www.instagram.com/chika_chika_1129/' }
-        ]
-      },
-      {
-        pref: '埼玉',
-        coords: [139.6490, 35.8570],
-        members: [
-          { name: 'KAZUMA', role: null, model: 'NX300h', grade: 'version L', color: 'White', ig: 'https://www.instagram.com/kzxx_8800/' }
-        ]
-      },
-      {
-        pref: '山梨',
-        coords: [138.5685, 35.6641],
-        members: [
-          { name: 'GURI', role: 'MANAGER', model: 'RX350', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/griokougen2525/' }
-        ]
-      },
-      {
-        pref: '静岡',
-        coords: [138.3831, 34.9769],
-        members: [
-          { name: 'たくや', role: null, model: 'RX450h', grade: 'version L', color: 'Black', ig: null }
-        ]
-      },
-      {
-        pref: '愛知',
-        coords: [136.9066, 35.1802],
-        members: [
-          { name: 'シズマ', role: null, model: 'IS500', grade: 'F SPORT Performance', color: 'Gray', ig: 'https://www.instagram.com/is500__zuma/' }
-        ]
-      },
-      {
-        pref: '三重',
-        coords: [136.5086, 34.7303],
-        members: [
-          { name: 'HARU', role: null, model: 'IS300h', grade: 'F SPORT', color: 'White', ig: null }
-        ]
-      },
-      {
-        pref: '滋賀',
-        coords: [135.8686, 35.0045],
-        members: [
-          { name: 'ちひろ', role: null, model: 'NX300', grade: 'Spice & Chic', color: 'Black', ig: 'https://www.instagram.com/_wisdom_dr_/' }
-        ]
-      },
-      {
-        pref: '大阪',
-        coords: [135.5200, 34.6863],
-        members: [
-          { name: 'ITOKAZU', role: null, model: 'RX450h', grade: 'version L', color: 'White', ig: 'https://www.instagram.com/lexus_life33/' }
-        ]
-      },
-      {
-        pref: '兵庫',
-        coords: [135.1831, 34.6913],
-        members: [
-          { name: 'かっちゃん', role: null, model: 'RC300h', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/rc_katsu1001/' }
-        ]
-      },
-      {
-        pref: '奈良',
-        coords: [135.8329, 34.6853],
-        members: [
-          { name: 'ずーやん', role: null, model: 'RX200t', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/lexus200yan/' }
-        ]
-      },
-      {
-        pref: '和歌山',
-        coords: [135.1675, 34.2261],
-        members: [
-          { name: '悠人', role: null, model: 'NX350h', grade: 'F SPORT', color: 'Black', ig: null },
-          { name: 'まや', role: null, model: 'GS250', grade: 'F SPORT', color: 'Black', ig: 'https://www.instagram.com/maya_8612/' }
-        ]
-      },
-      {
-        pref: '島根',
-        coords: [133.0505, 35.4723],
-        members: [
-          { name: '龍翔', role: null, model: 'IS300', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/is_88_ry/' }
-        ]
-      },
-      {
-        pref: '広島',
-        coords: [132.4596, 34.3966],
-        members: [
-          { name: 'RYO', role: 'MANAGER', model: 'RX500h', grade: 'F SPORT Performance', color: 'Black', ig: 'https://www.instagram.com/bot3atry/' },
-          { name: 'ハセ', role: null, model: 'IS500', grade: 'F SPORT Performance', color: 'White', ig: 'https://www.instagram.com/tattatar_1005/' }
-        ]
-      },
-      {
-        pref: '香川',
-        coords: [134.0433, 34.3401],
-        members: [
-          { name: 'はるぼむ', role: null, model: 'RX300', grade: 'version L', color: 'White', ig: 'https://www.instagram.com/haruki_rxpomeil/' },
-          { name: 'こーた', role: null, model: 'RX300', grade: 'version L', color: 'Black', ig: null }
-        ]
-      },
-      {
-        pref: '愛媛',
-        coords: [132.7657, 33.8416],
-        members: [
-          { name: 'RIKI', role: 'LEADER', model: 'LC500h', grade: '', color: 'Red', ig: 'https://www.instagram.com/blacklist.japan/' },
-          { name: '雅旨', role: null, model: 'LC500h', grade: '', color: 'White', ig: 'https://www.instagram.com/masamune_fxse/' },
-          { name: 'たいし', role: 'MANAGER', model: 'LS500', grade: 'version L', color: 'Black', ig: 'https://www.instagram.com/ls500_ver.l/' },
-          { name: '大輔', role: null, model: 'RX300', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/lex_rx0007/' }
-        ]
-      },
-      {
-        pref: '福岡',
-        coords: [130.4180, 33.6064],
-        members: [
-          { name: 'マサヤ', role: null, model: 'RX350', grade: 'F SPORT', color: 'White', ig: null },
-          { name: 'HIROKI', role: null, model: 'IS500', grade: 'F SPORT Performance', color: 'Black/Gray', ig: null },
-          { name: 'MISA', role: null, model: 'NX300h', grade: 'F SPORT', color: 'White', ig: null }
-        ]
-      },
-      {
-        pref: '大分',
-        coords: [131.6126, 33.2382],
-        members: [
-          { name: 'TRIPLE', role: null, model: 'NX250', grade: 'version L', color: 'Khaki', ig: 'https://www.instagram.com/aka.tpl/' }
-        ]
-      }
+      { pref: '北海道', coords: [141.3469, 43.0643], members: [{ name: 'JUNICHI', role: null, model: 'RX200t', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/junichiuemura/' }] },
+      { pref: '宮城', coords: [140.8721, 38.2686], members: [{ name: 'レイヤ', role: null, model: 'LC500h', grade: '', color: 'Red', ig: 'https://www.instagram.com/reiya_photographer/' }] },
+      { pref: '群馬', coords: [139.0605, 36.3907], members: [{ name: 'CHIKA', role: null, model: 'RX450h', grade: 'version L', color: 'Silver', ig: 'https://www.instagram.com/chika_chika_1129/' }] },
+      { pref: '埼玉', coords: [139.6490, 35.8570], members: [{ name: 'KAZUMA', role: null, model: 'NX300h', grade: 'version L', color: 'White', ig: 'https://www.instagram.com/kzxx_8800/' }] },
+      { pref: '山梨', coords: [138.5685, 35.6641], members: [{ name: 'GURI', role: 'MANAGER', model: 'RX350', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/griokougen2525/' }] },
+      { pref: '静岡', coords: [138.3831, 34.9769], members: [{ name: 'たくや', role: null, model: 'RX450h', grade: 'version L', color: 'Black', ig: null }] },
+      { pref: '愛知', coords: [136.9066, 35.1802], members: [{ name: 'シズマ', role: null, model: 'IS500', grade: 'F SPORT Performance', color: 'Gray', ig: 'https://www.instagram.com/is500__zuma/' }] },
+      { pref: '三重', coords: [136.5086, 34.7303], members: [{ name: 'HARU', role: null, model: 'IS300h', grade: 'F SPORT', color: 'White', ig: null }] },
+      { pref: '滋賀', coords: [135.8686, 35.0045], members: [{ name: 'ちひろ', role: null, model: 'NX300', grade: 'Spice & Chic', color: 'Black', ig: 'https://www.instagram.com/_wisdom_dr_/' }] },
+      { pref: '大阪', coords: [135.5200, 34.6863], members: [{ name: 'ITOKAZU', role: null, model: 'RX450h', grade: 'version L', color: 'White', ig: 'https://www.instagram.com/lexus_life33/' }] },
+      { pref: '兵庫', coords: [135.1831, 34.6913], members: [{ name: 'かっちゃん', role: null, model: 'RC300h', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/rc_katsu1001/' }] },
+      { pref: '奈良', coords: [135.8329, 34.6853], members: [{ name: 'ずーやん', role: null, model: 'RX200t', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/lexus200yan/' }] },
+      { pref: '和歌山', coords: [135.1675, 34.2261], members: [{ name: '悠人', role: null, model: 'NX350h', grade: 'F SPORT', color: 'Black', ig: null }, { name: 'まや', role: null, model: 'GS250', grade: 'F SPORT', color: 'Black', ig: 'https://www.instagram.com/maya_8612/' }] },
+      { pref: '島根', coords: [133.0505, 35.4723], members: [{ name: '龍翔', role: null, model: 'IS300', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/is_88_ry/' }] },
+      { pref: '広島', coords: [132.4596, 34.3966], members: [{ name: 'RYO', role: 'MANAGER', model: 'RX500h', grade: 'F SPORT Performance', color: 'Black', ig: 'https://www.instagram.com/bot3atry/' }, { name: 'ハセ', role: null, model: 'IS500', grade: 'F SPORT Performance', color: 'White', ig: 'https://www.instagram.com/tattatar_1005/' }] },
+      { pref: '香川', coords: [134.0433, 34.3401], members: [{ name: 'はるぼむ', role: null, model: 'RX300', grade: 'version L', color: 'White', ig: 'https://www.instagram.com/haruki_rxpomeil/' }, { name: 'こーた', role: null, model: 'RX300', grade: 'version L', color: 'Black', ig: null }] },
+      { pref: '愛媛', coords: [132.7657, 33.8416], members: [{ name: 'RIKI', role: 'LEADER', model: 'LC500h', grade: '', color: 'Red', ig: 'https://www.instagram.com/blacklist.japan/' }, { name: '雅旨', role: null, model: 'LC500h', grade: '', color: 'White', ig: 'https://www.instagram.com/masamune_fxse/' }, { name: 'たいし', role: 'MANAGER', model: 'LS500', grade: 'version L', color: 'Black', ig: 'https://www.instagram.com/ls500_ver.l/' }, { name: '大輔', role: null, model: 'RX300', grade: 'F SPORT', color: 'White', ig: 'https://www.instagram.com/lex_rx0007/' }] },
+      { pref: '福岡', coords: [130.4180, 33.6064], members: [{ name: 'マサヤ', role: null, model: 'RX350', grade: 'F SPORT', color: 'White', ig: null }, { name: 'HIROKI', role: null, model: 'IS500', grade: 'F SPORT Performance', color: 'Black/Gray', ig: null }, { name: 'MISA', role: null, model: 'NX300h', grade: 'F SPORT', color: 'White', ig: null }] },
+      { pref: '大分', coords: [131.6126, 33.2382], members: [{ name: 'TRIPLE', role: null, model: 'NX250', grade: 'version L', color: 'Khaki', ig: 'https://www.instagram.com/aka.tpl/' }] }
     ];
 
     const YOUTUBE_VIDEOS = [
-      {
-        id: 'jd5VurzWZeg',
-        title: 'LEXUS SPECIAL MEETING vol.5 2026.9.22 PRODUCED BY BLACKLIST',
-        tag: 'VOL.5 · OSAKA',
-        date: '2026.09.24'
-      },
-      {
-        id: '2-BDcescuSU',
-        title: '2024.10.13 LEXUS SPECIAL MEETING vol.4 ダイジェストムービー',
-        tag: 'VOL.4 · 157 LEXUS',
-        date: '2024.10.16'
-      }
+      { id: 'jd5VurzWZeg', title: 'LEXUS SPECIAL MEETING vol.5 2026.9.22 PRODUCED BY BLACKLIST', tag: 'VOL.5 · OSAKA', date: '2026.09.24' },
+      { id: '2-BDcescuSU', title: '2024.10.13 LEXUS SPECIAL MEETING vol.4 ダイジェストムービー', tag: 'VOL.4 · 157 LEXUS', date: '2024.10.16' }
     ];
 
     const COLLECTION_ITEMS = [
-      {
-        img: './BLACKLIST-COLLECTION-Tee.jpg',
-        title: 'T-SHIRT',
-        price: '¥5,850',
-        spec: 'サイズ展開：S 〜 XXXL',
-        btnLabel: 'サイズ表を見る',
-        isFull: false
-      },
-      {
-        img: './BLACKLIST-COLLECTION-SWEATSHIRT.jpg',
-        title: 'SWEAT SHIRT',
-        price: '¥7,830',
-        spec: 'サイズ展開：S 〜 XXL',
-        btnLabel: 'サイズ表を見る',
-        isFull: false
-      },
-      {
-        img: './BLACKLIST-COLLECTION-TRACKJACKET.jpg',
-        title: 'TRACK JACKET',
-        price: '¥10,570',
-        spec: 'サイズ展開：S 〜 XXL',
-        btnLabel: 'サイズ表を見る',
-        isFull: false
-      },
-      {
-        img: './BLACKLIST-COLLECTION-STADIUMJACKET.jpg',
-        title: 'STADIUM JACKET',
-        price: '¥13,640',
-        spec: 'サイズ展開：XS 〜 XXL',
-        btnLabel: 'サイズ表を見る',
-        isFull: false
-      },
-      {
-        img: './BLACKLIST-COLLECTION-ACRYLICKEYCHAIN.jpg',
-        title: 'ACRYLIC KEYCHAIN',
-        price: '¥780 〜 ¥1,400',
-        spec: 'Diamond 40mm ¥780 / 60mm ¥850 / Rectangle 20×70mm ¥1,400',
-        btnLabel: '詳細を見る',
-        isFull: true
-      },
-      {
-        img: './BLACKLIST-COLLECTION-STICKER.jpg',
-        title: 'STICKER',
-        price: '¥1,500',
-        spec: 'W200×H20mm · Black / Matte Gray / Matte Silver',
-        btnLabel: '詳細を見る',
-        isFull: true
-      }
+      { img: './BLACKLIST-COLLECTION-Tee.jpg', title: 'T-SHIRT', price: '¥5,850', spec: 'サイズ展開：S 〜 XXXL', btnLabel: 'サイズ表を見る', isFull: false },
+      { img: './BLACKLIST-COLLECTION-SWEATSHIRT.jpg', title: 'SWEAT SHIRT', price: '¥7,830', spec: 'サイズ展開：S 〜 XXL', btnLabel: 'サイズ表を見る', isFull: false },
+      { img: './BLACKLIST-COLLECTION-TRACKJACKET.jpg', title: 'TRACK JACKET', price: '¥10,570', spec: 'サイズ展開：S 〜 XXL', btnLabel: 'サイズ表を見る', isFull: false },
+      { img: './BLACKLIST-COLLECTION-STADIUMJACKET.jpg', title: 'STADIUM JACKET', price: '¥13,640', spec: 'サイズ展開：XS 〜 XXL', btnLabel: 'サイズ表を見る', isFull: false },
+      { img: './BLACKLIST-COLLECTION-ACRYLICKEYCHAIN.jpg', title: 'ACRYLIC KEYCHAIN', price: '¥780 〜 ¥1,400', spec: 'Diamond 40mm ¥780 / 60mm ¥850 / Rectangle 20×70mm ¥1,400', btnLabel: '詳細を見る', isFull: true },
+      { img: './BLACKLIST-COLLECTION-STICKER.jpg', title: 'STICKER', price: '¥1,500', spec: 'W200×H20mm · Black / Matte Gray / Matte Silver', btnLabel: '詳細を見る', isFull: true }
     ];
 
-    const COLOR_MAP = {
-      White: '#f5f5f5',
-      Black: '#1f1f24',
-      Red: '#dc2626',
-      Silver: '#9ca3af',
-      Gray: '#6b7280',
-      'Black/Gray': '#4b5563',
-      Khaki: '#6b705c'
-    };
+    const COLOR_MAP = { White: '#f5f5f5', Black: '#1f1f24', Red: '#dc2626', Silver: '#9ca3af', Gray: '#6b7280', 'Black/Gray': '#4b5563', Khaki: '#6b705c' };
 
-    // ---------- 2. GATE & ACCESS CONTROL ----------
+    // ---------- ACCESS MODE ('guest' | 'member' | 'exec') ----------
+    let currentRole = 'guest';
     const gateEl = document.getElementById('entrance-gate');
     const accessBadge = document.getElementById('access-badge');
     const heroStatsText = document.getElementById('hero-stats-text');
@@ -1068,33 +1089,49 @@
       document.body.scrollTop = 0;
     }
 
-    function setAccessMode(isMember) {
+    function setAccessRole(role) {
+      currentRole = role;
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
       gateEl.classList.add('hidden');
       document.body.style.overflow = '';
 
-      if (isMember) {
+      const isPrivileged = role === 'member' || role === 'exec';
+
+      if (role === 'exec') {
+        accessBadge.textContent = 'EXECUTIVE';
+        accessBadge.className = 'hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-amber-400/60 text-amber-300 bg-amber-500/15';
+        document.getElementById('btn-header-chat').textContent = '幹部チャット管理';
+        document.getElementById('floating-chat-label').textContent = '幹部チャット管理';
+      } else if (role === 'member') {
         accessBadge.textContent = 'MEMBER PASS';
-        accessBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-gold/50 text-gold bg-gold/10';
+        accessBadge.className = 'hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-gold/50 text-gold bg-gold/10';
+        document.getElementById('btn-header-chat').textContent = '幹部へチャット';
+        document.getElementById('floating-chat-label').textContent = '幹部へチャット';
+      } else {
+        accessBadge.textContent = 'GUEST PASS';
+        accessBadge.className = 'hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-white/15 text-zinc-300 bg-white/5';
+        document.getElementById('btn-header-chat').textContent = '幹部へチャット';
+        document.getElementById('floating-chat-label').textContent = '幹部へチャット';
+      }
+
+      if (isPrivileged) {
         heroStatsText.textContent = '27 Vehicles · 19 Prefectures · + LA';
         guestLockSection.classList.add('hidden');
         memberSections.forEach(el => el.classList.remove('hidden'));
         memberNavs.forEach(el => el.classList.remove('hidden'));
         memberBlocks.forEach(el => el.classList.remove('hidden'));
-        sessionStorage.setItem('blacklist_access', 'member');
         renderLaMap();
       } else {
-        accessBadge.textContent = 'GUEST PASS';
-        accessBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-white/15 text-zinc-300 bg-white/5';
         heroStatsText.textContent = '27 Vehicles · 19 Prefectures';
         guestLockSection.classList.remove('hidden');
         memberSections.forEach(el => el.classList.add('hidden'));
         memberNavs.forEach(el => el.classList.add('hidden'));
         memberBlocks.forEach(el => el.classList.add('hidden'));
-        sessionStorage.setItem('blacklist_access', 'guest');
       }
+
+      sessionStorage.setItem('blacklist_access_role', role);
 
       scrollToTopInstant();
       requestAnimationFrame(scrollToTopInstant);
@@ -1102,15 +1139,30 @@
       setTimeout(scrollToTopInstant, 250);
     }
 
-    document.getElementById('btn-guest-enter').addEventListener('click', () => setAccessMode(false));
+    document.getElementById('btn-guest-enter').addEventListener('click', () => setAccessRole('guest'));
 
     document.getElementById('member-gate-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const val = document.getElementById('gate-passphrase-input').value.trim().toUpperCase();
       const errEl = document.getElementById('gate-error-msg');
-      if (val === 'BLACKRIST') {
+      if (val === EXEC_PASS) {
         errEl.classList.add('hidden');
-        setAccessMode(true);
+        setAccessRole('exec');
+      } else if (val === MEMBER_PASS) {
+        errEl.classList.add('hidden');
+        setAccessRole('member');
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('exec-gate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('gate-exec-input').value.trim().toUpperCase();
+      const errEl = document.getElementById('gate-exec-error-msg');
+      if (val === EXEC_PASS) {
+        errEl.classList.add('hidden');
+        setAccessRole('exec');
       } else {
         errEl.classList.remove('hidden');
       }
@@ -1118,7 +1170,9 @@
 
     function openGate() {
       document.getElementById('gate-error-msg').classList.add('hidden');
+      document.getElementById('gate-exec-error-msg').classList.add('hidden');
       document.getElementById('gate-passphrase-input').value = '';
+      document.getElementById('gate-exec-input').value = '';
       gateEl.classList.remove('hidden');
       gateEl.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -1127,12 +1181,286 @@
     document.getElementById('btn-switch-pass').addEventListener('click', openGate);
     document.getElementById('btn-unlock-from-card').addEventListener('click', openGate);
 
-    const savedAccess = sessionStorage.getItem('blacklist_access');
-    if (savedAccess === 'member') setAccessMode(true);
-    else if (savedAccess === 'guest') setAccessMode(false);
-    else document.body.style.overflow = 'hidden';
+    const savedRole = sessionStorage.getItem('blacklist_access_role');
+    if (savedRole === 'exec' || savedRole === 'member' || savedRole === 'guest') {
+      setAccessRole(savedRole);
+    } else {
+      document.body.style.overflow = 'hidden';
+    }
 
-    // ---------- 3. YOUTUBE & COLLECTION RENDERING ----------
+    // ---------- CHAT SYSTEM (FIRESTORE) ----------
+    // 端末固有のシークレットID（他のユーザーから推測・閲覧できないスレッドID）
+    function getOrCreateClientToken() {
+      let token = localStorage.getItem('blacklist_chat_token');
+      if (!token) {
+        const arr = new Uint8Array(16);
+        crypto.getRandomValues(arr);
+        token = 'bl_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem('blacklist_chat_token', token);
+      }
+      return token;
+    }
+
+    const clientToken = getOrCreateClientToken();
+    let userNickname = localStorage.getItem('blacklist_chat_nickname') || '';
+    let unsubUserMessages = null;
+    let unsubExecThreads = null;
+    let unsubExecMessages = null;
+    let selectedExecThreadId = null;
+
+    const chatModal = document.getElementById('chat-modal');
+    const chatUserView = document.getElementById('chat-user-view');
+    const chatExecView = document.getElementById('chat-exec-view');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openChatModal() {
+      chatModal.classList.remove('hidden');
+      chatModal.classList.add('flex');
+
+      const rolePill = document.getElementById('chat-role-pill');
+      const headerTitle = document.getElementById('chat-header-title');
+      const headerSub = document.getElementById('chat-header-sub');
+
+      if (currentRole === 'exec') {
+        headerTitle.textContent = '幹部専用チャット管理';
+        headerSub.textContent = '外部・一般メンバーからの個別メッセージ一覧（メンバー同士は非公開）';
+        rolePill.textContent = 'EXECUTIVE';
+        rolePill.className = 'px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        chatUserView.classList.add('hidden');
+        chatExecView.classList.remove('hidden');
+        startExecThreadsListener();
+      } else {
+        headerTitle.textContent = '幹部直通チャット';
+        headerSub.textContent = '他の一般メンバーや外部閲覧者には内容が見えない個別チャットです';
+        if (currentRole === 'member') {
+          rolePill.textContent = 'MEMBER';
+          rolePill.className = 'px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-gold/20 text-gold border border-gold/40';
+        } else {
+          rolePill.textContent = 'GUEST';
+          rolePill.className = 'px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-white/10 text-zinc-300';
+        }
+        chatExecView.classList.add('hidden');
+        chatUserView.classList.remove('hidden');
+        setupUserChatState();
+      }
+    }
+
+    function closeChatModal() {
+      chatModal.classList.add('hidden');
+      chatModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-floating-chat').addEventListener('click', openChatModal);
+    document.getElementById('btn-header-chat').addEventListener('click', openChatModal);
+    document.getElementById('btn-close-chat').addEventListener('click', closeChatModal);
+    chatModal.addEventListener('click', (e) => {
+      if (e.target === chatModal) closeChatModal();
+    });
+
+    function setupUserChatState() {
+      const nameSetup = document.getElementById('chat-name-setup');
+      const userThread = document.getElementById('chat-user-thread');
+      if (!userNickname) {
+        nameSetup.classList.remove('hidden');
+        userThread.classList.add('hidden');
+      } else {
+        nameSetup.classList.add('hidden');
+        userThread.classList.remove('hidden');
+        document.getElementById('chat-current-name').textContent = userNickname;
+        startUserMessagesListener();
+      }
+    }
+
+    document.getElementById('chat-name-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('chat-nickname-input').value.trim();
+      if (!name) return;
+      userNickname = name;
+      localStorage.setItem('blacklist_chat_nickname', name);
+      await setDoc(doc(db, 'chats', clientToken), {
+        userName: userNickname,
+        userType: currentRole,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      setupUserChatState();
+    });
+
+    document.getElementById('btn-change-nickname').addEventListener('click', () => {
+      document.getElementById('chat-nickname-input').value = userNickname;
+      document.getElementById('chat-name-setup').classList.remove('hidden');
+      document.getElementById('chat-user-thread').classList.add('hidden');
+    });
+
+    function startUserMessagesListener() {
+      if (unsubUserMessages) unsubUserMessages();
+      const box = document.getElementById('user-messages-box');
+      const q = query(collection(db, 'chats', clientToken, 'messages'), orderBy('createdAt', 'asc'));
+      unsubUserMessages = onSnapshot(q, (snap) => {
+        if (snap.empty) {
+          box.innerHTML = `<p class="text-center text-xs text-zinc-500 py-10">まだメッセージはありません。下の入力欄から幹部へ送信できます。</p>`;
+          return;
+        }
+        box.innerHTML = snap.docs.map(d => {
+          const m = d.data();
+          const isMe = m.senderRole !== 'exec';
+          return `
+            <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+              <span class="text-[10px] text-zinc-500 mb-1">${escapeHtml(m.senderName || (isMe ? userNickname : '幹部'))}</span>
+              <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${isMe ? 'bg-gold text-black font-medium' : 'bg-[#181820] border border-amber-400/30 text-zinc-100'}">
+                ${escapeHtml(m.text)}
+              </div>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    document.getElementById('user-send-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('user-message-input');
+      const text = input.value.trim();
+      if (!text || !userNickname) return;
+      input.value = '';
+
+      await setDoc(doc(db, 'chats', clientToken), {
+        userName: userNickname,
+        userType: currentRole,
+        lastMessage: text,
+        unreadByExec: true,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, 'chats', clientToken, 'messages'), {
+        text,
+        senderName: userNickname,
+        senderRole: currentRole,
+        createdAt: serverTimestamp()
+      });
+    });
+
+    // Executive Listeners
+    function startExecThreadsListener() {
+      if (unsubExecThreads) unsubExecThreads();
+      const listEl = document.getElementById('exec-threads-list');
+      const countEl = document.getElementById('exec-thread-count');
+      const q = query(collection(db, 'chats'), orderBy('updatedAt', 'desc'));
+
+      unsubExecThreads = onSnapshot(q, (snap) => {
+        countEl.textContent = `${snap.size}件`;
+        if (snap.empty) {
+          listEl.innerHTML = `<p class="p-4 text-xs text-zinc-500">まだ受信メッセージはありません。</p>`;
+          return;
+        }
+        listEl.innerHTML = snap.docs.map(d => {
+          const data = d.data();
+          const isMember = data.userType === 'member';
+          const badge = isMember
+            ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-gold/15 text-gold border border-gold/30">一般メンバー</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-white/10 text-zinc-300">外部</span>`;
+          const activeClass = d.id === selectedExecThreadId ? 'bg-gold/10' : 'hover:bg-white/5';
+          const unreadDot = data.unreadByExec ? `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>` : '';
+          return `
+            <button
+              type="button"
+              data-thread-id="${d.id}"
+              data-user-name="${escapeHtml(data.userName || '名称未設定')}"
+              data-user-type="${data.userType || 'guest'}"
+              class="exec-thread-btn w-full text-left px-4 py-3 transition ${activeClass}"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  ${unreadDot}
+                  <span class="text-xs font-semibold text-white truncate">${escapeHtml(data.userName || '名称未設定')}</span>
+                </div>
+                ${badge}
+              </div>
+              <p class="text-[11px] text-zinc-400 truncate">${escapeHtml(data.lastMessage || '')}</p>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.exec-thread-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectExecThread(
+              btn.getAttribute('data-thread-id'),
+              btn.getAttribute('data-user-name'),
+              btn.getAttribute('data-user-type')
+            );
+          });
+        });
+      });
+    }
+
+    async function selectExecThread(threadId, userName, userType) {
+      selectedExecThreadId = threadId;
+      document.getElementById('exec-no-thread').classList.add('hidden');
+      document.getElementById('exec-active-thread').classList.remove('hidden');
+      document.getElementById('exec-peer-name').textContent = userName;
+
+      const peerBadge = document.getElementById('exec-peer-badge');
+      if (userType === 'member') {
+        peerBadge.textContent = '一般メンバー';
+        peerBadge.className = 'px-1.5 py-0.5 rounded text-[9px] font-semibold bg-gold/15 text-gold border border-gold/30 shrink-0';
+      } else {
+        peerBadge.textContent = '外部';
+        peerBadge.className = 'px-1.5 py-0.5 rounded text-[9px] font-semibold bg-white/10 text-zinc-300 shrink-0';
+      }
+
+      await setDoc(doc(db, 'chats', threadId), { unreadByExec: false }, { merge: true });
+
+      if (unsubExecMessages) unsubExecMessages();
+      const box = document.getElementById('exec-messages-box');
+      const q = query(collection(db, 'chats', threadId, 'messages'), orderBy('createdAt', 'asc'));
+      unsubExecMessages = onSnapshot(q, (snap) => {
+        box.innerHTML = snap.docs.map(d => {
+          const m = d.data();
+          const isExec = m.senderRole === 'exec';
+          return `
+            <div class="flex flex-col ${isExec ? 'items-end' : 'items-start'}">
+              <span class="text-[10px] text-zinc-500 mb-1">${escapeHtml(m.senderName || '')}</span>
+              <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${isExec ? 'bg-amber-500 text-black font-medium' : 'bg-[#181820] border border-white/10 text-zinc-100'}">
+                ${escapeHtml(m.text)}
+              </div>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    document.getElementById('exec-send-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedExecThreadId) return;
+      const input = document.getElementById('exec-message-input');
+      const senderInput = document.getElementById('exec-sender-name');
+      const text = input.value.trim();
+      const senderName = senderInput.value.trim() || '幹部';
+      if (!text) return;
+      input.value = '';
+
+      await setDoc(doc(db, 'chats', selectedExecThreadId), {
+        lastMessage: `[${senderName}] ${text}`,
+        unreadByExec: false,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      await addDoc(collection(db, 'chats', selectedExecThreadId, 'messages'), {
+        text,
+        senderName,
+        senderRole: 'exec',
+        createdAt: serverTimestamp()
+      });
+    });
+
+    // ---------- YOUTUBE & COLLECTION RENDERING ----------
     const youtubeGrid = document.getElementById('youtube-grid');
     youtubeGrid.innerHTML = YOUTUBE_VIDEOS.map(v => `
       <a
@@ -1173,9 +1501,7 @@
 
     const collectionGrid = document.getElementById('collection-grid');
     collectionGrid.innerHTML = COLLECTION_ITEMS.map(item => {
-      const imgClass = item.isFull
-        ? 'w-full h-full object-contain'
-        : 'w-full h-full object-cover object-top';
+      const imgClass = item.isFull ? 'w-full h-full object-contain' : 'w-full h-full object-cover object-top';
       return `
         <div class="w-[82%] shrink-0 snap-center sm:w-auto glass-panel rounded-2xl overflow-hidden flex flex-col justify-between">
           <div class="relative bg-black aspect-[15/16] overflow-hidden">
@@ -1203,7 +1529,7 @@
       `;
     }).join('');
 
-    // ---------- 4. ROSTER & SELECTION ----------
+    // ---------- ROSTER & SELECTION ----------
     let selectedPref = '愛媛';
     let searchQuery = '';
 
@@ -1229,9 +1555,7 @@
         CHAPTERS.forEach(ch => {
           ch.members.forEach(m => {
             const hay = `${ch.pref} ${m.name} ${m.model} ${m.grade} ${m.color}`.toLowerCase();
-            if (hay.includes(q)) {
-              displayMembers.push({ ...m, pref: ch.pref });
-            }
+            if (hay.includes(q)) displayMembers.push({ ...m, pref: ch.pref });
           });
         });
         rosterTitle.textContent = `検索結果: "${searchQuery}"`;
@@ -1278,19 +1602,22 @@
         }).join('');
       }
 
-      // Pills
       prefPills.innerHTML = CHAPTERS.map(c => {
         const active = !q && c.pref === selectedPref;
         return `
           <button
             type="button"
-            onclick="selectPrefecture('${c.pref}')"
-            class="px-2.5 py-1 rounded-md text-[11px] border transition ${active ? 'border-gold bg-gold/15 text-gold font-medium' : 'border-white/10 bg-white/5 text-zinc-400 hover:text-white hover:border-white/25'}"
+            data-pref="${c.pref}"
+            class="pref-pill-btn px-2.5 py-1 rounded-md text-[11px] border transition ${active ? 'border-gold bg-gold/15 text-gold font-medium' : 'border-white/10 bg-white/5 text-zinc-400 hover:text-white hover:border-white/25'}"
           >
             ${c.pref}
           </button>
         `;
       }).join('');
+
+      prefPills.querySelectorAll('.pref-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectPrefecture(btn.getAttribute('data-pref')));
+      });
 
       updateMapHighlight();
     }
@@ -1309,7 +1636,7 @@
       renderRoster();
     });
 
-    // ---------- 5. MAPS (D3.js) ----------
+    // ---------- MAPS (D3.js) ----------
     let japanSvg, japanMapLayer, japanPinsGroup, japanPrefGroup, japanZoom, japanProjection;
     const MAP_WIDTH = 600;
     const MAP_HEIGHT = 560;
@@ -1327,15 +1654,13 @@
 
     function updateMapHighlight() {
       if (japanPinsGroup) {
-        japanPinsGroup.selectAll('.chapter-pin')
-          .classed('active', d => !searchQuery && d.pref === selectedPref);
+        japanPinsGroup.selectAll('.chapter-pin').classed('active', d => !searchQuery && d.pref === selectedPref);
       }
       if (japanPrefGroup) {
-        japanPrefGroup.selectAll('.pref-shape')
-          .classed('active-pref', d => {
-            const name = (d.properties && (d.properties.nam_ja || d.properties.nam || '')).replace(/[都道府県]$/, '');
-            return !searchQuery && name === selectedPref;
-          });
+        japanPrefGroup.selectAll('.pref-shape').classed('active-pref', d => {
+          const name = (d.properties && (d.properties.nam_ja || d.properties.nam || '')).replace(/[都道府県]$/, '');
+          return !searchQuery && name === selectedPref;
+        });
       }
     }
 
@@ -1349,7 +1674,6 @@
         loadingEl.classList.add('hidden');
         const geo = topojson.feature(topo, topo.objects.japan);
 
-        // 沖縄の離島を除いた46都道府県でフィットさせ、日本列島を大きく表示
         const mainFeatures = geo.features.filter(f => {
           const props = f.properties || {};
           const name = String(props.nam_ja || props.nam || '');
@@ -1367,7 +1691,6 @@
           .scaleExtent([1, 5])
           .on('zoom', (event) => {
             japanMapLayer.attr('transform', event.transform);
-            // ズーム時にピンが巨大化しすぎないようスケール補正
             const pinScale = 1 / Math.pow(event.transform.k, 0.65);
             if (japanPinsGroup) {
               japanPinsGroup.selectAll('.pin-inner').attr('transform', `scale(${pinScale})`);
@@ -1433,7 +1756,6 @@
 
         updateMapHighlight();
 
-        // 初期表示はメイン拠点の「愛媛」を中心にズームイン
         const ehime = CHAPTERS.find(c => c.pref === '愛媛');
         if (ehime) {
           const [ex, ey] = japanProjection(ehime.coords);
@@ -1458,15 +1780,11 @@
     });
 
     document.getElementById('btn-zoom-in').addEventListener('click', () => {
-      if (japanSvg && japanZoom) {
-        japanSvg.transition().duration(250).call(japanZoom.scaleBy, 1.4);
-      }
+      if (japanSvg && japanZoom) japanSvg.transition().duration(250).call(japanZoom.scaleBy, 1.4);
     });
 
     document.getElementById('btn-zoom-out').addEventListener('click', () => {
-      if (japanSvg && japanZoom) {
-        japanSvg.transition().duration(250).call(japanZoom.scaleBy, 0.72);
-      }
+      if (japanSvg && japanZoom) japanSvg.transition().duration(250).call(japanZoom.scaleBy, 0.72);
     });
 
     async function renderHeroWorldMap() {
@@ -1518,15 +1836,15 @@
       } catch (e) {}
     }
 
-    // ---------- 6. LIGHTBOX ----------
+    // ---------- LIGHTBOX ----------
     const lightboxModal = document.getElementById('lightbox-modal');
-    function openLightbox(src, title, desc) {
+    window.openLightbox = function(src, title, desc) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-title').textContent = title;
       document.getElementById('lightbox-desc').textContent = desc;
       lightboxModal.classList.remove('hidden');
       lightboxModal.classList.add('flex');
-    }
+    };
     function closeLightbox() {
       lightboxModal.classList.add('hidden');
       lightboxModal.classList.remove('flex');
