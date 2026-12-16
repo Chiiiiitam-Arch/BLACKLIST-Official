@@ -173,7 +173,7 @@
           </form>
         </div>
 
-        <!-- Executive Pass (幹部専用) -->
+        <!-- Executive Pass -->
         <div class="rounded-xl bg-[#120d08] border border-amber-500/40 p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-[11px] mb-3">
@@ -853,7 +853,7 @@
 
   <!-- ================= CHAT DRAWER MODAL ================= -->
   <div id="chat-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm sm:p-4">
-    <div class="w-full sm:max-w-2xl h-[88vh] sm:h-[640px] rounded-t-2xl sm:rounded-2xl bg-[#0c0c10] border border-gold/25 shadow-2xl flex flex-col overflow-hidden">
+    <div class="w-full sm:max-w-2xl h-[90vh] sm:h-[660px] rounded-t-2xl sm:rounded-2xl bg-[#0c0c10] border border-gold/25 shadow-2xl flex flex-col overflow-hidden">
       <!-- Chat Header -->
       <div class="px-5 py-4 border-b border-white/10 bg-black/80 flex items-center justify-between gap-3 shrink-0">
         <div>
@@ -876,12 +876,12 @@
 
       <!-- VIEW A: USER (Guest / Member) -->
       <div id="chat-user-view" class="flex-1 flex flex-col overflow-hidden">
-        <!-- Nickname Setup -->
-        <div id="chat-name-setup" class="p-6 flex-1 flex flex-col justify-center max-w-md mx-auto w-full">
-          <p class="text-xs font-semibold tracking-wider text-gold uppercase mb-2">DIRECT MESSAGE TO EXECUTIVES</p>
+        <!-- Nickname Setup & Recovery -->
+        <div id="chat-name-setup" class="p-5 sm:p-6 flex-1 overflow-y-auto flex flex-col justify-center max-w-md mx-auto w-full">
+          <p class="text-xs font-semibold tracking-wider text-gold uppercase mb-1.5">DIRECT MESSAGE TO EXECUTIVES</p>
           <h3 class="text-lg font-semibold text-white mb-2">幹部との個別チャットを開始</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-5">
-            リーダー・マネージャーのみが閲覧・返信できる専用チャットです。最初に表示名（ニックネームや車種など）を入力してください。
+          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+            リーダー・マネージャーのみが閲覧・返信できる専用チャットです。表示名（ニックネームや車種など）を入力してください。
           </p>
           <form id="chat-name-form" class="space-y-3">
             <input
@@ -899,14 +899,52 @@
               チャットを始める
             </button>
           </form>
+
+          <!-- Restore from Recovery ID -->
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <p class="text-[11px] font-semibold text-zinc-300 mb-1.5">すでに引き継ぎIDをお持ちの方（別ブラウザからの履歴復元）</p>
+            <form id="chat-restore-form" class="flex items-center gap-2">
+              <input
+                id="chat-restore-input"
+                type="text"
+                required
+                placeholder="例：BL-8F2A-91C4"
+                class="flex-1 rounded-xl bg-black border border-white/15 px-3.5 py-2.5 text-xs font-mono uppercase text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
+              />
+              <button
+                type="submit"
+                class="px-3.5 py-2.5 rounded-xl border border-gold/40 bg-gold/10 hover:bg-gold/20 text-gold text-xs font-semibold shrink-0 transition"
+              >
+                履歴を復元
+              </button>
+            </form>
+            <p id="chat-restore-msg" class="hidden text-[11px] mt-1.5"></p>
+          </div>
         </div>
 
         <!-- User Active Thread -->
         <div id="chat-user-thread" class="hidden flex-1 flex flex-col overflow-hidden">
-          <div class="px-5 py-2.5 bg-white/[0.03] border-b border-white/10 flex items-center justify-between text-xs shrink-0">
-            <span class="text-zinc-400">送信者名：<strong id="chat-current-name" class="text-white"></strong></span>
-            <button id="btn-change-nickname" type="button" class="text-[11px] text-gold hover:underline">名前変更</button>
+          <!-- Name + Recovery ID Bar -->
+          <div class="px-4 sm:px-5 py-2.5 bg-white/[0.03] border-b border-white/10 flex flex-col gap-1.5 text-xs shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-zinc-400 truncate">送信者名：<strong id="chat-current-name" class="text-white"></strong></span>
+              <button id="btn-change-nickname" type="button" class="text-[11px] text-gold hover:underline shrink-0">名前変更 / ID復元</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 rounded-lg bg-black/60 border border-white/10 px-2.5 py-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[10px] text-zinc-400 shrink-0">引き継ぎID:</span>
+                <code id="chat-recovery-code" class="text-[11px] font-mono font-semibold text-gold truncate"></code>
+              </div>
+              <button
+                id="btn-copy-recovery"
+                type="button"
+                class="px-2 py-0.5 rounded bg-white/10 hover:bg-gold hover:text-black text-[10px] font-medium text-zinc-200 shrink-0 transition"
+              >
+                コピー
+              </button>
+            </div>
           </div>
+
           <div id="user-messages-box" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
           <form id="user-send-form" class="p-3 sm:p-4 border-t border-white/10 bg-black/70 flex items-center gap-2 shrink-0">
             <input
@@ -946,9 +984,12 @@
 
           <div id="exec-active-thread" class="hidden flex-1 flex flex-col overflow-hidden">
             <div class="px-4 py-2.5 bg-white/[0.03] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="exec-peer-name" class="text-xs font-semibold text-white truncate"></span>
-                <span id="exec-peer-badge" class="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase shrink-0"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="exec-peer-name" class="text-xs font-semibold text-white truncate"></span>
+                  <span id="exec-peer-badge" class="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase shrink-0"></span>
+                </div>
+                <p id="exec-peer-id" class="text-[10px] font-mono text-zinc-400 mt-0.5 truncate"></p>
               </div>
               <input
                 id="exec-sender-name"
@@ -956,7 +997,7 @@
                 value="幹部"
                 maxlength="20"
                 placeholder="返信者名(例: RIKI)"
-                class="w-28 rounded bg-black/70 border border-white/15 px-2 py-1 text-[11px] text-gold focus:outline-none focus:border-gold"
+                class="w-28 rounded bg-black/70 border border-white/15 px-2 py-1 text-[11px] text-gold focus:outline-none focus:border-gold shrink-0"
               />
             </div>
             <div id="exec-messages-box" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
@@ -1009,6 +1050,7 @@
       getFirestore,
       collection,
       doc,
+      getDoc,
       setDoc,
       addDoc,
       onSnapshot,
@@ -1030,7 +1072,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // ---------- PASSWORDS (必要に応じて変更可) ----------
+    // ---------- PASSWORDS ----------
     const MEMBER_PASS = 'BLACKRIST';
     const EXEC_PASS = 'BLACKRIST-EXEC';
 
@@ -1188,20 +1230,28 @@
       document.body.style.overflow = 'hidden';
     }
 
-    // ---------- CHAT SYSTEM (FIRESTORE) ----------
-    // 端末固有のシークレットID（他のユーザーから推測・閲覧できないスレッドID）
+    // ---------- CHAT SYSTEM WITH RECOVERY ID (FIRESTORE) ----------
+    function generateRecoveryToken() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const arr = new Uint8Array(8);
+      crypto.getRandomValues(arr);
+      let part1 = '';
+      let part2 = '';
+      for (let i = 0; i < 4; i++) part1 += chars[arr[i] % chars.length];
+      for (let i = 4; i < 8; i++) part2 += chars[arr[i] % chars.length];
+      return `BL-${part1}-${part2}`;
+    }
+
     function getOrCreateClientToken() {
       let token = localStorage.getItem('blacklist_chat_token');
       if (!token) {
-        const arr = new Uint8Array(16);
-        crypto.getRandomValues(arr);
-        token = 'bl_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+        token = generateRecoveryToken();
         localStorage.setItem('blacklist_chat_token', token);
       }
       return token;
     }
 
-    const clientToken = getOrCreateClientToken();
+    let clientToken = getOrCreateClientToken();
     let userNickname = localStorage.getItem('blacklist_chat_nickname') || '';
     let unsubUserMessages = null;
     let unsubExecThreads = null;
@@ -1267,6 +1317,8 @@
     function setupUserChatState() {
       const nameSetup = document.getElementById('chat-name-setup');
       const userThread = document.getElementById('chat-user-thread');
+      document.getElementById('chat-restore-msg').classList.add('hidden');
+
       if (!userNickname) {
         nameSetup.classList.remove('hidden');
         userThread.classList.add('hidden');
@@ -1274,10 +1326,12 @@
         nameSetup.classList.add('hidden');
         userThread.classList.remove('hidden');
         document.getElementById('chat-current-name').textContent = userNickname;
+        document.getElementById('chat-recovery-code').textContent = clientToken;
         startUserMessagesListener();
       }
     }
 
+    // 新規チャット開始
     document.getElementById('chat-name-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('chat-nickname-input').value.trim();
@@ -1292,8 +1346,57 @@
       setupUserChatState();
     });
 
+    // 引き継ぎIDから履歴復元
+    document.getElementById('chat-restore-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawId = document.getElementById('chat-restore-input').value.trim();
+      const msgEl = document.getElementById('chat-restore-msg');
+      if (!rawId) return;
+
+      // 旧形式(bl_...)と新形式(BL-XXXX-XXXX)の両方に対応
+      const normalizedId = rawId.toLowerCase().startsWith('bl_') ? rawId.toLowerCase() : rawId.toUpperCase();
+
+      msgEl.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+      msgEl.classList.add('text-zinc-400');
+      msgEl.textContent = '履歴を検索中...';
+
+      try {
+        const snap = await getDoc(doc(db, 'chats', normalizedId));
+        if (!snap.exists()) {
+          msgEl.classList.remove('text-zinc-400');
+          msgEl.classList.add('text-rose-400');
+          msgEl.textContent = '該当する引き継ぎIDが見つかりませんでした。文字を確認してください。';
+          return;
+        }
+        const data = snap.data();
+        clientToken = normalizedId;
+        userNickname = data.userName || '復元ユーザー';
+        localStorage.setItem('blacklist_chat_token', clientToken);
+        localStorage.setItem('blacklist_chat_nickname', userNickname);
+        document.getElementById('chat-restore-input').value = '';
+        setupUserChatState();
+      } catch (err) {
+        msgEl.classList.remove('text-zinc-400');
+        msgEl.classList.add('text-rose-400');
+        msgEl.textContent = '復元に失敗しました。通信環境を確認してください。';
+      }
+    });
+
+    // 引き継ぎIDコピー
+    document.getElementById('btn-copy-recovery').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-copy-recovery');
+      try {
+        await navigator.clipboard.writeText(clientToken);
+        btn.textContent = 'コピー済 ✓';
+        setTimeout(() => { btn.textContent = 'コピー'; }, 2000);
+      } catch (e) {
+        prompt('以下の引き継ぎIDをコピーして保存してください：', clientToken);
+      }
+    });
+
     document.getElementById('btn-change-nickname').addEventListener('click', () => {
       document.getElementById('chat-nickname-input').value = userNickname;
+      document.getElementById('chat-restore-msg').classList.add('hidden');
       document.getElementById('chat-name-setup').classList.remove('hidden');
       document.getElementById('chat-user-thread').classList.add('hidden');
     });
@@ -1304,7 +1407,7 @@
       const q = query(collection(db, 'chats', clientToken, 'messages'), orderBy('createdAt', 'asc'));
       unsubUserMessages = onSnapshot(q, (snap) => {
         if (snap.empty) {
-          box.innerHTML = `<p class="text-center text-xs text-zinc-500 py-10">まだメッセージはありません。下の入力欄から幹部へ送信できます。</p>`;
+          box.innerHTML = `<p class="text-center text-xs text-zinc-500 py-10">まだメッセージはありません。下の入力欄から幹部へ送信できます。<br/><span class="text-[11px] text-zinc-600 mt-1 inline-block">※上の引き継ぎIDをメモしておくと別ブラウザでも履歴を見られます</span></p>`;
           return;
         }
         box.innerHTML = snap.docs.map(d => {
@@ -1363,8 +1466,8 @@
           const data = d.data();
           const isMember = data.userType === 'member';
           const badge = isMember
-            ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-gold/15 text-gold border border-gold/30">一般メンバー</span>`
-            : `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-white/10 text-zinc-300">外部</span>`;
+            ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-gold/15 text-gold border border-gold/30 shrink-0">一般メンバー</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-white/10 text-zinc-300 shrink-0">外部</span>`;
           const activeClass = d.id === selectedExecThreadId ? 'bg-gold/10' : 'hover:bg-white/5';
           const unreadDot = data.unreadByExec ? `<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>` : '';
           return `
@@ -1375,13 +1478,14 @@
               data-user-type="${data.userType || 'guest'}"
               class="exec-thread-btn w-full text-left px-4 py-3 transition ${activeClass}"
             >
-              <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center justify-between gap-2 mb-0.5">
                 <div class="flex items-center gap-1.5 min-w-0">
                   ${unreadDot}
                   <span class="text-xs font-semibold text-white truncate">${escapeHtml(data.userName || '名称未設定')}</span>
                 </div>
                 ${badge}
               </div>
+              <p class="text-[10px] font-mono text-zinc-500 mb-0.5">${escapeHtml(d.id)}</p>
               <p class="text-[11px] text-zinc-400 truncate">${escapeHtml(data.lastMessage || '')}</p>
             </button>
           `;
@@ -1404,6 +1508,7 @@
       document.getElementById('exec-no-thread').classList.add('hidden');
       document.getElementById('exec-active-thread').classList.remove('hidden');
       document.getElementById('exec-peer-name').textContent = userName;
+      document.getElementById('exec-peer-id').textContent = `ID: ${threadId}`;
 
       const peerBadge = document.getElementById('exec-peer-badge');
       if (userType === 'member') {
