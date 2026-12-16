@@ -1379,7 +1379,7 @@
         memberBlocks.forEach(el => el.classList.add('hidden'));
       }
 
-      sessionStorage.setItem('blacklist_access_role', role);
+      localStorage.setItem('blacklist_access_role', role);
 
       scrollToTopInstant();
       requestAnimationFrame(scrollToTopInstant);
@@ -1429,7 +1429,7 @@
     document.getElementById('btn-switch-pass').addEventListener('click', openGate);
     document.getElementById('btn-unlock-from-card').addEventListener('click', openGate);
 
-    const savedRole = sessionStorage.getItem('blacklist_access_role');
+    const savedRole = localStorage.getItem('blacklist_access_role');
     if (savedRole === 'exec' || savedRole === 'member' || savedRole === 'guest') {
       setAccessRole(savedRole);
     } else {
