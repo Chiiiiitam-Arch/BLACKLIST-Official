@@ -90,7 +90,12 @@
       animation: fadeSlideUp 0.7s ease forwards;
     }
   </style>
-</head>
+<style>
+.program-row{display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#1b1918,#101014);border:1px solid #ffffff15;border-radius:16px;padding:16px}
+.program-photo{flex:none;width:clamp(95px,28vw,152px);aspect-ratio:108/71;border-radius:8px;background-image:url('./vol6-programs.jpg');background-size:780.56% auto;background-position:20.54% calc(57.19% + var(--row)*6.195%);background-repeat:no-repeat}
+.program-label{font:600 10px Inter,sans-serif;letter-spacing:.16em;color:#d4af6a;margin-bottom:5px}
+@media(max-width:550px){.program-row{padding:12px;gap:13px}.program-row h3{font-size:clamp(12px,calc(5vw - 5px),14px);line-height:1.35;letter-spacing:-.015em;text-wrap:balance}.program-label{font-size:9px}}
+</style></head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
 
   <!-- Pre-Release Test Gate (Synced with Official Site Member/Exec Pass) -->
@@ -184,12 +189,24 @@
 
   <!-- Hero Section -->
   <section id="top" class="relative min-h-[92vh] pt-24 pb-16 flex items-center overflow-hidden">
-    <img
-      src="./vol6-hero.jpg"
-      alt="Crimson Lexus LC500h in dark concrete garage"
-      class="absolute inset-0 w-full h-full object-cover object-[70%_center] scale-[1.02]"
-    />
-    <div class="absolute inset-0 hero-vignette"></div>
+<img class="crest" alt="BLACKLIST" src="./BLACKLIST-605243-03-stacked-black-bg.jpg">
+<style>
+#top{background:radial-gradient(ellipse at 76% 48%,#241e15 0,transparent 46%),#070709}
+.crest{position:absolute;width:min(38vw,440px,49vh);left:calc(50% + min(10vw,110px));top:50%;transform:translateY(-50%);mix-blend-mode:lighten}
+@media(max-width:1000px){.crest{width:35%;left:auto;right:0;opacity:.55;top:32%}#top h1{font-size:5.5vw}}
+@media(max-width:640px){.crest{width:min(34vw,132px);top:244px;right:4%;opacity:1}#top h1{font-size:8.6vw;max-width:58%}#top{min-height:auto;background:radial-gradient(circle at 80% 22%,#211b13,transparent 35%),#070709}#top h1+p{margin-top:24px}}
+#draft label{display:block;color:#ccc;font-size:13px}
+#draft input,#draft select{display:block;width:100%;margin-top:5px;border:1px solid #ffffff26;padding:9px 10px;background:#09090b;border-radius:9px;color:white;font-size:16px;min-width:0;color-scheme:dark}
+#draft{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#draft .wide{grid-column:1/-1}
+#draft [hidden]{display:none}
+section{scroll-margin-top:64px}
+</style>
+
+
+
+
+
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
       <div class="max-w-2xl animate-fade-up">
@@ -287,7 +304,7 @@
         <div class="rounded-2xl border gold-border bg-elevated/80 p-5 sm:p-6">
           <div class="flex items-center justify-between text-gold mb-3">
             <i data-lucide="ticket" class="w-5 h-5"></i>
-            <span class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">CONTEST FEE</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">LEXUS ENTRY</span>
           </div>
           <div class="font-display text-2xl sm:text-3xl font-bold text-white">¥5,000</div>
           <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_fee_sub">中央ステージ確約・記念品贈呈</p>
@@ -349,7 +366,7 @@
         </div>
       </div>
 
-      <div id="contents-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div id="contents-grid" class="grid lg:grid-cols-2 gap-4">
         <!-- Populated dynamically by JS -->
       </div>
     </div>
@@ -459,7 +476,12 @@
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-3 gap-5">
+<div class="mb-6 rounded-2xl border gold-border p-6 bg-gradient-to-r from-[#201b13] to-[#101013]">
+<div class="grid sm:grid-cols-2 gap-5">
+<div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY</p><strong class="text-3xl font-display">¥5,000</strong><p class="text-sm" data-i18n="basefee"></p></div>
+<div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY + KING OF LEXUS</p><strong class="text-3xl font-display">¥10,000</strong><p class="text-sm" data-i18n="sumfee"></p></div></div>
+<p class="mt-5 pt-4 border-t border-white/10 text-sm text-zinc-300 leading-7" data-i18n="teams"></p>
+<p class="mt-3 text-gold text-sm">LINE　/　LEXUS SP MTG vol.6　 ·　@644pnlui</p></div>      <div class="grid lg:grid-cols-3 gap-5">
         <!-- Step Card -->
         <div class="lg:col-span-2 rounded-2xl border gold-border bg-elevated p-6 sm:p-8">
           <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
@@ -639,33 +661,44 @@
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto">
-        <div>
-          <label for="entry-type" class="block text-xs font-medium text-zinc-300 mb-1.5" data-i18n="fld_type">参加区分</label>
-          <select id="entry-type" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-            <option value="award_gp">KING OF LEXUS — GRAND PRIX (¥5,000)</option>
-            <option value="award_suv">KING OF LEXUS — BEST SUV (¥5,000)</option>
-            <option value="award_sedan">KING OF LEXUS — BEST SEDAN & COUPE (¥5,000)</option>
-            <option value="general">一般エントリー / General Entry</option>
-            <option value="shop">出店ショップ / Showcase Booth</option>
-            <option value="media">YouTuber・メディア取材 / Media</option>
-          </select>
-        </div>
+<form id="draft" autocomplete="off">
+<label class="wide"><span data-i18n="course"></span><select id="entry-type">
+<option value="general" data-i18n="lex"></option><option value="award">LEXUS + KING OF LEXUS　¥10,000</option>
+<option value="visit" data-i18n="visit"></option><option value="shop" data-i18n="booth"></option><option value="media" data-i18n="press"></option></select></label>
+<label class="wide" id="who"><span id="who-label"></span><input required id="nameField" maxlength="80" pattern=".*\S.*"></label>
+<label data-car><span data-i18n="pref"></span><input required id="pref" maxlength="30"></label>
+<label data-car><span data-i18n="model"></span><input required id="car" placeholder="LC500h" maxlength="60"></label>
+<label data-car><span data-i18n="color"></span><input required id="color" maxlength="30"></label>
+<label data-paid><span data-i18n="team"></span><input id="team" maxlength="60"></label>
+<label data-paid class="wide"><span data-i18n="pay"></span><input required type="date" id="pay"></label>
+<label class="wide" id="noteWrap"><span data-i18n="note"></span><input required id="note" maxlength="240"></label>
+</form>
 
-        <div class="grid sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="entry-name" class="block text-xs font-medium text-zinc-300 mb-1.5" data-i18n="fld_name">お名前 / ショップ名</label>
-            <input id="entry-name" type="text" placeholder="例: 山田 太郎" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold" />
-          </div>
-          <div>
-            <label for="entry-ig" class="block text-xs font-medium text-zinc-300 mb-1.5" data-i18n="fld_ig">Instagram ID</label>
-            <input id="entry-ig" type="text" placeholder="例: @blacklist.japan" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold" />
-          </div>
-        </div>
 
-        <div>
-          <label for="entry-car" class="block text-xs font-medium text-zinc-300 mb-1.5" data-i18n="fld_car">車種・グレード・カラー（任意）</label>
-          <input id="entry-car" type="text" placeholder="例: LC500h / Crimson" class="w-full rounded-xl bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-gold" />
-        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -913,8 +946,8 @@
         cat: 'drive',
         icon: 'flag',
         title: 'Grand Finale Parade',
-        ja: '参加者全台で行う圧巻のクライマックス',
-        en: 'Massive all-vehicle climax parade',
+        ja: '参加者全台で走行する圧巻のクライマックス',
+        en: 'All vehicles drive together in the grand finale',
         badge: 'FINALE',
       },
       {
@@ -932,20 +965,12 @@
       const grid = document.getElementById('contents-grid');
       const items = currentFilter === 'all' ? PROGRAMS : PROGRAMS.filter((p) => p.cat === currentFilter);
       grid.innerHTML = items.map((p) => `
-        <article class="rounded-2xl border border-white/10 bg-elevated p-5 sm:p-6 card-glow flex flex-col justify-between">
+        <article class="program-row card-glow">
+          <div class="program-photo" aria-hidden="true" style="--row:${PROGRAMS.indexOf(p)}"></div>
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-gold/10 border gold-border flex items-center justify-center text-gold">
-                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] tracking-[0.18em] border border-white/10 bg-obsidian text-gold uppercase">${p.badge}</span>
-            </div>
-            <h3 class="font-display text-base sm:text-lg font-semibold text-white tracking-wide">${p.title}</h3>
-            <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">${currentLang === 'ja' ? p.ja : p.en}</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
-            <span>PROGRAM 0${PROGRAMS.indexOf(p) + 1}</span>
-            <span class="text-gold/70">VOL.6</span>
+            <div class="program-label">0${PROGRAMS.indexOf(p)+1}　/　${p.badge}</div>
+            <h3 class="font-display text-base sm:text-lg font-semibold text-white">${p.title}</h3>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-300 leading-relaxed">${currentLang === 'ja' ? p.ja : p.en}</p>
           </div>
         </article>
       `).join('');
@@ -985,47 +1010,72 @@
       document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
     }
 
-    function updateEntryPreview() {
-      const type = document.getElementById('entry-type').value;
-      const name = document.getElementById('entry-name').value.trim() || (currentLang === 'ja' ? '（未入力）' : '(TBD)');
-      const ig = document.getElementById('entry-ig').value.trim() || (currentLang === 'ja' ? '（未入力）' : '(TBD)');
-      const car = document.getElementById('entry-car').value.trim() || '-';
-
-      const labelsJa = {
-        award_gp: 'KING OF LEXUS（GRAND PRIX / 参加費¥5,000）',
-        award_suv: 'KING OF LEXUS（BEST SUV / 参加費¥5,000）',
-        award_sedan: 'KING OF LEXUS（BEST SEDAN & COUPE / 参加費¥5,000）',
-        general: '一般エントリー',
-        shop: '出店ショップ・メーカー',
-        media: 'YouTuber・メディア取材',
-      };
-      const labelsEn = {
-        award_gp: 'KING OF LEXUS (GRAND PRIX / ¥5,000)',
-        award_suv: 'KING OF LEXUS (BEST SUV / ¥5,000)',
-        award_sedan: 'KING OF LEXUS (BEST SEDAN & COUPE / ¥5,000)',
-        general: 'General Entry',
-        shop: 'Showcase Booth / Shop',
-        media: 'YouTuber / Media Coverage',
-      };
-
-      if (currentLang === 'ja') {
-        document.getElementById('entry-preview').value =
-          `【LEXUS SPECIAL MEETING vol.6 申請】\n` +
-          `区分：${labelsJa[type]}\n` +
-          `お名前/ショップ名：${name}\n` +
-          `Instagram：${ig}\n` +
-          `車種/備考：${car}\n` +
-          `日程：2027年5月30日(日) 泉大津フェニックス`;
-      } else {
-        document.getElementById('entry-preview').value =
-          `[LEXUS SPECIAL MEETING vol.6 Entry]\n` +
-          `Category: ${labelsEn[type]}\n` +
-          `Name/Shop: ${name}\n` +
-          `Instagram: ${ig}\n` +
-          `Vehicle/Note: ${car}\n` +
-          `Event: May 30, 2027 (SUN) - Izumiotsu Phoenix, Osaka`;
+    const el=id=>document.getElementById(id);
+    const draft=el('draft');
+    draft.onsubmit=e=>e.preventDefault();
+    draft.oninput=updateEntryPreview;
+    function updateEntryPreview(){
+      const jp=currentLang==='ja', t=el('entry-type'), v=t.value;
+      const paid=['general','award'].includes(v), car=paid||v==='visit';
+      el('who-label').textContent=car?(jp?'フルネーム（振込名義）':'Full name (bank account holder)'):(jp?'氏名・団体名':'Name / Organization');
+      for(const label of draft.querySelectorAll('label')){
+        const input=label.querySelector('input');
+        if(!input)continue;
+        label.hidden=label.hasAttribute('data-paid')?!paid:label.hasAttribute('data-car')?!car:label.id==='noteWrap'?paid:false;
+        input.disabled=label.hidden;
+        input.setCustomValidity(input.required && input.value && !input.value.trim() ? (jp?'入力してください':'Required'):'');
       }
+      const now=new Date(), max=new Date(now.getFullYear(),now.getMonth()+2,0);
+      max.setDate(Math.min(now.getDate(),max.getDate()));
+      const fmt=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+      el('pay').min=fmt(now);el('pay').max=fmt(max);
+      const msg=['【LEXUS SPECIAL MEETING vol.6】',(jp?'エントリーコース：':'Course: ')+t.selectedOptions[0].textContent];
+      for(const id of ['pref','car','color','nameField','team','pay','note']){
+        const f=el(id);
+        if(!f.disabled)msg.push(f.parentElement.querySelector('span').textContent+(jp?'：':': ')+(f.value.trim()||(id==='team'?'—':jp?'未入力':'Required')));
+      }
+      el('entry-preview').value=msg.join('\n');
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function openModal(presetType) {
       if (presetType) document.getElementById('entry-type').value = presetType;
@@ -1057,6 +1107,7 @@
     }
 
     function copyText() {
+      updateEntryPreview();if(!draft.reportValidity())return;
       const ta = document.getElementById('entry-preview');
       const text = ta.value;
       const done = () => showToast(I18N[currentLang].toast_copied);
@@ -1074,6 +1125,62 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      Object.assign(I18N.ja,{
+  "hero_desc": "前回は200台を超えるLEXUSが集結。<br>日本最大級のLEXUSオーナーズイベントを、<br>過去最大の40,000㎡で開催します。",
+  "stat_fee_sub": "コンテスト参加は別途5,000円",
+  "perk_fee_val": "別途5,000円",
+  "perk_stage_val": "中央エリア確約予定",
+  "perk_stage_lbl": "AREA",
+  "basefee": "LEXUSエントリー",
+  "sumfee": "参加費5,000円 ＋ コンテスト5,000円",
+  "teams": "コンテスト参加車両と5台以上で参加するチームには、中央エリアを確保する予定です。受賞部門は審査で決まるため、申請時の選択は不要です。<br>一般の見学車両も受付予定です。料金は公式LINEでお問い合わせください。",
+  "steps_heading": "申請から参加確定まで",
+  "step1_title": "申請文を作成してコピー",
+  "step1_desc": "振込名義と同じフルネーム、車両情報、1か月以内の振込予定日を入力してください。",
+  "step2_title": "受付開始後、公式LINEに送信して仮エントリー",
+  "step2_desc": "申請文をトークに貼り付けて送信します。コピーだけでは申請は完了しません。",
+  "step3_title": "入金確認後、正式エントリー",
+  "step3_desc": "銀行振込の確認後、公式LINEでエントリーカードをお送りします。",
+  "course": "エントリーコース",
+  "lex": "LEXUSエントリー　¥5,000",
+  "visit": "一般見学車両のお問い合わせ",
+  "booth": "出店相談",
+  "press": "取材相談",
+  "pref": "都道府県",
+  "model": "車種",
+  "color": "車体色",
+  "team": "所属チーム（任意）",
+  "pay": "振込予定日（1か月以内）",
+  "note": "お問い合わせ内容"
+});
+      Object.assign(I18N.en,{
+  "hero_desc": "Over 200 Lexus vehicles joined us last time. One of Japan’s largest Lexus gatherings returns on 40,000 m².",
+  "stat_fee_sub": "Contest add-on +¥5,000",
+  "perk_fee_val": "+¥5,000",
+  "perk_stage_val": "Central area planned",
+  "perk_stage_lbl": "AREA",
+  "basefee": "Lexus vehicle entry",
+  "sumfee": "¥5,000 entry + ¥5,000 contest",
+  "teams": "Central area spaces are planned for contestants and teams of five or more vehicles. Judges decide award categories. Spectator vehicles are welcome. Ask about fees via LINE.",
+  "steps_heading": "How to enter",
+  "step1_title": "Prepare your message",
+  "step1_desc": "Enter your full name, vehicle and planned transfer date within one month.",
+  "step2_title": "Send via LINE when registration opens",
+  "step2_desc": "Paste and send your message for provisional registration. Copying alone does not register you.",
+  "step3_title": "Confirmation after payment",
+  "step3_desc": "Your entry card will arrive via LINE once your bank transfer is confirmed.",
+  "course": "Course",
+  "lex": "Lexus Entry　¥5,000",
+  "visit": "Spectator vehicle inquiry",
+  "booth": "Showcase booth",
+  "press": "Media inquiry",
+  "pref": "Prefecture",
+  "model": "Model",
+  "color": "Color",
+  "team": "Team (optional)",
+  "pay": "Bank transfer date (within one month)",
+  "note": "Inquiry"
+});
       applyLang('ja');
       updateCountdown();
       setInterval(updateCountdown, 1000);
@@ -1106,7 +1213,7 @@
         openModal('general');
       });
       document.getElementById('open-entry-modal-main').addEventListener('click', () => openModal('general'));
-      document.getElementById('open-award-modal').addEventListener('click', () => openModal('award_gp'));
+      document.getElementById('open-award-modal').addEventListener('click', () => openModal('award'));
       document.getElementById('open-shop-modal').addEventListener('click', () => openModal('shop'));
 
       document.getElementById('close-entry-modal').addEventListener('click', closeModal);
@@ -1115,10 +1222,10 @@
         if (e.target.id === 'entry-modal') closeModal();
       });
 
-      ['entry-type', 'entry-name', 'entry-ig', 'entry-car'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', updateEntryPreview);
-        document.getElementById(id).addEventListener('change', updateEntryPreview);
-      });
+
+
+
+
 
       document.getElementById('copy-entry-btn').addEventListener('click', copyText);
 
