@@ -39,6 +39,11 @@
       color: #f4f4f5;
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+    .nowrap-phrase {
+      display: inline-block;
     }
     .gold-gradient-text {
       background: linear-gradient(135deg, #f3e0b2 0%, #d4af6a 45%, #a8833e 100%);
@@ -210,7 +215,7 @@
         </div>
 
         <p class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl" data-i18n="hero_desc">
-          日本最大級のLEXUSオーナーズイベント、過去最大規模の40,000㎡で開催決定。エントリーおよび特設案内は現在準備中です。
+          <span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">現在準備中です。</span>
         </p>
 
         <!-- Countdown -->
@@ -377,7 +382,7 @@
             LEXUS日本一を決める<br class="hidden sm:inline" />最高峰アワードは3部門
           </h2>
           <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="award_desc">
-            LEXUSのみの本格コンテスト。栄光のクリスタルトロフィーと「LEXUS日本一」の称号は誰の手に——。
+            <span class="nowrap-phrase">LEXUSのみの本格コンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>
           </p>
 
           <!-- 3 Categories -->
@@ -450,7 +455,7 @@
         <p class="font-display text-xs tracking-[0.3em] text-gold uppercase mb-2">ENTRY & RECRUIT</p>
         <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="entry_title">エントリー案内・公式LINE受付</h2>
         <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="entry_desc">
-          お支払いやエントリー情報の管理を確実に行うため、vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。
+          <span class="nowrap-phrase">お支払いやエントリー情報の管理を確実に行うため、</span><br class="hidden sm:inline" /><span class="nowrap-phrase">vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。</span>
         </p>
       </div>
 
@@ -470,21 +475,21 @@
               <div class="w-8 h-8 rounded-full bg-gold/15 border gold-border text-gold font-display font-bold text-sm flex items-center justify-center shrink-0">1</div>
               <div>
                 <div class="font-semibold text-white text-sm sm:text-base" data-i18n="step1_title">エントリーテンプレートを準備</div>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step1_desc">下の「申請文ジェネレーター」で車種・部門・Instagram IDを事前に入力し、コピーできます。</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step1_desc"><span class="nowrap-phrase">下の「申請文ジェネレーター」で</span><span class="nowrap-phrase">車種・部門・Instagram IDを事前に入力し、</span><span class="nowrap-phrase">コピーできます。</span></p>
               </div>
             </div>
             <div class="flex gap-4">
               <div class="w-8 h-8 rounded-full bg-gold/15 border gold-border text-gold font-display font-bold text-sm flex items-center justify-center shrink-0">2</div>
               <div>
                 <div class="font-semibold text-white text-sm sm:text-base" data-i18n="step2_title">BLACKLIST公式LINEアカウントへ送信</div>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step2_desc">トーク消失や連絡漏れを防ぐため、Webチャットではなく公式LINEで一元管理します。</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step2_desc"><span class="nowrap-phrase">トーク消失や連絡漏れを防ぐため、</span><span class="nowrap-phrase">Webチャットではなく公式LINEで一元管理します。</span></p>
               </div>
             </div>
             <div class="flex gap-4">
               <div class="w-8 h-8 rounded-full bg-gold/15 border gold-border text-gold font-display font-bold text-sm flex items-center justify-center shrink-0">3</div>
               <div>
                 <div class="font-semibold text-white text-sm sm:text-base" data-i18n="step3_title">一般公開・募集枠（200〜300台）確定</div>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step3_desc">特設サイトと公式LINEの準備が完了次第、Instagramおよび公式サイトにてURLを公開します。</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step3_desc"><span class="nowrap-phrase">特設サイトと公式LINEの準備が完了次第、</span><span class="nowrap-phrase">Instagramおよび公式サイトにてURLを公開します。</span></p>
               </div>
             </div>
           </div>
@@ -509,7 +514,7 @@
             </div>
             <h3 class="text-lg font-bold text-white" data-i18n="recruit_title">参加ショップ・YouTuber募集中</h3>
             <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-3" data-i18n="recruit_desc">
-              カスタムショップ、メーカー、YouTuber・メディア関係者の出店・取材を幅広く受け付けています。お知り合いがいらっしゃればぜひご紹介ください。
+              <span class="nowrap-phrase">カスタムショップ、メーカー、</span><span class="nowrap-phrase">YouTuber・メディア関係者の出店・取材を</span><span class="nowrap-phrase">幅広く受け付けています。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">お知り合いがいらっしゃれば</span><span class="nowrap-phrase">ぜひご紹介ください。</span>
             </p>
             <ul class="mt-4 space-y-2 text-xs text-zinc-300">
               <li class="flex items-center gap-2">
@@ -702,7 +707,7 @@
         nav_cta: '申請文作成',
         hero_badge: '2027年開催決定・特設サイト準備中',
         hero_venue: '大阪府・泉大津フェニックス',
-        hero_desc: '日本最大級のLEXUSオーナーズイベント、過去最大規模の40,000㎡で開催決定。エントリーおよび公式LINE案内は現在準備中です。',
+        hero_desc: '<span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">現在準備中です。</span>',
         cd_days: 'DAYS',
         cd_hours: 'HRS',
         cd_mins: 'MIN',
@@ -731,7 +736,7 @@
         filter_area: 'ブース・グルメ',
         award_photo_cap: 'GRAND PRIX · BEST SUV · BEST SEDAN & COUPE',
         award_title: 'LEXUS日本一を決める<br class="hidden sm:inline" />最高峰アワードは3部門',
-        award_desc: 'LEXUSのみの本格コンテスト。栄光のクリスタルトロフィーと「LEXUS日本一」の称号は誰の手に——。',
+        award_desc: '<span class="nowrap-phrase">LEXUSのみの本格コンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>',
         cat_suv_sub: 'SUV部門 頂点',
         cat_gp_sub: '総合優勝・日本一',
         cat_sedan_sub: 'セダン＆クーペ部門 頂点',
@@ -744,19 +749,19 @@
         award_cta: 'アワード用LINE申請文を作成',
         award_catch: 'LEXUS日本一の称号は誰の手に！',
         entry_title: 'エントリー案内・公式LINE受付',
-        entry_desc: 'お支払いやエントリー情報の管理を確実に行うため、vol.6の受付は公式LINEアカウントにて対応します。',
+        entry_desc: '<span class="nowrap-phrase">お支払いやエントリー情報の管理を確実に行うため、</span><br class="hidden sm:inline" /><span class="nowrap-phrase">vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。</span>',
         steps_heading: '受付スタートまでの流れ',
         steps_badge: '受付開始前・準備中',
         step1_title: 'エントリーテンプレートを準備',
-        step1_desc: '下の「申請文ジェネレーター」で車種・部門・Instagram IDを事前に入力し、コピーできます。',
+        step1_desc: '<span class="nowrap-phrase">下の「申請文ジェネレーター」で</span><span class="nowrap-phrase">車種・部門・Instagram IDを事前に入力し、</span><span class="nowrap-phrase">コピーできます。</span>',
         step2_title: 'BLACKLIST公式LINEアカウントへ送信',
-        step2_desc: 'トーク消失や連絡漏れを防ぐため、Webチャットではなく公式LINEで一元管理します。',
+        step2_desc: '<span class="nowrap-phrase">トーク消失や連絡漏れを防ぐため、</span><span class="nowrap-phrase">Webチャットではなく公式LINEで一元管理します。</span>',
         step3_title: '一般公開・募集枠（200〜300台）確定',
-        step3_desc: '特設サイトと公式LINEの準備が完了次第、Instagramおよび公式サイトにてURLを公開します。',
+        step3_desc: '<span class="nowrap-phrase">特設サイトと公式LINEの準備が完了次第、</span><span class="nowrap-phrase">Instagramおよび公式サイトにてURLを公開します。</span>',
         entry_btn_gen: '申請文ジェネレーターを開く',
         entry_btn_ig: '公式Instagramで最新情報を確認',
         recruit_title: '参加ショップ・YouTuber募集中',
-        recruit_desc: 'カスタムショップ、メーカー、YouTuber・メディア関係者の出店・取材を幅広く受け付けています。お知り合いがいらっしゃればぜひご紹介ください。',
+        recruit_desc: '<span class="nowrap-phrase">カスタムショップ、メーカー、</span><span class="nowrap-phrase">YouTuber・メディア関係者の出店・取材を</span><span class="nowrap-phrase">幅広く受け付けています。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">お知り合いがいらっしゃれば</span><span class="nowrap-phrase">ぜひご紹介ください。</span>',
         recruit_item1: 'カスタムショップ・メーカー出展ブース',
         recruit_item2: 'YouTuber・カメラマン取材協力',
         recruit_item3: '協賛・ステージコラボのご相談',
