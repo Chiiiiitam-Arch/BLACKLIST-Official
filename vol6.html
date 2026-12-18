@@ -95,6 +95,16 @@
 .program-photo{flex:none;width:clamp(95px,28vw,152px);aspect-ratio:108/71;border-radius:8px;background-image:url('./vol6-programs.jpg');background-size:780.56% auto;background-position:20.54% calc(57.19% + var(--row)*6.195%);background-repeat:no-repeat}
 .program-label{font:600 10px Inter,sans-serif;letter-spacing:.16em;color:#d4af6a;margin-bottom:5px}
 @media(max-width:550px){.program-row{padding:12px;gap:13px}.program-row h3{font-size:clamp(12px,calc(5vw - 5px),14px);line-height:1.35;letter-spacing:-.015em;text-wrap:balance}.program-label{font-size:9px}}
+</style><style>
+#draft-actions{display:grid;grid-template-columns:auto 1fr 1fr;flex-shrink:0}
+#draft-actions>*{min-height:44px;justify-content:center;padding:6px;letter-spacing:normal;white-space:nowrap}
+#draft-line{background:#06c755;color:#061e0f}
+#draft-line:hover{background:#32db76}
+@media(max-width:480px){
+#draft-actions{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}
+#draft-actions #cancel-entry-modal{display:none}
+}
+@media(max-width:380px){#draft-actions svg{display:none}}
 </style></head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
 
@@ -235,8 +245,8 @@ section{scroll-margin-top:64px}
           <span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">現在準備中です。</span>
         </p>
 
-        <!-- Countdown -->
-        <div class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md" aria-label="Countdown to event">
+        <p class="mt-8 text-xs tracking-widest text-gold" data-i18n="until"></p>
+        <div class="mt-2 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md" aria-label="Countdown to vehicle load-in">
           <div class="rounded-xl border gold-border bg-black/65 backdrop-blur px-2 py-3 text-center">
             <div id="cd-days" class="font-display text-xl sm:text-2xl font-bold text-white tabular-nums">--</div>
             <div class="text-[10px] tracking-[0.18em] text-gold uppercase mt-0.5" data-i18n="cd_days">DAYS</div>
@@ -320,7 +330,7 @@ section{scroll-margin-top:64px}
           <div>
             <div class="text-[11px] tracking-[0.18em] text-gold uppercase mb-1" data-i18n="info_date_lbl">開催日</div>
             <div class="font-semibold text-white" data-i18n="info_date_val">2027年5月30日（日）</div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_date_note">開催時刻・タイムテーブルは後日公開</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_date_note">8:00 搬入開始　／　16:00 フィナーレ</div>
           </div>
         </div>
 
@@ -477,9 +487,12 @@ section{scroll-margin-top:64px}
       </div>
 
 <div class="mb-6 rounded-2xl border gold-border p-6 bg-gradient-to-r from-[#201b13] to-[#101013]">
-<div class="grid sm:grid-cols-2 gap-5">
+<div class="grid md:grid-cols-3 gap-5">
 <div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY</p><strong class="text-3xl font-display">¥5,000</strong><p class="text-sm" data-i18n="basefee"></p></div>
-<div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY + KING OF LEXUS</p><strong class="text-3xl font-display">¥10,000</strong><p class="text-sm" data-i18n="sumfee"></p></div></div>
+<div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY + KING OF LEXUS</p><strong class="text-3xl font-display">¥10,000</strong><p class="text-sm" data-i18n="sumfee"></p></div>
+<div><p class="text-xs text-gold tracking-widest">SPECTATOR</p><strong class="text-3xl font-display">¥1,000</strong><p class="text-sm" data-i18n="spectator"></p>
+<button type="button" id="spectator-btn" class="mt-3 rounded-full border gold-border text-gold text-xs px-4 py-3" data-i18n="spectatorBtn"></button></div></div>
+<div class="mt-5 border-t border-white/10 pt-4"><h3 class="text-gold text-sm font-bold tracking-wider">VS RACE</h3><p class="mt-1 text-sm leading-6 text-zinc-200" data-i18n="race"></p></div>
 <p class="mt-5 pt-4 border-t border-white/10 text-sm text-zinc-300 leading-7" data-i18n="teams"></p>
 <p class="mt-3 text-gold text-sm">LINE　/　LEXUS SP MTG vol.6　 ·　@644pnlui</p></div>      <div class="grid lg:grid-cols-3 gap-5">
         <!-- Step Card -->
@@ -665,11 +678,11 @@ section{scroll-margin-top:64px}
 <label class="wide"><span data-i18n="course"></span><select id="entry-type">
 <option value="general" data-i18n="lex"></option><option value="award">LEXUS + KING OF LEXUS　¥10,000</option>
 <option value="visit" data-i18n="visit"></option><option value="shop" data-i18n="booth"></option><option value="media" data-i18n="press"></option></select></label>
-<label class="wide" id="who"><span id="who-label"></span><input required id="nameField" maxlength="80" pattern=".*\S.*"></label>
+<p class="wide text-xs text-gold leading-relaxed" id="visit-info" data-i18n="spectator" hidden></p><label class="wide" id="who"><span id="who-label"></span><input required id="nameField" maxlength="80" pattern=".*\S.*"></label>
 <label data-car><span data-i18n="pref"></span><input required id="pref" maxlength="30"></label>
 <label data-car><span data-i18n="model"></span><input required id="car" placeholder="LC500h" maxlength="60"></label>
 <label data-car><span data-i18n="color"></span><input required id="color" maxlength="30"></label>
-<label data-paid><span data-i18n="team"></span><input id="team" maxlength="60"></label>
+<label data-lexus><span data-i18n="team"></span><input id="team" maxlength="60"></label>
 <label data-paid class="wide"><span data-i18n="pay"></span><input required type="date" id="pay"></label>
 <label class="wide" id="noteWrap"><span data-i18n="note"></span><input required id="note" maxlength="240"></label>
 </form>
@@ -709,12 +722,13 @@ section{scroll-margin-top:64px}
         </div>
       </div>
 
-      <div class="px-5 py-4 border-t border-white/10 bg-surface flex items-center justify-end gap-2.5">
+      <div id="draft-actions" class="px-5 py-4 border-t border-white/10 bg-surface flex items-center justify-end gap-2.5">
         <button id="cancel-entry-modal" type="button" class="px-4 py-2 rounded-full border border-white/15 text-xs text-zinc-300 hover:text-white transition" data-i18n="btn_close">閉じる</button>
         <button id="copy-entry-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-gold text-obsidian text-xs font-semibold tracking-wider hover:bg-gold-light transition">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           <span data-i18n="btn_copy">テキストをコピー</span>
         </button>
+        <a href="https://line.me/R/oaMessage/%40644pnlui" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold" id="draft-line"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-i18n="open_line">公式LINEを開く</span></a>
       </div>
     </div>
   </div>
@@ -726,7 +740,7 @@ section{scroll-margin-top:64px}
   </div>
 
   <script>
-    const EVENT_TIMESTAMP = new Date('2027-05-30T10:00:00+09:00').getTime();
+    const EVENT_TIMESTAMP = new Date('2027-05-30T08:00:00+09:00').getTime();
     let currentLang = 'ja';
     let currentFilter = 'all';
 
@@ -755,7 +769,7 @@ section{scroll-margin-top:64px}
         unit_cats: '部門',
         info_date_lbl: '開催日',
         info_date_val: '2027年5月30日（日）',
-        info_date_note: '開催時刻・タイムテーブルは後日公開',
+        info_date_note: '8:00 搬入開始　／　16:00 フィナーレ',
         info_venue_lbl: '会場',
         info_venue_val: '泉大津フェニックス',
         info_venue_note: '大阪府泉大津市夕凪町',
@@ -809,7 +823,7 @@ section{scroll-margin-top:64px}
         fld_preview: '生成された送信テキスト',
         fld_note: '公式LINEのトークへ貼り付け',
         btn_close: '閉じる',
-        btn_copy: 'テキストをコピー',
+        open_line: '公式LINEを開く', btn_copy: 'テキストをコピー',
         toast_copied: '申請文をコピーしました',
       },
       en: {
@@ -836,7 +850,7 @@ section{scroll-margin-top:64px}
         unit_cats: 'cats',
         info_date_lbl: 'DATE',
         info_date_val: 'Sunday, May 30, 2027',
-        info_date_note: 'Doors open & schedule TBA',
+        info_date_note: '08:00 Vehicle load-in · 16:00 Finale (JST)',
         info_venue_lbl: 'VENUE',
         info_venue_val: 'Izumiotsu Phoenix',
         info_venue_note: 'Izumiotsu, Osaka, Japan',
@@ -890,7 +904,7 @@ section{scroll-margin-top:64px}
         fld_preview: 'Generated Message',
         fld_note: 'Paste into Official LINE chat',
         btn_close: 'Close',
-        btn_copy: 'Copy Message',
+        open_line: 'Open LINE', btn_copy: 'Copy Message',
         toast_copied: 'Message copied to clipboard',
       },
     };
@@ -1016,12 +1030,13 @@ section{scroll-margin-top:64px}
     draft.oninput=updateEntryPreview;
     function updateEntryPreview(){
       const jp=currentLang==='ja', t=el('entry-type'), v=t.value;
-      const paid=['general','award'].includes(v), car=paid||v==='visit';
+      const lexus=['general','award'].includes(v), paid=lexus||v==='visit', car=paid;
+      el('visit-info').hidden=v!=='visit';
       el('who-label').textContent=car?(jp?'フルネーム（振込名義）':'Full name (bank account holder)'):(jp?'氏名・団体名':'Name / Organization');
       for(const label of draft.querySelectorAll('label')){
         const input=label.querySelector('input');
         if(!input)continue;
-        label.hidden=label.hasAttribute('data-paid')?!paid:label.hasAttribute('data-car')?!car:label.id==='noteWrap'?paid:false;
+        label.hidden=label.hasAttribute('data-lexus')?!lexus:label.hasAttribute('data-paid')?!paid:label.hasAttribute('data-car')?!car:label.id==='noteWrap'?paid:false;
         input.disabled=label.hidden;
         input.setCustomValidity(input.required && input.value && !input.value.trim() ? (jp?'入力してください':'Required'):'');
       }
@@ -1125,15 +1140,15 @@ section{scroll-margin-top:64px}
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      Object.assign(I18N.ja,{
+      Object.assign(I18N.ja,{"until": "搬入開始まで　｜　5月30日 8:00", "basefee": "LEXUS 1台あたり（同乗者込み）", "spectator": "一般見学も事前エントリーが必要です。会場から徒歩1分の隣接駐車場をご利用いただけます。ビンゴ大会にも参加できます。", "spectatorBtn": "一般見学の申請文を作成", "race": "参加無料。KING OF LEXUSとの同時参加も可能です。事前エントリーの方法と注意事項は、後日公式LINEでご案内します。",
   "hero_desc": "前回は200台を超えるLEXUSが集結。<br>日本最大級のLEXUSオーナーズイベントを、<br>過去最大の40,000㎡で開催します。",
   "stat_fee_sub": "コンテスト参加は別途5,000円",
   "perk_fee_val": "別途5,000円",
   "perk_stage_val": "中央エリア確約予定",
   "perk_stage_lbl": "AREA",
-  "basefee": "LEXUSエントリー",
+  
   "sumfee": "参加費5,000円 ＋ コンテスト5,000円",
-  "teams": "コンテスト参加車両と5台以上で参加するチームには、中央エリアを確保する予定です。受賞部門は審査で決まるため、申請時の選択は不要です。<br>一般の見学車両も受付予定です。料金は公式LINEでお問い合わせください。",
+  "teams": "コンテスト参加車両と5台以上で参加するチームには、中央エリアを確保する予定です。受賞部門は審査で決まるため、申請時の選択は不要です。",
   "steps_heading": "申請から参加確定まで",
   "step1_title": "申請文を作成してコピー",
   "step1_desc": "振込名義と同じフルネーム、車両情報、1か月以内の振込予定日を入力してください。",
@@ -1143,7 +1158,7 @@ section{scroll-margin-top:64px}
   "step3_desc": "銀行振込の確認後、公式LINEでエントリーカードをお送りします。",
   "course": "エントリーコース",
   "lex": "LEXUSエントリー　¥5,000",
-  "visit": "一般見学車両のお問い合わせ",
+  "visit": "一般見学（事前エントリー） ¥1,000",
   "booth": "出店相談",
   "press": "取材相談",
   "pref": "都道府県",
@@ -1153,15 +1168,15 @@ section{scroll-margin-top:64px}
   "pay": "振込予定日（1か月以内）",
   "note": "お問い合わせ内容"
 });
-      Object.assign(I18N.en,{
+      Object.assign(I18N.en,{"until": "Vehicle load-in · May 30, 08:00 JST", "basefee": "Per Lexus, including passengers", "spectator": "Advance registration required. Spectator parking is a one-minute walk from the venue. Bingo is included.", "spectatorBtn": "Prepare spectator entry", "race": "Free to enter. You can also compete in KING OF LEXUS. Advance registration details and race rules will be announced later on the official LINE account.",
   "hero_desc": "Over 200 Lexus vehicles joined us last time. One of Japan’s largest Lexus gatherings returns on 40,000 m².",
   "stat_fee_sub": "Contest add-on +¥5,000",
   "perk_fee_val": "+¥5,000",
   "perk_stage_val": "Central area planned",
   "perk_stage_lbl": "AREA",
-  "basefee": "Lexus vehicle entry",
+  
   "sumfee": "¥5,000 entry + ¥5,000 contest",
-  "teams": "Central area spaces are planned for contestants and teams of five or more vehicles. Judges decide award categories. Spectator vehicles are welcome. Ask about fees via LINE.",
+  "teams": "Central area spaces are planned for contestants and teams of five or more vehicles. Judges decide award categories.",
   "steps_heading": "How to enter",
   "step1_title": "Prepare your message",
   "step1_desc": "Enter your full name, vehicle and planned transfer date within one month.",
@@ -1171,7 +1186,7 @@ section{scroll-margin-top:64px}
   "step3_desc": "Your entry card will arrive via LINE once your bank transfer is confirmed.",
   "course": "Course",
   "lex": "Lexus Entry　¥5,000",
-  "visit": "Spectator vehicle inquiry",
+  "visit": "Spectator registration ¥1,000",
   "booth": "Showcase booth",
   "press": "Media inquiry",
   "pref": "Prefecture",
@@ -1181,6 +1196,7 @@ section{scroll-margin-top:64px}
   "pay": "Bank transfer date (within one month)",
   "note": "Inquiry"
 });
+      el('spectator-btn').addEventListener('click',()=>openModal('visit'));
       applyLang('ja');
       updateCountdown();
       setInterval(updateCountdown, 1000);
