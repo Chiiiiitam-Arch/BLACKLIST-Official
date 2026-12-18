@@ -107,7 +107,25 @@
 #draft-actions #cancel-entry-modal{display:none}
 }
 @media(max-width:380px){#draft-actions svg{display:none}}
-</style></head>
+</style><style>
+#contents-grid{grid-auto-rows:1fr}
+.program-row{height:100%}
+html[lang="ja"] .program-phrase{display:block}
+html[lang="ja"] .program-row p{line-height:1.55}
+html[lang="ja"] #overview [data-i18n^="stat_"]{line-height:1.55}
+html[lang="ja"] #award [data-i18n="award_title"]{line-height:1.38}
+@media(max-width:639px){
+#overview .grid.grid-cols-2>div{padding:clamp(10px,calc(10vw - 20px),20px)}
+html[lang="ja"] #award [data-i18n="award_title"]{font-size:min(6.45vw,24px)}
+.program-row h3{font-size:clamp(12px,3.45vw,14px);line-height:1.35;letter-spacing:-.015em}
+.program-row{gap:13px;padding:12px}
+}
+@media(max-width:340px){
+.program-row{gap:9px;padding:9px}
+.program-photo{width:26vw}
+html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
+}
+</style><style>@media(max-width:480px){#open-award-modal{padding-inline:12px;letter-spacing:0;justify-content:center;width:100%}#open-award-modal span{text-wrap:balance}}</style></head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
 
   <!-- Pre-Release Test Gate (Synced with Official Site Member/Exec Pass) -->
@@ -292,7 +310,7 @@ section{scroll-margin-top:64px}
             <span class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">AREA</span>
           </div>
           <div class="font-display text-2xl sm:text-3xl font-bold text-white">40,000<span class="text-base font-sans text-gold ml-1">㎡</span></div>
-          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_area_sub">過去最大規模（前回比 約3倍）</p>
+          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_area_sub">過去最大規模<br>（前回比 約3倍）</p>
         </div>
 
         <div class="rounded-2xl border gold-border bg-elevated/80 p-5 sm:p-6">
@@ -301,7 +319,7 @@ section{scroll-margin-top:64px}
             <span class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">LIMIT</span>
           </div>
           <div class="font-display text-2xl sm:text-3xl font-bold text-white">200–300<span class="text-xs font-sans text-gold ml-1" data-i18n="unit_cars">台</span></div>
-          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_cars_sub">敷地キャパは最大600台収容</p>
+          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_cars_sub">敷地キャパは<br>最大600台収容</p>
         </div>
 
         <div class="rounded-2xl border gold-border bg-elevated/80 p-5 sm:p-6">
@@ -310,7 +328,7 @@ section{scroll-margin-top:64px}
             <span class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">AWARD</span>
           </div>
           <div class="font-display text-2xl sm:text-3xl font-bold text-white">3<span class="text-xs font-sans text-gold ml-1" data-i18n="unit_cats">部門</span></div>
-          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_award_sub">LEXUS日本一を決める最高峰称号</p>
+          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_award_sub">LEXUS日本一を決める<br>最高峰の称号</p>
         </div>
 
         <div class="rounded-2xl border gold-border bg-elevated/80 p-5 sm:p-6">
@@ -319,7 +337,7 @@ section{scroll-margin-top:64px}
             <span class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">LEXUS ENTRY</span>
           </div>
           <div class="font-display text-2xl sm:text-3xl font-bold text-white">¥5,000</div>
-          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_fee_sub">中央ステージ確約・記念品贈呈</p>
+          <p class="mt-1.5 text-xs text-zinc-400" data-i18n="stat_fee_sub">コンテスト参加は<br>別途5,000円</p>
         </div>
       </div>
 
@@ -342,8 +360,8 @@ section{scroll-margin-top:64px}
           </div>
           <div>
             <div class="text-[11px] tracking-[0.18em] text-gold uppercase mb-1" data-i18n="info_venue_lbl">会場</div>
-            <div class="font-semibold text-white" data-i18n="info_venue_val">泉大津フェニックス</div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_venue_note">大阪府泉大津市夕凪町</div>
+            <a class="block" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%89%E5%A4%A7%E6%B4%A5%E3%83%95%E3%82%A7%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E5%A4%A7%E6%B4%A5%E5%B8%82%E5%A4%95%E5%87%AA%E7%94%BA" target="_blank" rel="noopener noreferrer"><div class="font-semibold text-white" data-i18n="info_venue_val">泉大津フェニックス</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_venue_note">大阪府泉大津市夕凪町</div><span class="inline-block mt-1 text-xs text-gold underline underline-offset-4" data-i18n="maps">Google マップで開く ↗</span></a>
           </div>
         </div>
 
@@ -408,10 +426,10 @@ section{scroll-margin-top:64px}
         <div class="lg:col-span-7">
           <p class="font-display text-xs tracking-[0.3em] text-gold uppercase mb-2">KING OF LEXUS</p>
           <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight" data-i18n="award_title">
-            LEXUS日本一を決める<br class="hidden sm:inline" />最高峰アワードは3部門
+            LEXUS日本一を決める<br>最高峰のアワードは３部門
           </h2>
           <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="award_desc">
-            <span class="nowrap-phrase">LEXUSのみの本格コンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>
+            <span class="nowrap-phrase">LEXUS限定の本格的なコンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>
           </p>
 
           <!-- 3 Categories -->
@@ -419,7 +437,7 @@ section{scroll-margin-top:64px}
             <div class="rounded-xl border border-white/15 bg-elevated p-4 text-center card-glow">
               <div class="text-[10px] tracking-[0.2em] text-zinc-400 uppercase mb-1">CATEGORY 01</div>
               <div class="font-display text-base font-bold text-white tracking-wider">BEST SUV</div>
-              <div class="text-xs text-zinc-400 mt-1" data-i18n="cat_suv_sub">SUV部門 頂点</div>
+              <div class="text-xs text-zinc-400 mt-1" data-i18n="cat_suv_sub">SUV部門</div>
             </div>
 
             <div class="rounded-xl border gold-border-strong bg-gradient-to-b from-gold/20 to-elevated p-4 text-center card-glow relative">
@@ -434,7 +452,7 @@ section{scroll-margin-top:64px}
             <div class="rounded-xl border border-white/15 bg-elevated p-4 text-center card-glow">
               <div class="text-[10px] tracking-[0.2em] text-zinc-400 uppercase mb-1">CATEGORY 02</div>
               <div class="font-display text-base font-bold text-white tracking-wider">BEST SEDAN & COUPE</div>
-              <div class="text-xs text-zinc-400 mt-1" data-i18n="cat_sedan_sub">セダン＆クーペ部門 頂点</div>
+              <div class="text-xs text-zinc-400 mt-1" data-i18n="cat_sedan_sub">セダン&クーペ部門</div>
             </div>
           </div>
 
@@ -466,7 +484,7 @@ section{scroll-margin-top:64px}
           <div class="mt-7 flex flex-wrap items-center gap-4">
             <button id="open-award-modal" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold tracking-wider hover:bg-gold-light transition">
               <i data-lucide="file-text" class="w-4 h-4"></i>
-              <span data-i18n="award_cta">アワード用LINE申請文を作成</span>
+              <span data-i18n="award_cta">コンテストエントリー用の申請文を作成</span>
             </button>
             <span class="text-xs sm:text-sm font-medium text-gold-light tracking-wide" data-i18n="award_catch">
               LEXUS日本一の称号は誰の手に！
@@ -763,16 +781,16 @@ section{scroll-margin-top:64px}
         cd_secs: 'SEC',
         hero_cta_entry: '公式LINEエントリー案内',
         hero_cta_award: 'アワード3部門を見る',
-        stat_area_sub: '過去最大規模（前回比 約3倍）',
-        stat_cars_sub: '敷地キャパは最大600台収容',
-        stat_award_sub: 'LEXUS日本一を決める最高峰称号',
-        stat_fee_sub: '中央ステージ確約・記念品贈呈',
+        stat_area_sub: '過去最大規模<br>（前回比 約3倍）',
+        stat_cars_sub: '敷地キャパは<br>最大600台収容',
+        stat_award_sub: 'LEXUS日本一を決める<br>最高峰の称号',
+        stat_fee_sub: 'コンテスト参加は<br>別途5,000円',
         unit_cars: '台',
         unit_cats: '部門',
         info_date_lbl: '開催日',
         info_date_val: '2027年5月30日（日）',
         info_date_note: '8:00 搬入開始　／　16:00 フィナーレ',
-        info_venue_lbl: '会場',
+        maps:'Google マップで開く ↗', info_venue_lbl: '会場',
         info_venue_val: '泉大津フェニックス',
         info_venue_note: '大阪府泉大津市夕凪町',
         info_status_lbl: '公開ステータス',
@@ -784,18 +802,18 @@ section{scroll-margin-top:64px}
         filter_drive: '走行・撮影',
         filter_area: 'ブース・グルメ',
         award_photo_cap: 'GRAND PRIX · BEST SUV · BEST SEDAN & COUPE',
-        award_title: 'LEXUS日本一を決める<br class="hidden sm:inline" />最高峰アワードは3部門',
-        award_desc: '<span class="nowrap-phrase">LEXUSのみの本格コンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>',
-        cat_suv_sub: 'SUV部門 頂点',
+        award_title: 'LEXUS日本一を決める<br>最高峰のアワードは３部門',
+        award_desc: '<span class="nowrap-phrase">LEXUS限定の本格的なコンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>',
+        cat_suv_sub: 'SUV部門',
         cat_gp_sub: '総合優勝・日本一',
-        cat_sedan_sub: 'セダン＆クーペ部門 頂点',
+        cat_sedan_sub: 'セダン&クーペ部門',
         perk_fee_lbl: 'ENTRY FEE',
         perk_fee_val: '参加費 5,000円',
         perk_stage_lbl: 'STAGE',
         perk_stage_val: '中央ステージ確約',
         perk_gift_lbl: 'BONUS',
         perk_gift_val: '記念品贈呈',
-        award_cta: 'アワード用LINE申請文を作成',
+        award_cta: 'コンテストエントリー用の申請文を作成',
         award_catch: 'LEXUS日本一の称号は誰の手に！',
         entry_title: 'エントリー案内・公式LINE受付',
         entry_desc: '<span class="nowrap-phrase">お支払いやエントリー情報の管理を確実に行うため、</span><br class="hidden sm:inline" /><span class="nowrap-phrase">vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。</span>',
@@ -853,7 +871,7 @@ section{scroll-margin-top:64px}
         info_date_lbl: 'DATE',
         info_date_val: 'Sunday, May 30, 2027',
         info_date_note: '08:00 Vehicle load-in · 16:00 Finale (JST)',
-        info_venue_lbl: 'VENUE',
+        maps:'Open in Google Maps ↗', info_venue_lbl: 'VENUE',
         info_venue_val: 'Izumiotsu Phoenix',
         info_venue_note: 'Izumiotsu, Osaka, Japan',
         info_status_lbl: 'STATUS',
@@ -867,16 +885,16 @@ section{scroll-margin-top:64px}
         award_photo_cap: 'GRAND PRIX · BEST SUV · BEST SEDAN & COUPE',
         award_title: '3 Premier Categories<br class="hidden sm:inline" />for the Crown of Japan',
         award_desc: 'An exclusive Lexus-only award contest. Three crystal trophies await the finest builds in Japan.',
-        cat_suv_sub: 'Top SUV Build',
+        cat_suv_sub: 'SUV Category',
         cat_gp_sub: 'Overall Champion',
-        cat_sedan_sub: 'Top Sedan & Coupe Build',
+        cat_sedan_sub: 'Sedan & Coupe Category',
         perk_fee_lbl: 'ENTRY FEE',
         perk_fee_val: '¥5,000 Entry Fee',
         perk_stage_lbl: 'STAGE',
         perk_stage_val: 'Center Stage Spot',
         perk_gift_lbl: 'BONUS',
         perk_gift_val: 'Commemorative Gift',
-        award_cta: 'Draft Award Entry Message',
+        award_cta: 'Draft Contest Entry Message',
         award_catch: 'WHO WILL CLAIM THE CROWN?',
         entry_title: 'Entry Guide & Official LINE',
         entry_desc: 'To ensure reliable communication and payment handling, all vol.6 entries will be managed through our Official LINE Account.',
@@ -944,7 +962,7 @@ section{scroll-margin-top:64px}
         cat: 'stage',
         icon: 'mic-2',
         title: 'Stage Events & Activities',
-        ja: '<span class="program-phrase">ビンゴ大会や</span><span class="program-phrase">参加者が楽しめる</span><span class="program-phrase">アクティビティ</span>',
+        ja: '<span class="program-phrase">ビンゴ大会や参加者が楽しめる</span><span class="program-phrase">アクティビティ</span>',
         en: 'Bingo games & interactive live stage',
         badge: 'STAGE',
       },
@@ -1144,7 +1162,7 @@ section{scroll-margin-top:64px}
     document.addEventListener('DOMContentLoaded', () => {
       Object.assign(I18N.ja,{"until": "搬入開始まで　｜　5月30日 8:00", "basefee": "LEXUS 1台あたり（同乗者込み）", "spectator": "一般見学も事前エントリーが必要です。会場から徒歩1分の隣接駐車場をご利用いただけます。ビンゴ大会にも参加できます。", "spectatorBtn": "一般見学の申請文を作成", "race": "参加無料。KING OF LEXUSとの同時参加も可能です。事前エントリーの方法と注意事項は、後日公式LINEでご案内します。",
   "hero_desc": "前回は200台を超えるLEXUSが集結。<br>日本最大級のLEXUSオーナーズイベントを、<br>過去最大の40,000㎡で開催します。",
-  "stat_fee_sub": "コンテスト参加は別途5,000円",
+  "stat_fee_sub": "コンテスト参加は<br>別途5,000円",
   "perk_fee_val": "別途5,000円",
   "perk_stage_val": "中央エリア確約予定",
   "perk_stage_lbl": "AREA",
