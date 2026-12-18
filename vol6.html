@@ -125,7 +125,13 @@ html[lang="ja"] #award [data-i18n="award_title"]{font-size:min(6.45vw,24px)}
 .program-photo{width:26vw}
 html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
 }
-</style><style>@media(max-width:480px){#open-award-modal{padding-inline:12px;letter-spacing:0;justify-content:center;width:100%}#open-award-modal span{text-wrap:balance}}</style></head>
+</style><style>@media(max-width:480px){#open-award-modal{padding-inline:12px;letter-spacing:0;justify-content:center;width:100%}#open-award-modal span{text-wrap:balance}}</style><style>
+.unit6{display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance;line-break:strict}
+#entry [data-i18n="step2_title"]{text-wrap:balance}
+:lang(en) :is(#entry,#overview,#award) [data-i18n]{text-wrap:pretty;hyphens:none}
+html[lang=en] .program-row p{line-height:1.55}
+@media(max-width:480px){html[lang=en] [data-i18n=award_title]{font-size:6vw}}
+</style></head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
 
   <!-- Pre-Release Test Gate (Synced with Official Site Member/Exec Pass) -->
@@ -133,7 +139,7 @@ html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
     <div class="max-w-sm w-full rounded-2xl border gold-border-strong bg-elevated p-7 shadow-2xl">
       <img
         src="./BLACKLIST-605243-01-horizontal-black-bg.jpg"
-        alt="BLACKLIST"
+        alt="BLACKLIST Home"
         class="h-8 mx-auto w-auto object-contain mix-blend-lighten select-none mb-4"
       />
       <div class="text-[10px] tracking-[0.25em] text-gold uppercase mb-2">PRE-RELEASE TEST</div>
@@ -167,7 +173,7 @@ html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
   <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
-      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+      <a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" class="flex items-center gap-1 shrink-0 group min-h-11"><span class="text-gold" aria-hidden="true">←</span>
         <img
           src="./BLACKLIST-605243-01-horizontal-black-bg.jpg"
           alt="BLACKLIST"
@@ -204,7 +210,7 @@ html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 space-y-3 text-sm">
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 space-y-3 text-sm"><a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" class="block py-3 text-gold border-b border-white/10" data-i18n="footer_official">← BLACKLIST公式サイトへ戻る</a>
       <a href="#overview" class="block py-1.5 text-zinc-200 hover:text-gold transition mobile-link" data-i18n="nav_overview">概要</a>
       <a href="#contents" class="block py-1.5 text-zinc-200 hover:text-gold transition mobile-link" data-i18n="nav_contents">コンテンツ</a>
       <a href="#award" class="block py-1.5 text-zinc-200 hover:text-gold transition mobile-link" data-i18n="nav_award">アワード</a>
@@ -668,7 +674,7 @@ section{scroll-margin-top:64px}
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
-        <a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-center gap-1">
+        <a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" class="hover:text-gold transition flex items-center gap-1">
           <span data-i18n="footer_official">公式サイト</span>
           <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
         </a>
@@ -936,7 +942,7 @@ section{scroll-margin-top:64px}
         icon: 'trophy',
         title: 'KING OF LEXUS',
         ja: '<span class="program-phrase">LEXUS日本一を決める</span><span class="program-phrase">アワードコンテスト</span>',
-        en: "Award contest crowning Japan's #1 Lexus",
+        en: 'The contest for<br>Japan’s No. 1 Lexus',
         badge: 'AWARD',
       },
       {
@@ -945,7 +951,7 @@ section{scroll-margin-top:64px}
         icon: 'gauge',
         title: 'LEXUS PERFORMANCE',
         ja: '<span class="program-phrase">VSレースなど</span><span class="program-phrase">迫力の走行パフォーマンス</span>',
-        en: 'High-intensity VS battles & rolling runs',
+        en: 'Head-to-head races<br>and live driving displays',
         badge: 'LIVE RUN',
       },
       {
@@ -954,7 +960,7 @@ section{scroll-margin-top:64px}
         icon: 'store',
         title: 'Special Showcase Booths',
         ja: '<span class="program-phrase">有名カスタムショップ</span><span class="program-phrase">＆メーカー出店</span>',
-        en: 'Top custom shops & tuning brands',
+        en: 'Custom shops and<br>aftermarket brands',
         badge: 'SHOP',
       },
       {
@@ -963,7 +969,7 @@ section{scroll-margin-top:64px}
         icon: 'mic-2',
         title: 'Stage Events & Activities',
         ja: '<span class="program-phrase">ビンゴ大会や参加者が楽しめる</span><span class="program-phrase">アクティビティ</span>',
-        en: 'Bingo games & interactive live stage',
+        en: 'Bingo and interactive<br>stage activities',
         badge: 'STAGE',
       },
       {
@@ -972,7 +978,7 @@ section{scroll-margin-top:64px}
         icon: 'camera',
         title: 'Special Photo Session',
         ja: '<span class="program-phrase">オーナー同士の</span><span class="program-phrase">コラボ撮影＆プロシュート</span>',
-        en: 'Collab shoots & pro photography',
+        en: 'Owner meetups and<br>pro photo sessions',
         badge: 'MEDIA',
       },
       {
@@ -981,7 +987,7 @@ section{scroll-margin-top:64px}
         icon: 'flag',
         title: 'Grand Finale Parade',
         ja: '<span class="program-phrase">参加者全台で走行する</span><span class="program-phrase">圧巻のクライマックス</span>',
-        en: 'All vehicles drive together in the grand finale',
+        en: 'All cars join the<br>grand finale parade',
         badge: 'FINALE',
       },
       {
@@ -989,8 +995,8 @@ section{scroll-margin-top:64px}
         cat: 'area',
         icon: 'utensils',
         title: 'Food & Drink',
-        ja: '<span class="program-phrase">厳選の</span><span class="program-phrase">キッチンカーが大集結</span>',
-        en: 'Curated local food trucks',
+        ja: '<span class="program-phrase">BLACKLIST厳選の</span><span class="program-phrase">キッチンカーが大集結</span>',
+        en: 'Food trucks selected<br>by BLACKLIST',
         badge: 'GOURMET',
       },
     ];
@@ -1217,6 +1223,8 @@ section{scroll-margin-top:64px}
   "note": "Inquiry"
 });
       el('spectator-btn').addEventListener('click',()=>openModal('visit'));
+Object.assign(I18N.ja,{"footer_official": "<span class=\"unit6\">← BLACKLIST公式サイトへ戻る</span>", "spectator": "<span class=\"unit6\">一般見学も事前エントリーが必要です。</span><br><span class=\"unit6\">会場から徒歩1分の隣接駐車場を</span><span class=\"unit6\">ご利用いただけます。</span><br><span class=\"unit6\">ビンゴ大会にも参加できます。</span>", "race": "<span class=\"unit6\">参加無料。</span><br><span class=\"unit6\">KING OF LEXUSとの</span><span class=\"unit6\">同時参加も可能です。</span><br><span class=\"unit6\">事前エントリーの方法と注意事項は、</span><span class=\"unit6\">後日、公式LINEでご案内します。</span>", "teams": "<span class=\"unit6\">コンテスト参加車両と</span><span class=\"unit6\">5台以上で参加するチームには、</span><span class=\"unit6\">中央エリアを確保する予定です。</span><br><span class=\"unit6\">受賞部門は審査で決まるため、</span><span class=\"unit6\">申請時の選択は不要です。</span>", "step1_desc": "<span class=\"unit6\">振込名義と同じフルネーム、</span><span class=\"unit6\">車両情報、</span><span class=\"unit6\">1か月以内の振込予定日を</span><span class=\"unit6\">入力してください。</span>", "step2_title": "<span class=\"unit6\">公式LINEに送信して仮エントリー</span>", "step2_desc": "<span class=\"unit6\">受付開始後、トークに申請文を</span><span class=\"unit6\">貼り付けて送信してください。</span><br><span class=\"unit6\">コピーだけでは申請は完了しません。</span>", "step3_desc": "<span class=\"unit6\">銀行振込の確認後、</span><span class=\"unit6\">公式LINEでエントリーカードを</span><span class=\"unit6\">お送りします。</span>"});
+Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_sub": "Largest venue yet<br>3× the previous area", "stat_cars_sub": "Venue capacity<br>Up to 600 vehicles", "stat_award_sub": "The top honor for<br>Japan’s No. 1 Lexus", "stat_fee_sub": "Contest entry<br>+¥5,000", "award_title": "Three award categories<br>One top Lexus", "spectator": "Register in advance to attend.<br>Parking is a one-minute walk from the venue. Bingo is included.", "race": "The VS Race is free. You can also enter KING OF LEXUS.<br>We’ll share registration details and rules on our official LINE account.", "teams": "We plan to reserve the central area for contest entrants and teams of five or more cars.<br>The judges assign award categories. You don’t need to choose one when you enter.", "step2_title": "Send your entry via LINE", "step2_desc": "Once registration opens, paste your message into the official LINE chat and send it for provisional entry.<br>Copying alone does not register you.", "step3_title": "Payment confirms your entry"});
       applyLang('ja');
       updateCountdown();
       setInterval(updateCountdown, 1000);
