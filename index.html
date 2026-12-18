@@ -150,6 +150,17 @@
   #ptr-main.ready .ptr-icon { transform: rotate(180deg); }
   #ptr-main.loading .ptr-icon { animation: ptrMainSpin 0.75s linear infinite; }
   @keyframes ptrMainSpin { to { transform: rotate(360deg); } }
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      font-size: 13px;
+    }
+  }
 </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-white">
@@ -1437,10 +1448,14 @@
       const errEl = document.getElementById('gate-error-msg');
       if (val === EXEC_PASS) {
         errEl.classList.add('hidden');
+        document.getElementById('gate-passphrase-input').blur();
         setAccessRole('exec');
+        window.scrollTo(0, 0);
       } else if (val === MEMBER_PASS) {
         errEl.classList.add('hidden');
+        document.getElementById('gate-passphrase-input').blur();
         setAccessRole('member');
+        window.scrollTo(0, 0);
       } else {
         errEl.classList.remove('hidden');
       }
@@ -1452,7 +1467,9 @@
       const errEl = document.getElementById('gate-exec-error-msg');
       if (val === EXEC_PASS) {
         errEl.classList.add('hidden');
+        document.getElementById('gate-exec-input').blur();
         setAccessRole('exec');
+        window.scrollTo(0, 0);
       } else {
         errEl.classList.remove('hidden');
       }
