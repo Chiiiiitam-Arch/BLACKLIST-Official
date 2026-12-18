@@ -9,7 +9,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -125,13 +125,52 @@ html[lang="ja"] #award [data-i18n="award_title"]{font-size:min(6.45vw,24px)}
 .program-photo{width:26vw}
 html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
 }
-</style><style>@media(max-width:480px){#open-award-modal{padding-inline:12px;letter-spacing:0;justify-content:center;width:100%}#open-award-modal span{text-wrap:balance}}</style><style>
+</style><style>
 .unit6{display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance;line-break:strict}
 #entry [data-i18n="step2_title"]{text-wrap:balance}
 :lang(en) :is(#entry,#overview,#award) [data-i18n]{text-wrap:pretty;hyphens:none}
 html[lang=en] .program-row p{line-height:1.55}
 @media(max-width:480px){html[lang=en] [data-i18n=award_title]{font-size:6vw}}
-</style><style>.program-photo.shot{position:relative;aspect-ratio:159/106;overflow:hidden;background:none;cursor:zoom-in;padding:0}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.shot.king img{object-fit:contain}.shot.perf img{object-position:16.667% center;object-fit:cover}.shot.parade img{object-position:center 90.41%;object-fit:cover}#large6{position:fixed;inset:0;margin:auto;width:min(96vw,1080px);background:#101013;color:white;border-radius:12px;padding:0}#large6::backdrop{background:#000d}#large6 button{padding:12px 18px;color:#e5c07d;float:right}#large6 img{width:100%;max-height:80vh;object-fit:contain;clear:both}</style></head>
+</style><style>.program-photo.shot{position:relative;aspect-ratio:159/106;overflow:hidden;background:none;cursor:zoom-in;padding:0}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.shot.king img{object-fit:contain}.shot.perf img{object-position:16.667% center;object-fit:cover}.shot.parade img{object-position:center 90.41%;object-fit:cover}#large6{position:fixed;inset:0;margin:auto;width:min(96vw,1080px);background:#101013;color:white;border-radius:12px;padding:0}#large6::backdrop{background:#000d}#large6 button{padding:12px 18px;color:#e5c07d;float:right}#large6 img{width:100%;max-height:80vh;object-fit:contain;clear:both}</style><style>
+#award .lg\:col-span-7{container-type:inline-size}
+#award h2[data-i18n="award_title"] span{display:block;font-size:min(7.9cqi,40px);line-height:1.45}
+#award h2[data-i18n="award_title"] strong{display:block;width:fit-content;font-size:min(14cqi,72px);letter-spacing:.035em;line-height:1.3;font-weight:900}
+html[lang=en] #award h2[data-i18n="award_title"] strong{font-size:min(8.6cqi,46px);letter-spacing:0;text-wrap:balance}
+</style><style>
+:is(#overview,#contents,#entry,#archive,#award){padding-block:clamp(52px,7vw,88px)}
+.chapter p,.kingHead p{display:flex;align-items:center;gap:12px;font-size:clamp(10px,2.8vw,12px);letter-spacing:.18em;color:#dfbc80;font-weight:600}
+.chapter b{border-right:1px solid #ba98738a;padding-right:12px;font-size:15px}
+.chapter h2{font-size:clamp(22px,5.8vw,34px);font-weight:700;line-height:1.35;margin-top:10px;text-wrap:balance}
+#overview .chapter{margin-bottom:32px}
+#contents .mb-10,#archive .mb-10{margin-bottom:32px;flex-wrap:wrap}
+#award{background:radial-gradient(ellipse at 50% 0,#352514,transparent 48%),#100e0c;border-block:1px solid #b9975e80}
+.kingHead{text-align:center;margin-bottom:clamp(24px,4vw,48px)}
+.kingHead p{justify-content:center}
+.kingHead p{margin-bottom:12px}
+.kingHead h2{font-size:clamp(26px,8.3vw,76px);letter-spacing:.04em;font-weight:600;line-height:1.25;color:#edcc91;background:linear-gradient(#fff2ce,#c6974e);background-clip:text;-webkit-text-fill-color:transparent}
+a[data-i18n=nav_award]{color:#e0b974}
+.mobile-link{padding-block:11px}
+</style><style>
+.quick6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:24px}
+.quick6 a{font-family:'Cinzel',serif;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #d7af665e;background:#131215;border-radius:12px;color:#605243;font-size:13px;letter-spacing:.09em;font-weight:700}
+.quick6 a:hover,.quick6 a:focus-visible{border-color:#e7c787;background:#2b241b}
+.quick6 a.main6{grid-column:1/-1;gap:10px;color:#605243;background:linear-gradient(105deg,#d7ad62,#f6dca4 30%,#f6dca4 70%,#d7ad62);font-size:16px;letter-spacing:.12em;text-indent:.12em;text-align:center;font-weight:700;min-height:54px}
+
+.quick6 .main6:hover{filter:brightness(1.1)}
+@media(min-width:640px){.quick6{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px){.quick6 a.main6{font-size:14px;gap:6px}}
+</style><style>
+.line6{display:flex;width:50%;min-width:min(100%,204px);align-items:center;gap:10px;margin-top:18px;padding:11px 12px;background:linear-gradient(110deg,#191611,#09090b 70%);border:1px solid #605243;border-radius:12px;color:#e2be83}
+.line6 img{mix-blend-mode:screen;filter:brightness(1.75)}
+.line6 span{display:flex;align-items:center;min-height:26px;line-height:1.3;padding-left:10px;border-left:1px solid #605243}
+.line6 b{letter-spacing:.08em;font-size:13px;white-space:nowrap}
+.line6 svg{margin-left:auto;width:19px;height:19px}
+.line6:hover,.line6:focus-visible{border-color:#e2be83;background:#211b14}
+#top .border-l-2>span:first-child,#top [id^=cd-],#overview .font-display.text-2xl{color:#DED9D1}
+#entry .fees b,.chapter p b,.program-label .digit{color:#C4A572}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;display=swap">
+</head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
 
   <!-- Pre-Release Test Gate (Synced with Official Site Member/Exec Pass) -->
@@ -183,7 +222,7 @@ html[lang=en] .program-row p{line-height:1.55}
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-6 text-xs tracking-[0.14em] uppercase text-zinc-300">
+      <nav class="hidden xl:flex items-center gap-4 text-xs tracking-wide uppercase text-zinc-300">
         <a href="#overview" class="hover:text-gold transition" data-i18n="nav_overview">概要</a>
         <a href="#contents" class="hover:text-gold transition" data-i18n="nav_contents">コンテンツ</a>
         <a href="#award" class="hover:text-gold transition" data-i18n="nav_award">アワード</a>
@@ -203,14 +242,14 @@ html[lang=en] .program-row p{line-height:1.55}
           <span data-i18n="nav_cta">ENTRY PREP</span>
         </button>
 
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg border border-white/15 text-zinc-200 hover:border-gold/50 transition" aria-label="Toggle menu">
+        <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-lg border border-white/15 text-zinc-200 hover:border-gold/50 transition" aria-label="Toggle menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 space-y-3 text-sm"><a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" class="block py-3 text-gold border-b border-white/10" data-i18n="footer_official">← BLACKLIST公式サイトへ戻る</a>
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 space-y-3 text-sm"><a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" class="block py-3 text-gold border-b border-white/10" data-i18n="footer_official">← BLACKLIST公式サイトへ戻る</a>
       <a href="#overview" class="block py-1.5 text-zinc-200 hover:text-gold transition mobile-link" data-i18n="nav_overview">概要</a>
       <a href="#contents" class="block py-1.5 text-zinc-200 hover:text-gold transition mobile-link" data-i18n="nav_contents">コンテンツ</a>
       <a href="#award" class="block py-1.5 text-zinc-200 hover:text-gold transition mobile-link" data-i18n="nav_award">アワード</a>
@@ -225,7 +264,6 @@ html[lang=en] .program-row p{line-height:1.55}
 
   <!-- Hero Section -->
   <section id="top" class="relative min-h-[92vh] pt-24 pb-16 flex items-center overflow-hidden">
-<img class="crest" alt="BLACKLIST" src="./BLACKLIST-605243-03-stacked-black-bg.jpg">
 <style>
 #top{background:radial-gradient(ellipse at 76% 48%,#241e15 0,transparent 46%),#070709}
 .crest{position:absolute;width:min(38vw,440px,49vh);left:calc(50% + min(10vw,110px));top:50%;transform:translateY(-50%);mix-blend-mode:lighten}
@@ -248,18 +286,29 @@ section{scroll-margin-top:64px}
       <div class="max-w-2xl animate-fade-up">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border gold-border bg-black/55 backdrop-blur text-[11px] tracking-[0.2em] uppercase text-gold mb-5">
           <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
-          <span data-i18n="hero_badge">PREPARING FOR RELEASE · 2027</span>
+          <span data-i18n="hero_badge">2027 · REGULAR UPDATES</span>
         </div>
 
-        <p class="font-display text-xs sm:text-sm tracking-[0.35em] text-zinc-300 uppercase mb-2">
-          PRODUCED BY BLACKLIST
-        </p>
+        <style>
 
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-bold leading-[1.04] tracking-wider text-white">
-          <span class="gold-gradient-text">LEXUS</span><br />
-          SPECIAL MEETING<br />
-          <span class="italic font-medium text-gold-light text-3xl sm:text-5xl">vol.6</span>
-        </h1>
+#top{background:#070709}
+#top [data-i18n=hero_desc]{color:#a29f9c}
+#top .mast{display:flex;align-items:center;justify-content:space-between;position:relative;height:min(45vw,325px);margin:6px 0 30px;background:radial-gradient(ellipse at 72% 50%,#1f1913,transparent 70%);padding-inline:7% 9%}
+.mast:before,.mast:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#78593466,#cfa76a99,#78593466)}
+.mast:after{top:auto;bottom:0}
+#top .mast h1{font-size:min(7.35vw,54px);max-width:none;line-height:1.08;letter-spacing:.045em;color:#f1e9da;font-weight:600;margin:0;width:max-content;transform:translateY(.25em)}
+.mast em{display:block;text-align:right;color:#d8ae72;font:italic 500 .69em/1.05 Cinzel,serif;letter-spacing:.03em;margin-top:.18em}
+.seal6{width:25%;mix-blend-mode:screen;filter:brightness(1.38)}
+#top .two h1{color:#c9ac83;font-size:min(7.05vw,52px);letter-spacing:.07em}
+.two em{font:italic .85em/1 Georgia,serif;letter-spacing:.015em;color:#f3d8ac}
+#top .two{padding-inline:8% 10%}
+#top .three h1{font:700 min(7.65vw,57px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:#605243;letter-spacing:.018em;transform:translateY(.26em) scaleX(.92);transform-origin:left;white-space:nowrap}
+.three em{font:400 .79em/1 "Great Vibes",cursive;color:inherit;margin-top:.28em}
+.three .seal6{width:23%;flex:none}
+#top .three{padding-inline:5% 6%}
+</style>
+<div class="mast three"><h1 class="font-display">LEXUS<br>SPECIAL MEETING<em>Vol.6</em></h1><img class="seal6" alt="BLACKLIST" src="./BLACKLIST-605243-03-stacked-black-bg.jpg">
+</div>
 
         <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm sm:text-base text-zinc-200 border-l-2 border-gold pl-4">
           <span class="font-semibold tracking-wider text-white">2027.05.30 <span class="text-gold">SUN</span></span>
@@ -268,7 +317,7 @@ section{scroll-margin-top:64px}
         </div>
 
         <p class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl" data-i18n="hero_desc">
-          <span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">現在準備中です。</span>
+          <span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">後日お知らせします。</span>
         </p>
 
         <p class="mt-8 text-xs tracking-widest text-gold" data-i18n="until"></p>
@@ -291,17 +340,13 @@ section{scroll-margin-top:64px}
           </div>
         </div>
 
-        <!-- CTAs -->
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#entry" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold tracking-wider hover:bg-gold-light transition shadow-lg shadow-gold/15">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span data-i18n="hero_cta_entry">公式LINEエントリー案内</span>
-          </a>
-          <a href="#award" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/25 bg-black/45 backdrop-blur text-white text-xs sm:text-sm font-medium tracking-wider hover:border-gold hover:text-gold transition">
-            <i data-lucide="trophy" class="w-4 h-4 text-gold"></i>
-            <span data-i18n="hero_cta_award">アワード3部門を見る</span>
-          </a>
-        </div>
+        <nav class="quick6" aria-label="Vol.6">
+<a href="#award" class="main6"><span class="font-display">KING OF LEXUS</span></a>
+<a href="#overview" lang="en">OVERVIEW</a>
+<a href="#contents" lang="en">HIGHLIGHTS</a>
+<a href="#entry" lang="en">ENTRY</a>
+<a href="#archive" lang="en">ARCHIVE</a>
+</nav>
       </div>
     </div>
   </section>
@@ -309,7 +354,7 @@ section{scroll-margin-top:64px}
   <!-- Overview / Stats -->
   <section id="overview" class="py-16 sm:py-20 bg-surface border-y border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+<div class="chapter"><p class="font-display"><b>01</b>EVENT OVERVIEW</p><h2 data-i18n="chapter1"></h2></div>      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         <div class="rounded-2xl border gold-border bg-elevated/80 p-5 sm:p-6">
           <div class="flex items-center justify-between text-gold mb-3">
             <i data-lucide="maximize-2" class="w-5 h-5"></i>
@@ -366,8 +411,8 @@ section{scroll-margin-top:64px}
           </div>
           <div>
             <div class="text-[11px] tracking-[0.18em] text-gold uppercase mb-1" data-i18n="info_venue_lbl">会場</div>
-            <a class="block" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B3%89%E5%A4%A7%E6%B4%A5%E3%83%95%E3%82%A7%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E5%A4%A7%E6%B4%A5%E5%B8%82%E5%A4%95%E5%87%AA%E7%94%BA" target="_blank" rel="noopener noreferrer"><div class="font-semibold text-white" data-i18n="info_venue_val">泉大津フェニックス</div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_venue_note">大阪府泉大津市夕凪町</div><span class="inline-block mt-1 text-xs text-gold underline underline-offset-4" data-i18n="maps">Google マップで開く ↗</span></a>
+            <a class="block" href="https://maps.app.goo.gl/RUmA37hJ4FESbkgP8?g_st=ac" target="_blank" rel="noopener noreferrer"><div class="font-semibold text-white" data-i18n="info_venue_val">泉大津フェニックス</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_venue_note">大阪府泉大津市夕凪町</div><span class="inline-block mt-1 text-xs text-gold underline underline-offset-4" data-i18n="maps">会場入口をGoogle マップで開く ↗</span></a>
           </div>
         </div>
 
@@ -376,9 +421,9 @@ section{scroll-margin-top:64px}
             <i data-lucide="shield-check" class="w-5 h-5"></i>
           </div>
           <div>
-            <div class="text-[11px] tracking-[0.18em] text-gold uppercase mb-1" data-i18n="info_status_lbl">公開ステータス</div>
-            <div class="font-semibold text-white" data-i18n="info_status_val">特設ページ・LINE受付 準備中</div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_status_note">環境が整い次第、一般公開を開始</div>
+            <div class="text-[11px] tracking-[0.18em] text-gold uppercase mb-1" data-i18n="info_status_lbl">イベント情報</div>
+            <div class="font-semibold text-white" data-i18n="info_status_val">随時更新中！</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_status_note">新しい情報はこのページでお知らせします。</div>
           </div>
         </div>
       </div>
@@ -389,10 +434,7 @@ section{scroll-margin-top:64px}
   <section id="contents" class="py-20 sm:py-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <p class="font-display text-xs tracking-[0.3em] text-gold uppercase mb-2">EVENT PROGRAM</p>
-          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-wide" data-i18n="contents_title">7つの注目コンテンツ</h2>
-        </div>
+        <div class="chapter"><p class="font-display"><b>02</b>EVENT HIGHLIGHTS</p><h2 data-i18n="chapter2"></h2></div>
         <!-- Category Filter -->
         <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter contents">
           <button type="button" data-filter="all" class="content-filter px-3.5 py-1.5 rounded-full text-xs font-medium border border-gold bg-gold text-obsidian transition" data-i18n="filter_all">すべて (7)</button>
@@ -412,7 +454,7 @@ section{scroll-margin-top:64px}
   <section id="award" class="py-20 sm:py-24 bg-surface border-y border-white/10 relative overflow-hidden">
     <div class="absolute -top-32 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="kingHead"><p data-i18n="premiere"></p><h2 class="font-display">KING OF LEXUS</h2></div><div class="grid lg:grid-cols-12 gap-10 items-center">
         <!-- Left Visual -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl overflow-hidden border gold-border-strong shadow-2xl shadow-black/60 bg-obsidian">
@@ -430,13 +472,9 @@ section{scroll-margin-top:64px}
 
         <!-- Right Content -->
         <div class="lg:col-span-7">
-          <p class="font-display text-xs tracking-[0.3em] text-gold uppercase mb-2">KING OF LEXUS</p>
-          <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight" data-i18n="award_title">
-            LEXUS日本一を決める<br>最高峰のアワードは３部門
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="award_desc">
-            <span class="nowrap-phrase">LEXUS限定の本格的なコンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>
-          </p>
+
+          <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight" data-i18n="award_title"><span>LEXUS 日本一の称号は</span><strong class="gold-gradient-text">誰の手に！</strong></h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="award_desc">LEXUS限定のコンテスト。受賞部門は3つ。</p>
 
           <!-- 3 Categories -->
           <div class="mt-7 grid sm:grid-cols-3 gap-3.5">
@@ -460,6 +498,15 @@ section{scroll-margin-top:64px}
               <div class="font-display text-base font-bold text-white tracking-wider">BEST SEDAN & COUPE</div>
               <div class="text-xs text-zinc-400 mt-1" data-i18n="cat_sedan_sub">セダン&クーペ部門</div>
             </div>
+          </div>
+
+          <div id="winners" style="scroll-margin-top:96px" class="mt-6 rounded-xl border gold-border bg-gold/5 p-4 sm:p-5">
+            <h3 class="text-gold font-semibold tracking-wider" data-i18n="winner0">受賞者特典</h3>
+            <ul class="mt-3 space-y-3 text-sm text-zinc-100 leading-relaxed">
+              <li class="flex items-start gap-3"><i data-lucide="trophy" class="w-[18px] h-[18px] mt-0.5 shrink-0 text-gold"></i><span data-i18n="winner1" style="text-wrap:balance">クリスタルトロフィー贈呈</span></li>
+              <li class="flex items-start gap-3"><i data-lucide="flag" class="w-[18px] h-[18px] mt-0.5 shrink-0 text-gold"></i><span data-i18n="winner2" style="text-wrap:balance">走行パレードの先頭確約</span></li>
+              <li class="flex items-start gap-3"><i data-lucide="book-open" class="w-[18px] h-[18px] mt-0.5 shrink-0 text-gold"></i><span data-i18n="winner3" style="text-wrap:balance">Web雑誌掲載確約</span></li>
+            </ul>
           </div>
 
           <!-- 3 Confirmed Perks -->
@@ -487,128 +534,40 @@ section{scroll-margin-top:64px}
             </div>
           </div>
 
-          <div class="mt-7 flex flex-wrap items-center gap-4">
-            <button id="open-award-modal" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold tracking-wider hover:bg-gold-light transition">
-              <i data-lucide="file-text" class="w-4 h-4"></i>
-              <span data-i18n="award_cta">コンテストエントリー用の申請文を作成</span>
-            </button>
-            <span class="text-xs sm:text-sm font-medium text-gold-light tracking-wide" data-i18n="award_catch">
-              LEXUS日本一の称号は誰の手に！
-            </span>
-          </div>
+          
         </div>
       </div>
     </div>
   </section>
 
   <!-- Entry & Official LINE Section + Shop/YouTuber Callout -->
-  <section id="entry" class="py-20 sm:py-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="font-display text-xs tracking-[0.3em] text-gold uppercase mb-2">ENTRY & RECRUIT</p>
-        <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="entry_title">エントリー案内・公式LINE受付</h2>
-        <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed" data-i18n="entry_desc">
-          <span class="nowrap-phrase">お支払いやエントリー情報の管理を確実に行うため、</span><br class="hidden sm:inline" /><span class="nowrap-phrase">vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。</span>
-        </p>
-      </div>
-
-<div class="mb-6 rounded-2xl border gold-border p-6 bg-gradient-to-r from-[#201b13] to-[#101013]">
-<div class="grid md:grid-cols-3 gap-5">
-<div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY</p><strong class="text-3xl font-display">¥5,000</strong><p class="text-sm" data-i18n="basefee"></p></div>
-<div><p class="text-xs text-gold tracking-widest">LEXUS ENTRY + KING OF LEXUS</p><strong class="text-3xl font-display">¥10,000</strong><p class="text-sm" data-i18n="sumfee"></p></div>
-<div><p class="text-xs text-gold tracking-widest">SPECTATOR</p><strong class="text-3xl font-display">¥1,000</strong><p class="text-sm" data-i18n="spectator"></p>
-<button type="button" id="spectator-btn" class="mt-3 rounded-full border gold-border text-gold text-xs px-4 py-3" data-i18n="spectatorBtn"></button></div></div>
-<div class="mt-5 border-t border-white/10 pt-4"><h3 class="text-gold text-sm font-bold tracking-wider">VS RACE</h3><p class="mt-1 text-sm leading-6 text-zinc-200" data-i18n="race"></p></div>
-<p class="mt-5 pt-4 border-t border-white/10 text-sm text-zinc-300 leading-7" data-i18n="teams"></p>
-<p class="mt-3 text-gold text-sm">LINE　/　LEXUS SP MTG vol.6　 ·　@644pnlui</p></div>      <div class="grid lg:grid-cols-3 gap-5">
-        <!-- Step Card -->
-        <div class="lg:col-span-2 rounded-2xl border gold-border bg-elevated p-6 sm:p-8">
-          <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <i data-lucide="list-checks" class="w-5 h-5 text-gold"></i>
-              <span data-i18n="steps_heading">受付スタートまでの流れ</span>
-            </h3>
-            <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-gold/15 text-gold border gold-border" data-i18n="steps_badge">受付開始前・準備中</span>
-          </div>
-
-          <div class="space-y-4">
-            <div class="flex gap-4">
-              <div class="w-8 h-8 rounded-full bg-gold/15 border gold-border text-gold font-display font-bold text-sm flex items-center justify-center shrink-0">1</div>
-              <div>
-                <div class="font-semibold text-white text-sm sm:text-base" data-i18n="step1_title">エントリーテンプレートを準備</div>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step1_desc"><span class="nowrap-phrase">下の「申請文ジェネレーター」で</span><span class="nowrap-phrase">車種・部門・Instagram IDを事前に入力し、</span><span class="nowrap-phrase">コピーできます。</span></p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <div class="w-8 h-8 rounded-full bg-gold/15 border gold-border text-gold font-display font-bold text-sm flex items-center justify-center shrink-0">2</div>
-              <div>
-                <div class="font-semibold text-white text-sm sm:text-base" data-i18n="step2_title">BLACKLIST公式LINEアカウントへ送信</div>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step2_desc"><span class="nowrap-phrase">トーク消失や連絡漏れを防ぐため、</span><span class="nowrap-phrase">Webチャットではなく公式LINEで一元管理します。</span></p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <div class="w-8 h-8 rounded-full bg-gold/15 border gold-border text-gold font-display font-bold text-sm flex items-center justify-center shrink-0">3</div>
-              <div>
-                <div class="font-semibold text-white text-sm sm:text-base" data-i18n="step3_title">一般公開・募集枠（200〜300台）確定</div>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-0.5" data-i18n="step3_desc"><span class="nowrap-phrase">特設サイトと公式LINEの準備が完了次第、</span><span class="nowrap-phrase">Instagramおよび公式サイトにてURLを公開します。</span></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-7 pt-6 border-t border-white/10 flex flex-wrap gap-3">
-            <button id="open-entry-modal-main" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold tracking-wider hover:bg-gold-light transition">
-              <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
-              <span data-i18n="entry_btn_gen">申請文ジェネレーターを開く</span>
-            </button>
-            <a href="https://www.instagram.com/blacklist.japan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-zinc-200 text-xs sm:text-sm font-medium hover:border-gold hover:text-gold transition">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-              <span data-i18n="entry_btn_ig">公式Instagramで最新情報を確認</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Shop & YouTuber Recruit -->
-        <div class="rounded-2xl border border-white/15 bg-gradient-to-b from-[#17120e] to-elevated p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 rounded-xl bg-crimson/20 border border-crimson/40 text-red-400 flex items-center justify-center mb-4">
-              <i data-lucide="megaphone" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white" data-i18n="recruit_title">参加ショップ・YouTuber募集中</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-3" data-i18n="recruit_desc">
-              <span class="nowrap-phrase">カスタムショップ、メーカー、</span><span class="nowrap-phrase">YouTuber・メディア関係者の出店・取材を</span><span class="nowrap-phrase">幅広く受け付けています。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">お知り合いがいらっしゃれば</span><span class="nowrap-phrase">ぜひご紹介ください。</span>
-            </p>
-            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
-              <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i>
-                <span data-i18n="recruit_item1">カスタムショップ・メーカー出展ブース</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i>
-                <span data-i18n="recruit_item2">YouTuber・カメラマン取材協力</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-gold shrink-0"></i>
-                <span data-i18n="recruit_item3">協賛・ステージコラボのご相談</span>
-              </li>
-            </ul>
-          </div>
-
-          <button id="open-shop-modal" type="button" class="mt-6 w-full py-2.5 rounded-full border gold-border-strong text-gold text-xs font-semibold tracking-wider hover:bg-gold hover:text-obsidian transition">
-            <span data-i18n="recruit_btn">出店・取材の連絡テンプレ作成</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Official YouTube Archive -->
+  <section id="entry" class="py-14 px-4">
+<style>
+#entry .fees{border:1px solid #c39e5e55;border-radius:18px;background:linear-gradient(125deg,#201b13,#111115 70%);padding:0 clamp(14px,4vw,26px)}
+#entry .fees button{width:100%;display:grid;grid-template-columns:1fr auto 10px;align-items:center;gap:3px 10px;text-align:left;padding:16px 0;font-size:clamp(13px,3.7vw,16px);font-weight:600}
+#entry .fees button+button,#entry details{border-top:1px solid #ffffff20}
+#entry .fees b{color:#dfbc80;font:600 clamp(18px,5vw,23px) Georgia,serif}
+#entry .fees small{grid-column:1/-1;line-height:1.6;font-size:12px;font-weight:400;color:#bebbc0}
+#entry .fees button:hover,#entry summary{color:#e0b974;cursor:pointer}
+#entry summary{padding:14px 0;font-size:14px}
+#entry details p{font-size:13px;line-height:1.8;color:#ccc;margin-bottom:14px}
+</style>
+<div class="max-w-2xl mx-auto">
+<div class="flex items-center justify-between gap-2 flex-wrap"><div class="chapter"><p class="font-display"><b>03</b>ENTRY</p><h2 data-i18n="chapter3"></h2></div><span class="text-xs text-gold border gold-border rounded-full px-3 py-1" data-i18n="steps_badge">受付開始前</span></div>
+<p class="text-sm text-zinc-300 my-4"><span data-i18n="guide1">全コース事前申込制となります。</span></p>
+<div class="fees"><button type="button" id="open-entry-modal-main" aria-haspopup="dialog"><span data-i18n="guide2">LEXUS参加</span><b>¥5,000</b><span aria-hidden="true" class="text-gold">›</span><small><span data-i18n="guide3">同乗者込み・1台あたり</span></small></button><button type="button" id="plus-contest" aria-haspopup="dialog"><span data-i18n="guide4">LEXUS参加＋コンテスト</span><b>¥10,000</b><span aria-hidden="true" class="text-gold">›</span><small><span data-i18n="guide5">参加費＋コンテスト料 各5,000円</span></small></button><button type="button" id="spectator-btn" aria-haspopup="dialog"><span data-i18n="guide6">一般見学</span><b>¥1,000</b><span aria-hidden="true" class="text-gold">›</span><small><span data-i18n="guide7">隣接駐車場（徒歩1分）・ビンゴ参加可</span></small></button></div>
+<div class="my-5 text-sm leading-6"><h3 class="text-gold font-semibold mb-2"><span data-i18n="guide8">公式LINEでの申込手順</span></h3>
+<ol class="list-decimal pl-5 space-y-1"><li><span data-i18n="guide9">申請文を作成してコピー</span></li><li><span data-i18n="guide10">受付開始後、公式LINEに貼り付けて送信すると仮受付</span></li><li><span data-i18n="guide11">入金確認で参加確定。カードは公式LINEでお届け</span></li></ol>
+<a class="line6" href="https://line.me/R/oaMessage/%40644pnlui" target="_blank" rel="noopener"><img src="./BLACKLIST-605243-03-stacked-black-bg.jpg" width="30" height="38" alt="BLACKLIST"><span><b class="font-display">OFFICIAL LINE</b></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+<details><summary><span data-i18n="guide12">VSレース・チーム参加・審査について</span></summary><p data-i18n="race"></p><p data-i18n="teams"></p></details>
+<details><summary><span data-i18n="guide13">出店・取材・協賛のご相談</span></summary><p><span data-i18n="guide14">ショップ・メーカーの出展、YouTuberやカメラマンの取材、協賛・ステージ企画のご相談を受け付けています。</span></p>
+<button class="mb-4 text-sm text-gold border gold-border rounded-full px-4 py-3" id="open-shop-modal" data-i18n="recruit_btn"></button></details>
+<a class="block border-t border-white/10 pt-4 text-xs text-zinc-400" href="https://www.instagram.com/blacklist.japan/" target="_blank" rel="noopener" data-i18n="entry_btn_ig"></a></div></section>
+<!-- Official YouTube Archive -->
   <section id="archive" class="py-20 sm:py-24 bg-surface border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <p class="font-display text-xs tracking-[0.3em] text-gold uppercase mb-2">OFFICIAL ARCHIVE</p>
-          <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="archive_title">過去開催ダイジェスト</h2>
-        </div>
+        <div class="chapter"><p class="font-display"><b>04</b>ARCHIVE</p><h2 data-i18n="chapter4"></h2></div>
         <a href="https://www.youtube.com/@BLACKLISTJAPAN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm text-gold hover:text-gold-light transition">
           <i data-lucide="youtube" class="w-4 h-4"></i>
           <span>@BLACKLISTJAPAN</span>
@@ -778,9 +737,9 @@ section{scroll-margin-top:64px}
         nav_entry: 'エントリー',
         nav_archive: 'アーカイブ',
         nav_cta: '申請文作成',
-        hero_badge: '2027年開催決定・特設サイト準備中',
+        hero_badge: '2027年開催決定・随時更新中！',
         hero_venue: '大阪府・泉大津フェニックス',
-        hero_desc: '<span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">現在準備中です。</span>',
+        hero_desc: '<span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">後日お知らせします。</span>',
         cd_days: 'DAYS',
         cd_hours: 'HRS',
         cd_mins: 'MIN',
@@ -796,20 +755,24 @@ section{scroll-margin-top:64px}
         info_date_lbl: '開催日',
         info_date_val: '2027年5月30日（日）',
         info_date_note: '8:00 搬入開始　／　16:00 フィナーレ',
-        maps:'Google マップで開く ↗', info_venue_lbl: '会場',
+        maps:'会場入口をGoogle マップで開く ↗', info_venue_lbl: '会場',
         info_venue_val: '泉大津フェニックス',
         info_venue_note: '大阪府泉大津市夕凪町',
-        info_status_lbl: '公開ステータス',
-        info_status_val: '特設ページ・LINE受付 準備中',
-        info_status_note: '環境が整い次第、一般公開を開始',
+        info_status_lbl: 'イベント情報',
+        info_status_val: '随時更新中！',
+        info_status_note: '新しい情報はこのページでお知らせします。',
         contents_title: '7つの注目コンテンツ',
         filter_all: 'すべて (7)',
         filter_stage: 'アワード・ステージ',
         filter_drive: '走行・撮影',
         filter_area: 'ブース・グルメ',
         award_photo_cap: 'GRAND PRIX · BEST SUV · BEST SEDAN & COUPE',
-        award_title: 'LEXUS日本一を決める<br>最高峰のアワードは３部門',
-        award_desc: '<span class="nowrap-phrase">LEXUS限定の本格的なコンテスト。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">栄光のクリスタルトロフィーと</span><span class="nowrap-phrase">「LEXUS日本一」の称号は誰の手に——。</span>',
+        winner0: "受賞者特典",
+        winner1: "クリスタルトロフィー贈呈",
+        winner2: "走行パレードの先頭確約",
+        winner3: "Web雑誌掲載確約",
+        award_title: "<span>LEXUS 日本一の称号は</span><strong class=\"gold-gradient-text\">誰の手に！</strong>",
+        award_desc: "LEXUS限定のコンテスト。受賞部門は3つ。",
         cat_suv_sub: 'SUV部門',
         cat_gp_sub: '総合優勝・日本一',
         cat_sedan_sub: 'セダン&クーペ部門',
@@ -819,12 +782,12 @@ section{scroll-margin-top:64px}
         perk_stage_val: '中央ステージ確約',
         perk_gift_lbl: 'BONUS',
         perk_gift_val: '記念品贈呈',
-        award_cta: 'コンテストエントリー用の申請文を作成',
-        award_catch: 'LEXUS日本一の称号は誰の手に！',
+
+
         entry_title: 'エントリー案内・公式LINE受付',
         entry_desc: '<span class="nowrap-phrase">お支払いやエントリー情報の管理を確実に行うため、</span><br class="hidden sm:inline" /><span class="nowrap-phrase">vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。</span>',
         steps_heading: '受付スタートまでの流れ',
-        steps_badge: '受付開始前・準備中',
+        steps_badge: '受付開始前',
         step1_title: 'エントリーテンプレートを準備',
         step1_desc: '<span class="nowrap-phrase">下の「申請文ジェネレーター」で</span><span class="nowrap-phrase">車種・部門・Instagram IDを事前に入力し、</span><span class="nowrap-phrase">コピーできます。</span>',
         step2_title: 'BLACKLIST公式LINEアカウントへ送信',
@@ -859,9 +822,9 @@ section{scroll-margin-top:64px}
         nav_entry: 'Entry',
         nav_archive: 'Archive',
         nav_cta: 'Entry Prep',
-        hero_badge: 'CONFIRMED FOR 2027 · COMING SOON',
+        hero_badge: '2027 · REGULAR UPDATES',
         hero_venue: 'Izumiotsu Phoenix, Osaka, Japan',
-        hero_desc: 'The largest Lexus owners meeting in Japan returns on an unprecedented 40,000㎡ venue. Official LINE entry and full schedule details are currently in preparation.',
+        hero_desc: 'The largest Lexus owners meeting in Japan returns on an unprecedented 40,000㎡ venue. Official LINE entry and full schedule details will be announced here.',
         cd_days: 'DAYS',
         cd_hours: 'HRS',
         cd_mins: 'MIN',
@@ -877,20 +840,24 @@ section{scroll-margin-top:64px}
         info_date_lbl: 'DATE',
         info_date_val: 'Sunday, May 30, 2027',
         info_date_note: '08:00 Vehicle load-in · 16:00 Finale (JST)',
-        maps:'Open in Google Maps ↗', info_venue_lbl: 'VENUE',
+        maps:'View venue entrance in Google Maps ↗', info_venue_lbl: 'VENUE',
         info_venue_val: 'Izumiotsu Phoenix',
         info_venue_note: 'Izumiotsu, Osaka, Japan',
-        info_status_lbl: 'STATUS',
-        info_status_val: 'Site & LINE Entry in Preparation',
-        info_status_note: 'Public launch once setup is finalized',
+        info_status_lbl: 'EVENT NEWS',
+        info_status_val: 'Updated regularly',
+        info_status_note: 'Check back here for the latest event details.',
         contents_title: '7 Featured Programs',
         filter_all: 'All (7)',
         filter_stage: 'Awards & Stage',
         filter_drive: 'Drive & Photo',
         filter_area: 'Booths & Food',
         award_photo_cap: 'GRAND PRIX · BEST SUV · BEST SEDAN & COUPE',
-        award_title: '3 Premier Categories<br class="hidden sm:inline" />for the Crown of Japan',
-        award_desc: 'An exclusive Lexus-only award contest. Three crystal trophies await the finest builds in Japan.',
+        winner0: "Winners’ Benefits",
+        winner1: "A crystal trophy",
+        winner2: "A guaranteed spot at the front of the parade",
+        winner3: "A guaranteed feature in an online magazine",
+        award_title: "<span>Who will claim</span><strong class=\"gold-gradient-text\">Japan’s Lexus crown?</strong>",
+        award_desc: "A Lexus-only contest with three award categories.",
         cat_suv_sub: 'SUV Category',
         cat_gp_sub: 'Overall Champion',
         cat_sedan_sub: 'Sedan & Coupe Category',
@@ -900,12 +867,12 @@ section{scroll-margin-top:64px}
         perk_stage_val: 'Center Stage Spot',
         perk_gift_lbl: 'BONUS',
         perk_gift_val: 'Commemorative Gift',
-        award_cta: 'Draft Contest Entry Message',
-        award_catch: 'WHO WILL CLAIM THE CROWN?',
+
+
         entry_title: 'Entry Guide & Official LINE',
         entry_desc: 'To ensure reliable communication and payment handling, all vol.6 entries will be managed through our Official LINE Account.',
         steps_heading: 'How Entry Works',
-        steps_badge: 'Preparing Launch',
+        steps_badge: 'Registration not yet open',
         step1_title: 'Prepare Your Entry Message',
         step1_desc: 'Use the generator below to fill out your category, vehicle, and Instagram ID, then copy your draft.',
         step2_title: 'Send via Official LINE',
@@ -1006,7 +973,7 @@ section{scroll-margin-top:64px}
       const items = currentFilter === 'all' ? PROGRAMS : PROGRAMS.filter((p) => p.cat === currentFilter);
       grid.innerHTML = items.map((p) => `
         <article class="program-row card-glow">
-          ${['king','perf','booths','stage','photo','parade','food'].includes(p.id)?`<button type="button" class="program-photo shot ${p.id}" aria-label="${p.title} +"><img src="${photos6[p.id]}" alt="${p.title}"></button>`:`<div class="program-photo" aria-hidden="true" style="--row:${PROGRAMS.indexOf(p)}"></div>`}
+          ${['king','perf','booths','stage','photo','parade','food'].includes(p.id)?`<button id="${p.id}" style="scroll-margin-top:30vh" type="button" class="program-photo shot ${p.id}" aria-label="${p.title} +"><img src="${photos6[p.id]}" alt="${p.title}"></button>`:`<div class="program-photo" aria-hidden="true" style="--row:${PROGRAMS.indexOf(p)}"></div>`}
           <div>
             <div class="program-label">0${PROGRAMS.indexOf(p)+1}　/　${p.badge}</div>
             <h3 class="font-display text-base sm:text-lg font-semibold text-white">${p.title}</h3>
@@ -1222,10 +1189,15 @@ section{scroll-margin-top:64px}
   "pay": "Bank transfer date (within one month)",
   "note": "Inquiry"
 });
+Object.assign(I18N.ja,{"guide0":"エントリー案内","guide1":"全コース事前申込制となります。","guide2":"LEXUS参加","guide3":"同乗者込み・1台あたり","guide4":"LEXUS参加＋コンテスト","guide5":"参加費＋コンテスト料 各5,000円","guide6":"一般見学","guide7":"隣接駐車場（徒歩1分）・ビンゴ参加可","guide8":"公式LINEでの申込手順","guide9":"申請文を作成してコピー","guide10":"受付開始後、公式LINEに貼り付けて送信すると仮受付","guide11":"入金確認で参加確定。カードは公式LINEでお届け","guide12":"VSレース・チーム参加・審査について","guide13":"出店・取材・協賛のご相談","guide14":"ショップ・メーカーの出展、YouTuberやカメラマンの取材、協賛・ステージ企画のご相談を受け付けています。"});
+Object.assign(I18N.en,{"guide0":"Entry guide","guide1":"Advance registration is required for all entries.","guide2":"Lexus entry","guide3":"Per car, passengers included","guide4":"Lexus + contest","guide5":"Entry ¥5,000 + contest ¥5,000","guide6":"Spectator","guide7":"Parking a minute away on foot. Bingo included.","guide8":"How to register via LINE","guide9":"Create and copy your message.","guide10":"Once registration opens, paste and send it on LINE for provisional entry.","guide11":"After payment is confirmed, you’ll receive your entry card on LINE.","guide12":"VS Race, teams and judging","guide13":"Exhibitors, media and sponsors","guide14":"We welcome exhibitors, creators, photographers, sponsors and stage partners."});
+el('plus-contest').onclick=()=>openModal('award');
       el('spectator-btn').addEventListener('click',()=>openModal('visit'));
 Object.assign(I18N.ja,{"footer_official": "<span class=\"unit6\">← BLACKLIST公式サイトへ戻る</span>", "spectator": "<span class=\"unit6\">一般見学も事前エントリーが必要です。</span><br><span class=\"unit6\">会場から徒歩1分の隣接駐車場を</span><span class=\"unit6\">ご利用いただけます。</span><br><span class=\"unit6\">ビンゴ大会にも参加できます。</span>", "race": "<span class=\"unit6\">参加無料。</span><br><span class=\"unit6\">KING OF LEXUSとの</span><span class=\"unit6\">同時参加も可能です。</span><br><span class=\"unit6\">事前エントリーの方法と注意事項は、</span><span class=\"unit6\">後日、公式LINEでご案内します。</span>", "teams": "<span class=\"unit6\">コンテスト参加車両と</span><span class=\"unit6\">5台以上で参加するチームには、</span><span class=\"unit6\">中央エリアを確保する予定です。</span><br><span class=\"unit6\">受賞部門は審査で決まるため、</span><span class=\"unit6\">申請時の選択は不要です。</span>", "step1_desc": "<span class=\"unit6\">振込名義と同じフルネーム、</span><span class=\"unit6\">車両情報、</span><span class=\"unit6\">1か月以内の振込予定日を</span><span class=\"unit6\">入力してください。</span>", "step2_title": "<span class=\"unit6\">公式LINEに送信して仮エントリー</span>", "step2_desc": "<span class=\"unit6\">受付開始後、トークに申請文を</span><span class=\"unit6\">貼り付けて送信してください。</span><br><span class=\"unit6\">コピーだけでは申請は完了しません。</span>", "step3_desc": "<span class=\"unit6\">銀行振込の確認後、</span><span class=\"unit6\">公式LINEでエントリーカードを</span><span class=\"unit6\">お送りします。</span>"});
-Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_sub": "Largest venue yet<br>3× the previous area", "stat_cars_sub": "Venue capacity<br>Up to 600 vehicles", "stat_award_sub": "The top honor for<br>Japan’s No. 1 Lexus", "stat_fee_sub": "Contest entry<br>+¥5,000", "award_title": "Three award categories<br>One top Lexus", "spectator": "Register in advance to attend.<br>Parking is a one-minute walk from the venue. Bingo is included.", "race": "The VS Race is free. You can also enter KING OF LEXUS.<br>We’ll share registration details and rules on our official LINE account.", "teams": "We plan to reserve the central area for contest entrants and teams of five or more cars.<br>The judges assign award categories. You don’t need to choose one when you enter.", "step2_title": "Send your entry via LINE", "step2_desc": "Once registration opens, paste your message into the official LINE chat and send it for provisional entry.<br>Copying alone does not register you.", "step3_title": "Payment confirms your entry"});
-      applyLang('ja');
+Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_sub": "Largest venue yet<br>3× the previous area", "stat_cars_sub": "Venue capacity<br>Up to 600 vehicles", "stat_award_sub": "The top honor for<br>Japan’s No. 1 Lexus", "stat_fee_sub": "Contest entry<br>+¥5,000", "spectator": "Register in advance to attend.<br>Parking is a one-minute walk from the venue. Bingo is included.", "race": "The VS Race is free. You can also enter KING OF LEXUS.<br>We’ll share registration details and rules on our official LINE account.", "teams": "We plan to reserve the central area for contest entrants and teams of five or more cars.<br>The judges assign award categories. You don’t need to choose one when you enter.", "step2_title": "Send your entry via LINE", "step2_desc": "Once registration opens, paste your message into the official LINE chat and send it for provisional entry.<br>Copying alone does not register you.", "step3_title": "Payment confirms your entry"});
+      Object.assign(I18N.ja,{chapter1:'開催概要',chapter2:'7つの注目コンテンツ',chapter3:'エントリー案内',chapter4:'過去開催ダイジェスト',premiere:'VOL.6 初開催　｜　メインイベント',nav_overview:'01　開催概要',nav_contents:'02　注目企画',nav_award:'★ KING OF LEXUS',nav_entry:'03　エントリー',nav_archive:'04　過去開催',hero_cta_award:'KING OF LEXUSを見る'});
+      Object.assign(I18N.en,{chapter1:'Event details',chapter2:'Seven featured events',chapter3:'Fees & registration',chapter4:'Past event highlights',premiere:'NEW FOR VOL.6　｜　MAIN EVENT',nav_overview:'01 Overview',nav_contents:'02 Highlights',nav_award:'★ KING OF LEXUS',nav_entry:'03 Entry',nav_archive:'04 Archive',hero_cta_award:'Explore KING OF LEXUS'});
+      applyLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'ja');
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
@@ -1257,7 +1229,7 @@ Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_su
         openModal('general');
       });
       document.getElementById('open-entry-modal-main').addEventListener('click', () => openModal('general'));
-      document.getElementById('open-award-modal').addEventListener('click', () => openModal('award'));
+
       document.getElementById('open-shop-modal').addEventListener('click', () => openModal('shop'));
 
       document.getElementById('close-entry-modal').addEventListener('click', closeModal);
@@ -1277,10 +1249,24 @@ Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_su
     });
   </script>
 <dialog id="large6"><button type="button">閉じる / Close ×</button><img alt=""></dialog><script>
-const photos6={"king": "./38912.jpg", "perf": "./vol6-perf.png", "parade": "./vol6-parade.png", "booths": "./vol6-booths.jpg", "stage": "./vol6-stage.jpg", "photo": "./vol6-photo.png", "food": "./vol6-food.jpg"};
+const photos6={"king": "./38912.jpg", "perf": "./vol6-perf.png", "parade": "./vol6-parade.png", "booths": "./vol6-shop.png", "stage": "./vol6-stage.jpg", "photo": "./vol6-photo.png", "food": "./vol6-food.jpg"};
 const large6=document.getElementById('large6');
 large6.onclick=()=>large6.close();
 document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(b){large6.querySelector('img').src=b.querySelector('img').src;large6.showModal()}});
 
+</script><script>
+(()=>{const face='Montserrat'
+function digits(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[]
+ while(w.nextNode())if(/[0-9]/.test(w.currentNode.data)&&!w.currentNode.parentElement.closest('script,style,textarea,select,.digit,[contenteditable]'))nodes.push(w.currentNode)
+ for(const node of nodes){
+ const bits=node.data.split(/([0-9]+)/).map((v,i)=>{if(!(i%2))return v;const sp=document.createElement('span');sp.className='digit';sp.style.fontFamily='"'+face+'",sans-serif';sp.textContent=v;return sp})
+ node.replaceWith(...bits)
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ digits(document.body)
+ new MutationObserver(list=>{for(let target of new Set(list.map(m=>m.target)))if(target.isConnected)digits(target)}).observe(document.body,{subtree:true,childList:true})
+})})();
 </script></body>
 </html>
