@@ -94,7 +94,7 @@
 .program-row>div:last-child{min-width:0}
 .program-phrase{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:top}
 .program-row{display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#1b1918,#101014);border:1px solid #ffffff15;border-radius:16px;padding:16px}
-.program-photo{flex:none;width:clamp(95px,28vw,152px);aspect-ratio:108/71;border-radius:8px;background-image:url('./vol6-programs.jpg');background-size:780.56% auto;background-position:20.54% calc(57.19% + var(--row)*6.195%);background-repeat:no-repeat}
+.program-photo{flex:none;width:clamp(95px,28vw,152px);aspect-ratio:108/71;border-radius:8px;background-image:none;background-size:780.56% auto;background-position:20.54% calc(57.19% + var(--row)*6.195%);background-repeat:no-repeat}
 .program-label{font:600 10px Inter,sans-serif;letter-spacing:.16em;color:#d4af6a;margin-bottom:5px}
 @media(max-width:550px){.program-row{padding:12px;gap:13px}.program-row h3{font-size:clamp(12px,calc(5vw - 5px),14px);line-height:1.35;letter-spacing:-.015em;text-wrap:balance}.program-label{font-size:9px}}
 </style><style>
@@ -131,7 +131,7 @@ html[lang="ja"] .program-row p,#overview [data-i18n^="stat_"]{font-size:11px}
 :lang(en) :is(#entry,#overview,#award) [data-i18n]{text-wrap:pretty;hyphens:none}
 html[lang=en] .program-row p{line-height:1.55}
 @media(max-width:480px){html[lang=en] [data-i18n=award_title]{font-size:6vw}}
-</style></head>
+</style><style>.program-photo.shot{position:relative;aspect-ratio:159/106;overflow:hidden;background:none;cursor:zoom-in;padding:0}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.shot.king img{object-fit:contain}.shot.perf img{object-position:16.667% center;object-fit:cover}.shot.parade img{object-position:center 90.41%;object-fit:cover}#large6{position:fixed;inset:0;margin:auto;width:min(96vw,1080px);background:#101013;color:white;border-radius:12px;padding:0}#large6::backdrop{background:#000d}#large6 button{padding:12px 18px;color:#e5c07d;float:right}#large6 img{width:100%;max-height:80vh;object-fit:contain;clear:both}</style></head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
 
   <!-- Pre-Release Test Gate (Synced with Official Site Member/Exec Pass) -->
@@ -139,7 +139,7 @@ html[lang=en] .program-row p{line-height:1.55}
     <div class="max-w-sm w-full rounded-2xl border gold-border-strong bg-elevated p-7 shadow-2xl">
       <img
         src="./BLACKLIST-605243-01-horizontal-black-bg.jpg"
-        alt="BLACKLIST Home"
+        alt="BLACKLIST"
         class="h-8 mx-auto w-auto object-contain mix-blend-lighten select-none mb-4"
       />
       <div class="text-[10px] tracking-[0.25em] text-gold uppercase mb-2">PRE-RELEASE TEST</div>
@@ -1006,7 +1006,7 @@ section{scroll-margin-top:64px}
       const items = currentFilter === 'all' ? PROGRAMS : PROGRAMS.filter((p) => p.cat === currentFilter);
       grid.innerHTML = items.map((p) => `
         <article class="program-row card-glow">
-          <div class="program-photo" aria-hidden="true" style="--row:${PROGRAMS.indexOf(p)}"></div>
+          ${['king','perf','booths','stage','photo','parade','food'].includes(p.id)?`<button type="button" class="program-photo shot ${p.id}" aria-label="${p.title} +"><img src="${photos6[p.id]}" alt="${p.title}"></button>`:`<div class="program-photo" aria-hidden="true" style="--row:${PROGRAMS.indexOf(p)}"></div>`}
           <div>
             <div class="program-label">0${PROGRAMS.indexOf(p)+1}　/　${p.badge}</div>
             <h3 class="font-display text-base sm:text-lg font-semibold text-white">${p.title}</h3>
@@ -1276,5 +1276,11 @@ Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_su
       if (window.lucide) lucide.createIcons();
     });
   </script>
-</body>
+<dialog id="large6"><button type="button">閉じる / Close ×</button><img alt=""></dialog><script>
+const photos6={"king": "./38912.jpg", "perf": "./vol6-perf.png", "parade": "./vol6-parade.png", "booths": "./vol6-booths.jpg", "stage": "./vol6-stage.jpg", "photo": "./vol6-photo.png", "food": "./vol6-food.jpg"};
+const large6=document.getElementById('large6');
+large6.onclick=()=>large6.close();
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(b){large6.querySelector('img').src=b.querySelector('img').src;large6.showModal()}});
+
+</script></body>
 </html>
