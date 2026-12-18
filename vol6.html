@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEXUS SPECIAL MEETING vol.6 | BLACKLIST OFFICIAL</title>
-  <meta name="robots" content="noindex, nofollow" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -209,41 +208,6 @@ html,body{overscroll-behavior-y:contain}
     <span id="ptr6-text">下に引いて更新</span>
   </div>
 
-  <!-- Pre-Release Test Gate (Synced with Official Site Member/Exec Pass) -->
-  <div id="vol6-preview-lock" class="hidden fixed inset-0 z-[100] bg-obsidian flex items-center justify-center p-6 text-center">
-    <div class="max-w-sm w-full rounded-2xl border gold-border-strong bg-elevated p-7 shadow-2xl">
-      <img
-        src="./assets/logo/blacklist-horizontal-black-bg.jpg"
-        alt="BLACKLIST"
-        class="h-8 mx-auto w-auto object-contain mix-blend-lighten select-none mb-4"
-      />
-      <div class="text-[10px] tracking-[0.25em] text-gold uppercase mb-2">PRE-RELEASE TEST</div>
-      <h2 class="text-lg font-bold text-white">メンバー・幹部 先行テスト中</h2>
-      <p class="mt-2.5 text-xs text-zinc-400 leading-relaxed">
-        この特設サイトは現在先行テスト中です。<br />公式サイトからメンバーパスまたは幹部パスでログインのうえアクセスしてください。
-      </p>
-      <a href="https://chiiiiitam-arch.github.io/BLACKLIST-Official/" class="mt-6 inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold tracking-wider hover:bg-gold-light transition">
-        公式サイトへ戻る
-      </a>
-    </div>
-  </div>
-  <script>
-    (function () {
-      try {
-        var host = window.location.hostname || '';
-        var isLive = host.indexOf('github.io') !== -1;
-        var role = localStorage.getItem('blacklist_access_role');
-        if (isLive && role !== 'member' && role !== 'exec') {
-          var lockEl = document.getElementById('vol6-preview-lock');
-          if (lockEl) {
-            lockEl.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-          }
-        }
-      } catch (e) {}
-    })();
-  </script>
-
   <!-- Header -->
   <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -347,7 +311,7 @@ section{scroll-margin-top:64px}
         </div>
 
         <p class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl" data-i18n="hero_desc">
-          <span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">後日お知らせします。</span>
+          <span class="nowrap-phrase">前回は200台を超えるLEXUSが集結。</span><br><span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベントを、</span><br><span class="nowrap-phrase">過去最大の40,000㎡で開催します。</span>
         </p>
 
         <p class="mt-8 text-xs tracking-widest text-gold" data-i18n="until"></p>
@@ -582,11 +546,11 @@ section{scroll-margin-top:64px}
 #entry details p{font-size:13px;line-height:1.8;color:#ccc;margin-bottom:14px}
 </style>
 <div class="max-w-2xl mx-auto">
-<div class="flex items-center justify-between gap-2 flex-wrap"><div class="chapter"><p class="font-display"><b>03</b>ENTRY</p><h2 data-i18n="chapter3"></h2></div><span class="text-xs text-gold border gold-border rounded-full px-3 py-1" data-i18n="steps_badge">受付開始前</span></div>
+<div class="flex items-center justify-between gap-2 flex-wrap"><div class="chapter"><p class="font-display"><b>03</b>ENTRY</p><h2 data-i18n="chapter3"></h2></div><span class="text-xs font-semibold border rounded-full px-3 py-1 bg-gold/15" style="border-color:#C4A572;color:#C4A572" data-i18n="steps_badge">受付中</span></div>
 <p class="text-sm text-zinc-300 my-4"><span data-i18n="guide1">全コース事前申込制となります。</span></p>
 <div class="fees"><button type="button" id="open-entry-modal-main" aria-haspopup="dialog"><span data-i18n="guide2">LEXUS参加</span><b>¥5,000</b><small><span data-i18n="guide3">同乗者込み・1台あたり</span></small></button><button type="button" id="plus-contest" aria-haspopup="dialog"><span data-i18n="guide4">LEXUS参加＋コンテスト</span><b>¥10,000</b><small><span data-i18n="guide5">参加費＋コンテスト料 各5,000円</span></small></button><button type="button" id="spectator-btn" aria-haspopup="dialog"><span data-i18n="guide6">一般見学</span><b>¥1,000</b><small><span data-i18n="guide7">隣接駐車場（徒歩1分）・ビンゴ参加可</span></small></button></div>
 <div class="my-5 text-sm leading-6"><h3 class="text-gold font-semibold mb-2"><span data-i18n="guide8">公式LINEでの申込手順</span></h3>
-<ol class="list-decimal pl-5 space-y-1"><li><span data-i18n="guide9">申請文を作成してコピー</span></li><li><span data-i18n="guide10">受付開始後、公式LINEに貼り付けて送信すると仮受付</span></li><li><span data-i18n="guide11">入金確認で参加確定。カードは公式LINEでお届け</span></li></ol>
+<ol class="list-decimal pl-5 space-y-1"><li><span data-i18n="guide9">申請文を作成してコピー</span></li><li><span data-i18n="guide10">公式LINEに貼り付けて送信すると仮受付</span></li><li><span data-i18n="guide11">入金確認で参加確定。カードは公式LINEでお届け</span></li></ol>
 <div class="entry-actions">
 <button type="button" id="open-entry-form-btn" class="action6 form6" aria-haspopup="dialog"><i data-lucide="file-pen-line" aria-hidden="true"></i><span data-i18n="entry_form_btn">申請フォームへ</span></button>
 <a class="action6 line6" href="https://line.me/R/oaMessage/%40644pnlui" target="_blank" rel="noopener"><img src="./assets/logo/blacklist-stacked-black-bg.jpg" width="24" height="30" alt="BLACKLIST"><span><b class="font-display">OFFICIAL LINE</b></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
@@ -745,7 +709,7 @@ section{scroll-margin-top:64px}
         nav_cta: '申請文作成',
         hero_badge: '2027年開催決定・随時更新中！',
         hero_venue: '大阪府・泉大津フェニックス',
-        hero_desc: '<span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベント、</span><span class="nowrap-phrase">過去最大規模の40,000㎡で開催決定。</span><br class="hidden sm:inline" /><span class="nowrap-phrase">エントリーおよび公式LINE案内は</span><span class="nowrap-phrase">後日お知らせします。</span>',
+        hero_desc: '<span class="nowrap-phrase">前回は200台を超えるLEXUSが集結。</span><br><span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベントを、</span><br><span class="nowrap-phrase">過去最大の40,000㎡で開催します。</span>',
         cd_days: 'DAYS',
         cd_hours: 'HRS',
         cd_mins: 'MIN',
@@ -791,7 +755,7 @@ section{scroll-margin-top:64px}
         entry_title: 'エントリー案内・公式LINE受付',
         entry_desc: '<span class="nowrap-phrase">お支払いやエントリー情報の管理を確実に行うため、</span><br class="hidden sm:inline" /><span class="nowrap-phrase">vol.6の受付は<strong>公式LINEアカウント</strong>にて対応します。</span>',
         steps_heading: '受付スタートまでの流れ',
-        steps_badge: '受付開始前',
+        steps_badge: '受付中',
         step1_title: 'エントリーテンプレートを準備',
         step1_desc: '<span class="nowrap-phrase">下の「申請文ジェネレーター」で</span><span class="nowrap-phrase">車種・部門・Instagram IDを事前に入力し、</span><span class="nowrap-phrase">コピーできます。</span>',
         step2_title: 'BLACKLIST公式LINEアカウントへ送信',
@@ -829,7 +793,7 @@ section{scroll-margin-top:64px}
         nav_cta: 'Entry Prep',
         hero_badge: '2027 · REGULAR UPDATES',
         hero_venue: 'Izumiotsu Phoenix, Osaka, Japan',
-        hero_desc: 'The largest Lexus owners meeting in Japan returns on an unprecedented 40,000㎡ venue. Official LINE entry and full schedule details will be announced here.',
+        hero_desc: 'Over 200 Lexus vehicles joined us last time. One of Japan’s largest Lexus gatherings returns on 40,000 m².',
         cd_days: 'DAYS',
         cd_hours: 'HRS',
         cd_mins: 'MIN',
@@ -875,13 +839,13 @@ section{scroll-margin-top:64px}
         entry_title: 'Entry Guide & Official LINE',
         entry_desc: 'To ensure reliable communication and payment handling, all vol.6 entries will be managed through our Official LINE Account.',
         steps_heading: 'How Entry Works',
-        steps_badge: 'Registration not yet open',
+        steps_badge: 'Registration Open',
         step1_title: 'Prepare Your Entry Message',
         step1_desc: 'Use the generator below to fill out your category, vehicle, and Instagram ID, then copy your draft.',
         step2_title: 'Send via Official LINE',
         step2_desc: 'Entries are handled centrally on Official LINE rather than web chat to prevent lost messages.',
         step3_title: 'Public Release (200–300 Vehicle Limit)',
-        step3_desc: 'Once the special site and LINE setup are complete, the official link will be announced on Instagram.',
+        step3_desc: 'Your entry card will arrive via LINE once your bank transfer is confirmed.',
         entry_btn_gen: 'Open Entry Generator',
         entry_form_btn: 'ENTRY FORM',
         entry_btn_ig: 'Follow @blacklist.japan',
@@ -1108,7 +1072,7 @@ section{scroll-margin-top:64px}
   "steps_heading": "申請から参加確定まで",
   "step1_title": "申請文を作成してコピー",
   "step1_desc": "振込名義と同じフルネーム、車両情報、1か月以内の振込予定日を入力してください。",
-  "step2_title": "受付開始後、公式LINEに送信して仮エントリー",
+  "step2_title": "公式LINEに送信して仮エントリー",
   "step2_desc": "申請文をトークに貼り付けて送信します。コピーだけでは申請は完了しません。",
   "step3_title": "入金確認後、正式エントリー",
   "step3_desc": "銀行振込の確認後、公式LINEでエントリーカードをお送りします。",
@@ -1135,7 +1099,7 @@ section{scroll-margin-top:64px}
   "steps_heading": "How to enter",
   "step1_title": "Prepare your message",
   "step1_desc": "Enter your full name, vehicle and planned transfer date within one month.",
-  "step2_title": "Send via LINE when registration opens",
+  "step2_title": "Send via LINE for provisional entry",
   "step2_desc": "Paste and send your message for provisional registration. Copying alone does not register you.",
   "step3_title": "Confirmation after payment",
   "step3_desc": "Your entry card will arrive via LINE once your bank transfer is confirmed.",
@@ -1151,12 +1115,12 @@ section{scroll-margin-top:64px}
   "pay": "Bank transfer date (within one month)",
   "note": "Inquiry"
 });
-Object.assign(I18N.ja,{"guide0":"エントリー案内","guide1":"全コース事前申込制となります。","guide2":"LEXUS参加","guide3":"同乗者込み・1台あたり","guide4":"LEXUS参加＋コンテスト","guide5":"参加費＋コンテスト料 各5,000円","guide6":"一般見学","guide7":"隣接駐車場（徒歩1分）・ビンゴ参加可","guide8":"公式LINEでの申込手順","guide9":"申請文を作成してコピー","guide10":"受付開始後、公式LINEに貼り付けて送信すると仮受付","guide11":"入金確認で参加確定。カードは公式LINEでお届け","guide12":"VSレース・チーム参加・審査について","guide13":"出店・取材・協賛のご相談","guide14":"ショップ・メーカーの出展、YouTuberやカメラマンの取材、協賛・ステージ企画のご相談を受け付けています。","entry_form_btn":"申請フォームへ"});
-Object.assign(I18N.en,{"guide0":"Entry guide","guide1":"Advance registration is required for all entries.","guide2":"Lexus entry","guide3":"Per car, passengers included","guide4":"Lexus + contest","guide5":"Entry ¥5,000 + contest ¥5,000","guide6":"Spectator","guide7":"Parking a minute away on foot. Bingo included.","guide8":"How to register via LINE","guide9":"Create and copy your message.","guide10":"Once registration opens, paste and send it on LINE for provisional entry.","guide11":"After payment is confirmed, you’ll receive your entry card on LINE.","guide12":"VS Race, teams and judging","guide13":"Exhibitors, media and sponsors","guide14":"We welcome exhibitors, creators, photographers, sponsors and stage partners.","entry_form_btn":"ENTRY FORM"});
+Object.assign(I18N.ja,{"guide0":"エントリー案内","guide1":"全コース事前申込制となります。","guide2":"LEXUS参加","guide3":"同乗者込み・1台あたり","guide4":"LEXUS参加＋コンテスト","guide5":"参加費＋コンテスト料 各5,000円","guide6":"一般見学","guide7":"隣接駐車場（徒歩1分）・ビンゴ参加可","guide8":"公式LINEでの申込手順","guide9":"申請文を作成してコピー","guide10":"公式LINEに貼り付けて送信すると仮受付","guide11":"入金確認で参加確定。カードは公式LINEでお届け","guide12":"VSレース・チーム参加・審査について","guide13":"出店・取材・協賛のご相談","guide14":"ショップ・メーカーの出展、YouTuberやカメラマンの取材、協賛・ステージ企画のご相談を受け付けています。","entry_form_btn":"申請フォームへ"});
+Object.assign(I18N.en,{"guide0":"Entry guide","guide1":"Advance registration is required for all entries.","guide2":"Lexus entry","guide3":"Per car, passengers included","guide4":"Lexus + contest","guide5":"Entry ¥5,000 + contest ¥5,000","guide6":"Spectator","guide7":"Parking a minute away on foot. Bingo included.","guide8":"How to register via LINE","guide9":"Create and copy your message.","guide10":"Paste and send it on LINE for provisional entry.","guide11":"After payment is confirmed, you’ll receive your entry card on LINE.","guide12":"VS Race, teams and judging","guide13":"Exhibitors, media and sponsors","guide14":"We welcome exhibitors, creators, photographers, sponsors and stage partners.","entry_form_btn":"ENTRY FORM"});
 el('plus-contest').onclick=()=>openModal('award');
       el('spectator-btn').addEventListener('click',()=>openModal('visit'));
-Object.assign(I18N.ja,{"footer_official": "<span class=\"unit6\">← BLACKLIST公式サイトへ戻る</span>", "spectator": "<span class=\"unit6\">一般見学も事前エントリーが必要です。</span><br><span class=\"unit6\">会場から徒歩1分の隣接駐車場を</span><span class=\"unit6\">ご利用いただけます。</span><br><span class=\"unit6\">ビンゴ大会にも参加できます。</span>", "race": "<span class=\"unit6\">参加無料。</span><br><span class=\"unit6\">KING OF LEXUSとの</span><span class=\"unit6\">同時参加も可能です。</span><br><span class=\"unit6\">事前エントリーの方法と注意事項は、</span><span class=\"unit6\">後日、公式LINEでご案内します。</span>", "teams": "<span class=\"unit6\">コンテスト参加車両と</span><span class=\"unit6\">5台以上で参加するチームには、</span><span class=\"unit6\">中央エリアを確保する予定です。</span><br><span class=\"unit6\">受賞部門は審査で決まるため、</span><span class=\"unit6\">申請時の選択は不要です。</span>", "step1_desc": "<span class=\"unit6\">振込名義と同じフルネーム、</span><span class=\"unit6\">車両情報、</span><span class=\"unit6\">1か月以内の振込予定日を</span><span class=\"unit6\">入力してください。</span>", "step2_title": "<span class=\"unit6\">公式LINEに送信して仮エントリー</span>", "step2_desc": "<span class=\"unit6\">受付開始後、トークに申請文を</span><span class=\"unit6\">貼り付けて送信してください。</span><br><span class=\"unit6\">コピーだけでは申請は完了しません。</span>", "step3_desc": "<span class=\"unit6\">銀行振込の確認後、</span><span class=\"unit6\">公式LINEでエントリーカードを</span><span class=\"unit6\">お送りします。</span>"});
-Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_sub": "Largest venue yet<br>3× the previous area", "stat_cars_sub": "Venue capacity<br>Up to 600 vehicles", "stat_award_sub": "The top honor for<br>Japan’s No. 1 Lexus", "stat_fee_sub": "Contest entry<br>+¥5,000", "spectator": "Register in advance to attend.<br>Parking is a one-minute walk from the venue. Bingo is included.", "race": "The VS Race is free. You can also enter KING OF LEXUS.<br>We’ll share registration details and rules on our official LINE account.", "teams": "We plan to reserve the central area for contest entrants and teams of five or more cars.<br>The judges assign award categories. You don’t need to choose one when you enter.", "step2_title": "Send your entry via LINE", "step2_desc": "Once registration opens, paste your message into the official LINE chat and send it for provisional entry.<br>Copying alone does not register you.", "step3_title": "Payment confirms your entry"});
+Object.assign(I18N.ja,{"footer_official": "<span class=\"unit6\">← BLACKLIST公式サイトへ戻る</span>", "spectator": "<span class=\"unit6\">一般見学も事前エントリーが必要です。</span><br><span class=\"unit6\">会場から徒歩1分の隣接駐車場を</span><span class=\"unit6\">ご利用いただけます。</span><br><span class=\"unit6\">ビンゴ大会にも参加できます。</span>", "race": "<span class=\"unit6\">参加無料。</span><br><span class=\"unit6\">KING OF LEXUSとの</span><span class=\"unit6\">同時参加も可能です。</span><br><span class=\"unit6\">事前エントリーの方法と注意事項は、</span><span class=\"unit6\">後日、公式LINEでご案内します。</span>", "teams": "<span class=\"unit6\">コンテスト参加車両と</span><span class=\"unit6\">5台以上で参加するチームには、</span><span class=\"unit6\">中央エリアを確保する予定です。</span><br><span class=\"unit6\">受賞部門は審査で決まるため、</span><span class=\"unit6\">申請時の選択は不要です。</span>", "step1_desc": "<span class=\"unit6\">振込名義と同じフルネーム、</span><span class=\"unit6\">車両情報、</span><span class=\"unit6\">1か月以内の振込予定日を</span><span class=\"unit6\">入力してください。</span>", "step2_title": "<span class=\"unit6\">公式LINEに送信して仮エントリー</span>", "step2_desc": "<span class=\"unit6\">トークに申請文を</span><span class=\"unit6\">貼り付けて送信してください。</span><br><span class=\"unit6\">コピーだけでは申請は完了しません。</span>", "step3_desc": "<span class=\"unit6\">銀行振込の確認後、</span><span class=\"unit6\">公式LINEでエントリーカードを</span><span class=\"unit6\">お送りします。</span>"});
+Object.assign(I18N.en,{"footer_official": "← Back to BLACKLIST", "stat_area_sub": "Largest venue yet<br>3× the previous area", "stat_cars_sub": "Venue capacity<br>Up to 600 vehicles", "stat_award_sub": "The top honor for<br>Japan’s No. 1 Lexus", "stat_fee_sub": "Contest entry<br>+¥5,000", "spectator": "Register in advance to attend.<br>Parking is a one-minute walk from the venue. Bingo is included.", "race": "The VS Race is free. You can also enter KING OF LEXUS.<br>We’ll share registration details and rules on our official LINE account.", "teams": "We plan to reserve the central area for contest entrants and teams of five or more cars.<br>The judges assign award categories. You don’t need to choose one when you enter.", "step2_title": "Send your entry via LINE", "step2_desc": "Paste your message into the official LINE chat and send it for provisional entry.<br>Copying alone does not register you.", "step3_title": "Payment confirms your entry"});
       Object.assign(I18N.ja,{chapter1:'開催概要',chapter2:'7つの注目コンテンツ',chapter3:'エントリー案内',chapter4:'過去開催ダイジェスト',premiere:'VOL.6 初開催　｜　メインイベント',nav_overview:'01　開催概要',nav_contents:'02　注目企画',nav_award:'★ KING OF LEXUS',nav_entry:'03　エントリー',nav_archive:'04　過去開催',hero_cta_award:'KING OF LEXUSを見る'});
       Object.assign(I18N.en,{chapter1:'Event details',chapter2:'Seven featured events',chapter3:'Fees & registration',chapter4:'Past event highlights',premiere:'NEW FOR VOL.6　｜　MAIN EVENT',nav_overview:'01 Overview',nav_contents:'02 Highlights',nav_award:'★ KING OF LEXUS',nav_entry:'03 Entry',nav_archive:'04 Archive',hero_cta_award:'Explore KING OF LEXUS'});
       applyLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'ja');
