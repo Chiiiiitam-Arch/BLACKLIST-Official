@@ -91,6 +91,8 @@
     }
   </style>
 <style>
+.program-row>div:last-child{min-width:0}
+.program-phrase{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:top}
 .program-row{display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#1b1918,#101014);border:1px solid #ffffff15;border-radius:16px;padding:16px}
 .program-photo{flex:none;width:clamp(95px,28vw,152px);aspect-ratio:108/71;border-radius:8px;background-image:url('./vol6-programs.jpg');background-size:780.56% auto;background-position:20.54% calc(57.19% + var(--row)*6.195%);background-repeat:no-repeat}
 .program-label{font:600 10px Inter,sans-serif;letter-spacing:.16em;color:#d4af6a;margin-bottom:5px}
@@ -915,7 +917,7 @@ section{scroll-margin-top:64px}
         cat: 'stage',
         icon: 'trophy',
         title: 'KING OF LEXUS',
-        ja: 'LEXUS日本一を決めるアワードコンテスト',
+        ja: '<span class="program-phrase">LEXUS日本一を決める</span><span class="program-phrase">アワードコンテスト</span>',
         en: "Award contest crowning Japan's #1 Lexus",
         badge: 'AWARD',
       },
@@ -924,7 +926,7 @@ section{scroll-margin-top:64px}
         cat: 'drive',
         icon: 'gauge',
         title: 'LEXUS PERFORMANCE',
-        ja: 'VSレースなど迫力の走行パフォーマンス',
+        ja: '<span class="program-phrase">VSレースなど</span><span class="program-phrase">迫力の走行パフォーマンス</span>',
         en: 'High-intensity VS battles & rolling runs',
         badge: 'LIVE RUN',
       },
@@ -933,7 +935,7 @@ section{scroll-margin-top:64px}
         cat: 'area',
         icon: 'store',
         title: 'Special Showcase Booths',
-        ja: '有名カスタムショップ＆メーカー出店',
+        ja: '<span class="program-phrase">有名カスタムショップ</span><span class="program-phrase">＆メーカー出店</span>',
         en: 'Top custom shops & tuning brands',
         badge: 'SHOP',
       },
@@ -942,7 +944,7 @@ section{scroll-margin-top:64px}
         cat: 'stage',
         icon: 'mic-2',
         title: 'Stage Events & Activities',
-        ja: 'ビンゴ大会や参加者が楽しめるアクティビティ',
+        ja: '<span class="program-phrase">ビンゴ大会や</span><span class="program-phrase">参加者が楽しめる</span><span class="program-phrase">アクティビティ</span>',
         en: 'Bingo games & interactive live stage',
         badge: 'STAGE',
       },
@@ -951,7 +953,7 @@ section{scroll-margin-top:64px}
         cat: 'drive',
         icon: 'camera',
         title: 'Special Photo Session',
-        ja: 'オーナー同士のコラボ撮影＆プロシュート',
+        ja: '<span class="program-phrase">オーナー同士の</span><span class="program-phrase">コラボ撮影＆プロシュート</span>',
         en: 'Collab shoots & pro photography',
         badge: 'MEDIA',
       },
@@ -960,7 +962,7 @@ section{scroll-margin-top:64px}
         cat: 'drive',
         icon: 'flag',
         title: 'Grand Finale Parade',
-        ja: '参加者全台で走行する圧巻のクライマックス',
+        ja: '<span class="program-phrase">参加者全台で走行する</span><span class="program-phrase">圧巻のクライマックス</span>',
         en: 'All vehicles drive together in the grand finale',
         badge: 'FINALE',
       },
@@ -969,7 +971,7 @@ section{scroll-margin-top:64px}
         cat: 'area',
         icon: 'utensils',
         title: 'Food & Drink',
-        ja: '厳選のキッチンカーが大集結',
+        ja: '<span class="program-phrase">厳選の</span><span class="program-phrase">キッチンカーが大集結</span>',
         en: 'Curated local food trucks',
         badge: 'GOURMET',
       },
