@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blacklist-official.club/sitemap.xml
+Sitemap: https://blacklist-official.club/sitemap.xml?v=2
