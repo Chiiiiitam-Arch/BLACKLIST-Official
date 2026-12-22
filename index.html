@@ -1521,13 +1521,6 @@
     document.getElementById('btn-switch-pass').addEventListener('click', openGate);
     document.getElementById('btn-unlock-from-card').addEventListener('click', openGate);
 
-    const savedRole = localStorage.getItem('blacklist_access_role');
-    if (savedRole === 'exec' || savedRole === 'member' || savedRole === 'guest') {
-      setAccessRole(savedRole);
-    } else {
-      document.body.style.overflow = 'hidden';
-    }
-
     // ---------- CHAT & RSVP SYSTEM (FIRESTORE) ----------
     function generateRecoveryToken() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2448,6 +2441,13 @@
     renderRoster();
     renderJapanMap();
     renderHeroWorldMap();
+
+    const savedRole = localStorage.getItem('blacklist_access_role');
+    if (savedRole === 'exec' || savedRole === 'member' || savedRole === 'guest') {
+      setAccessRole(savedRole);
+    } else {
+      document.body.style.overflow = 'hidden';
+    }
 
      // ---------- メンバー限定グッズ 時限公開（2026/12/16 23:59まで） ----------
     const GOODS_DEADLINE = new Date('2026-12-17T00:00:00+09:00').getTime();
