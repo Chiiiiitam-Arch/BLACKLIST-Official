@@ -44,7 +44,7 @@
   <script src="https://unpkg.com/topojson-client@3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -52,13 +52,16 @@
         extend: {
           colors: {
             obsidian: '#070709',
-            panel: '#0e0e12',
-            card: '#131319',
-            gold: '#d4af63',
-            bronze: '#8d7552',
+            panel: '#0e0e13',
+            card: '#14141b',
+            gold: '#C4A572',
+            bronze: '#605243',
+            muted: '#A89279',
+            warm: '#DED9D1',
           },
           fontFamily: {
             display: ['Cinzel', 'serif'],
+            num: ['Montserrat', 'Inter', 'sans-serif'],
             sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
           },
         },
@@ -76,8 +79,8 @@
       overflow-x: hidden;
     }
     .glass-panel {
-      background: linear-gradient(160deg, rgba(20, 20, 27, 0.92), rgba(10, 10, 14, 0.96));
-      border: 1px solid rgba(212, 175, 99, 0.14);
+      background: linear-gradient(155deg, rgba(22, 20, 18, 0.92) 0%, rgba(14, 14, 19, 0.95) 60%, rgba(10, 10, 14, 0.96) 100%);
+      border: 1px solid rgba(96, 82, 67, 0.55);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .chapter-pin {
@@ -93,7 +96,7 @@
     }
     .chapter-pin.active .pin-core {
       fill: #ffffff;
-      stroke: #d4af63;
+      stroke: #C4A572;
       stroke-width: 2px;
     }
     .pref-shape {
@@ -105,11 +108,11 @@
     }
     .pref-shape.has-chapter:hover {
       fill: #24211b;
-      stroke: rgba(212, 175, 99, 0.55);
+      stroke: rgba(196, 165, 114, 0.55);
     }
     .pref-shape.active-pref {
       fill: #2c2519;
-      stroke: #d4af63;
+      stroke: #C4A572;
       stroke-width: 1.2px;
     }
     .no-scrollbar {
@@ -127,7 +130,7 @@
       background: #070709;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(212, 175, 99, 0.28);
+      background: rgba(196, 165, 114, 0.28);
       border-radius: 9999px;
     }
   </style>
@@ -275,7 +278,7 @@
             <p id="gate-error-msg" class="hidden text-[11px] text-rose-400">合言葉が正しくありません。</p>
             <button
               type="submit"
-              class="w-full py-2.5 px-4 rounded-lg bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-widest transition"
+              class="w-full py-2.5 px-4 rounded-lg bg-gold hover:bg-[#d8bc8c] text-black text-xs font-semibold tracking-widest transition"
             >
               MEMBER PASS で開く
             </button>
@@ -331,7 +334,7 @@
       <nav class="hidden md:flex items-center gap-6 text-xs tracking-wider text-zinc-400">
         <a href="#network-section" class="hover:text-gold transition">JAPAN NETWORK</a>
         <a href="#events-section" class="hover:text-gold transition">MEETINGS</a>
-        <a href="./vol6" class="text-gold font-semibold hover:text-[#dfc07c] transition">VOL.6</a>
+        <a href="./vol6" class="text-gold font-semibold hover:text-[#d8bc8c] transition">VOL.6</a>
         <a href="./sponsor" class="exec-only hidden text-amber-300 font-semibold hover:text-amber-200 transition">SPONSOR</a>
         <a href="#youtube-section" class="hover:text-gold transition">YOUTUBE</a>
         <a href="#collection-section" class="member-only-nav hidden hover:text-gold transition">COLLECTION</a>
@@ -389,7 +392,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="#network-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold text-black text-xs font-semibold tracking-wider hover:bg-[#dfc07c] transition">
+          <a href="#network-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold text-black text-xs font-semibold tracking-wider hover:bg-[#d8bc8c] transition">
             <span>拠点マップを見る</span>
           </a>
           <a href="#events-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/15 text-zinc-200 text-xs font-medium tracking-wider hover:bg-white/10 transition">
@@ -543,7 +546,7 @@
             <button
               type="button"
               onclick="openOrderModal('BLACKLIST ライセンスプレート', '価格要確認', ['標準プレート'])"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-black text-xs font-semibold hover:bg-[#dfc07c] transition"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-black text-xs font-semibold hover:bg-[#d8bc8c] transition"
             >
               注文相談する
             </button>
@@ -596,7 +599,7 @@
                 <button
                   id="btn-open-rsvp-1227"
                   type="button"
-                  class="w-full py-3 px-4 rounded-xl bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-wider shadow-lg transition flex items-center justify-center gap-2"
+                  class="w-full py-3 px-4 rounded-xl bg-gold hover:bg-[#d8bc8c] text-black text-xs font-semibold tracking-wider shadow-lg transition flex items-center justify-center gap-2"
                 >
                   <span>12/27 愛媛MT に参加表明する</span>
                 </button>
@@ -764,7 +767,7 @@
         <button
           id="btn-unlock-from-card"
           type="button"
-          class="shrink-0 px-5 py-2.5 rounded-lg bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-wider transition"
+          class="shrink-0 px-5 py-2.5 rounded-lg bg-gold hover:bg-[#d8bc8c] text-black text-xs font-semibold tracking-wider transition"
         >
           MEMBER PASS で解除する
         </button>
@@ -967,8 +970,9 @@
   <!-- ================= FOOTER ================= -->
   <footer class="border-t border-white/10 bg-black/80 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <p>© 2026 BLACKLIST — LEXUS OWNERS TEAM. All rights reserved.</p>
-      <div class="flex items-center gap-5">
+      <p>© 2027 BLACKLIST JAPAN — LEXUS OWNERS TEAM. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="./vol6" class="text-muted hover:text-gold transition">VOL.6 特設サイト</a>
         <a href="https://www.youtube.com/@BLACKLISTJAPAN" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-gold transition">
           YouTube (@BLACKLISTJAPAN)
         </a>
@@ -983,7 +987,7 @@
   <button
     id="btn-floating-chat"
     type="button"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-wider shadow-[0_12px_32px_rgba(212,175,99,0.35)] transition"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gold hover:bg-[#d8bc8c] text-black text-xs font-semibold tracking-wider shadow-[0_12px_32px_rgba(196,165,114,0.35)] transition"
   >
     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
     <span id="floating-chat-label">幹部へチャット</span>
@@ -1033,7 +1037,7 @@
           <label class="block text-zinc-400 mb-1">備考（任意）</label>
           <input id="rsvp-note" type="text" placeholder="加入希望・初参加など" class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
         </div>
-        <button type="submit" class="w-full py-3 mt-2 rounded-xl bg-gold hover:bg-[#dfc07c] text-black font-semibold tracking-widest transition">
+        <button type="submit" class="w-full py-3 mt-2 rounded-xl bg-gold hover:bg-[#d8bc8c] text-black font-semibold tracking-widest transition">
           参加表明を送信する
         </button>
       </form>
@@ -1077,7 +1081,7 @@
           <label class="block text-zinc-400 mb-1">ご要望（プリント箇所変更・特注サイズ等）</label>
           <input id="order-note" type="text" placeholder="なし" class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
         </div>
-        <button type="submit" class="w-full py-3 mt-2 rounded-xl bg-gold hover:bg-[#dfc07c] text-black font-semibold tracking-widest transition">
+        <button type="submit" class="w-full py-3 mt-2 rounded-xl bg-gold hover:bg-[#d8bc8c] text-black font-semibold tracking-widest transition">
           幹部チャットへ注文内容を送信
         </button>
       </form>
@@ -1127,7 +1131,7 @@
             />
             <button
               type="submit"
-              class="w-full py-3 rounded-xl bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-widest transition"
+              class="w-full py-3 rounded-xl bg-gold hover:bg-[#d8bc8c] text-black text-xs font-semibold tracking-widest transition"
             >
               チャットを始める
             </button>
@@ -1189,7 +1193,7 @@
             />
             <button
               type="submit"
-              class="px-4 py-2.5 rounded-xl bg-gold hover:bg-[#dfc07c] text-black text-xs font-semibold tracking-wider shrink-0 transition"
+              class="px-4 py-2.5 rounded-xl bg-gold hover:bg-[#d8bc8c] text-black text-xs font-semibold tracking-wider shrink-0 transition"
             >
               送信
             </button>
@@ -2117,7 +2121,7 @@
               <button
                 type="button"
                 onclick="openOrderModal('${item.title}', '${item.price}', ${sizesJson})"
-                class="px-3 py-1.5 rounded-lg bg-gold hover:bg-[#dfc07c] text-black text-[11px] font-semibold transition"
+                class="px-3 py-1.5 rounded-lg bg-gold hover:bg-[#d8bc8c] text-black text-[11px] font-semibold transition"
               >
                 注文相談する
               </button>
@@ -2175,7 +2179,7 @@
             ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold tracking-wider border ${m.role === 'LEADER' ? 'border-gold/50 text-gold bg-gold/10' : 'border-white/20 text-zinc-300 bg-white/5'}">${m.role}</span>`
             : '';
           const igLink = m.ig
-            ? `<a href="${m.ig}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[11px] text-bronze hover:text-gold underline underline-offset-2 transition">Instagram</a>`
+            ? `<a href="${m.ig}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[11px] text-muted hover:text-gold underline underline-offset-2 transition">Instagram</a>`
             : '';
           return `
             <div class="grid grid-cols-[132px_1fr_88px] sm:grid-cols-[164px_1fr_104px] items-start gap-3 py-3.5">
@@ -2332,15 +2336,15 @@
         pinInner.append('circle')
           .attr('class', 'pin-halo')
           .attr('r', d => d.members.length > 1 ? 11 : 8)
-          .attr('fill', 'rgba(212, 175, 99, 0.18)')
-          .attr('stroke', '#d4af63')
+          .attr('fill', 'rgba(196, 165, 114, 0.18)')
+          .attr('stroke', '#C4A572')
           .attr('stroke-width', 1.2)
           .attr('opacity', 0.85);
 
         pinInner.append('circle')
           .attr('class', 'pin-core')
           .attr('r', d => d.members.length > 1 ? 6 : 3.8)
-          .attr('fill', '#d4af63');
+          .attr('fill', '#C4A572');
 
         pinInner.filter(d => d.members.length > 1)
           .append('text')
@@ -2398,7 +2402,7 @@
           .join('path')
           .attr('d', path)
           .attr('fill', '#17171f')
-          .attr('stroke', 'rgba(212,175,99,0.16)')
+          .attr('stroke', 'rgba(196,165,114,0.16)')
           .attr('stroke-width', 0.6);
       } catch (e) {}
     }
@@ -2421,14 +2425,14 @@
           .join('path')
           .attr('d', path)
           .attr('fill', d => d.id === '06' ? '#1f1c16' : '#121218')
-          .attr('stroke', d => d.id === '06' ? 'rgba(212,175,99,0.55)' : 'rgba(255,255,255,0.1)')
+          .attr('stroke', d => d.id === '06' ? 'rgba(196,165,114,0.55)' : 'rgba(255,255,255,0.1)')
           .attr('stroke-width', 0.9);
 
         const laPos = projection([-118.2437, 34.0522]);
         if (laPos) {
           const g = svg.append('g').attr('transform', `translate(${laPos[0]}, ${laPos[1]})`);
-          g.append('circle').attr('r', 12).attr('fill', 'rgba(212,175,99,0.2)').attr('stroke', '#d4af63').attr('stroke-width', 1.2);
-          g.append('circle').attr('r', 4.5).attr('fill', '#d4af63');
+          g.append('circle').attr('r', 12).attr('fill', 'rgba(196,165,114,0.2)').attr('stroke', '#C4A572').attr('stroke-width', 1.2);
+          g.append('circle').attr('r', 4.5).attr('fill', '#C4A572');
           g.append('text').attr('x', 14).attr('y', 4).attr('fill', '#f3f1ec').attr('font-size', '11px').attr('font-weight', '600').text('Los Angeles');
         }
       } catch (e) {}
