@@ -204,7 +204,20 @@
     ]
   }
   </script>
-</head>
+<style>
+#btn-floating-chat{display:none!important}
+#btn-header-chat,#btn-switch-pass{min-height:44px;white-space:nowrap;justify-content:center}
+#btn-header-chat{color:#e1c18a;background:#221d16;border-color:#705836}
+#header-unread-badge{position:absolute;top:-6px;right:-5px;background:#ae3442;color:white}
+@media(max-width:639px){
+header>div:first-child{padding-inline:14px;gap:8px}
+header a[href="#top"]{min-width:0;flex-shrink:1}
+header a[href="#top"] img{max-width:100%;object-fit:contain}
+#btn-header-chat,#btn-switch-pass{padding-inline:9px;font-size:12px}
+#btn-header-chat{gap:5px}
+}
+@media(max-width:359px){#btn-header-chat,#btn-switch-pass{padding-inline:6px;font-size:11px}}
+</style></head>
 <body class="gate-open min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-white">
   <!-- Pull to Refresh Indicator (PWA / Mobile App Feel) -->
   <div id="ptr-main" aria-live="polite" aria-hidden="true">
@@ -348,7 +361,7 @@
           type="button"
           class="relative px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-gold/15 border border-gold/40 text-gold hover:bg-gold/25 transition inline-flex items-center gap-1.5"
         >
-          <span id="header-chat-label">幹部チャット</span>
+          <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.5-4.7A9 9 0 1 1 21 11.5Z"/></svg><span id="header-chat-label">幹部チャット</span>
           <span id="header-unread-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold leading-tight">0</span>
         </button>
         <span id="access-badge" class="hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase border border-white/15 text-zinc-300 bg-white/5">
