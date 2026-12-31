@@ -284,7 +284,44 @@ html,body{overscroll-behavior-y:contain}
 #ptr6.loading .ptr-icon{animation:ptrSpin .75s linear infinite}
 @keyframes ptrSpin{to{transform:rotate(360deg)}}
 </style>
-</head>
+<style>
+html[lang="en"] .blja,html:not([lang="en"]) .blen{display:none!important}
+body #top{padding-block:90px 44px;min-height:auto}
+body #top .mast.three{height:min(36vw,235px);margin:0 0 16px}
+#top .animate-fade-up>div:first-child{display:none}
+#top .animate-fade-up>.mt-6{margin-top:0;gap:4px 12px}
+.welcome6{margin:20px 0 0}
+.welcome6 h2{font:normal clamp(21px,5.75vw,37px)/1.2 Georgia,serif;color:#f5ece1;letter-spacing:-.03em}
+.welcome6 i{color:#dcba85}
+.welcome6 p,.optional6{font-size:clamp(13px,3.4vw,16px);line-height:1.85;margin:10px 0 16px;color:#dbd8d4;text-wrap:pretty}
+.welcome6 a{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#d5af73,#f1d49f);padding:12px 17px;border-radius:10px;color:#20180f;font-size:14px;font-weight:700;min-height:48px}
+.welcome6 strong{font:700 19px Montserrat,sans-serif}.welcome6 small{font-size:12px}.welcome6 a.film6{color:#dfc398;background:none;padding:10px 0;font-size:13px;justify-content:center}
+#top .welcome6+.mt-8{margin-top:12px}
+#top .quick6 .main6{background:#171412;color:#e6c58e;border-color:#896d48}
+#top .quick6{margin-top:16px}
+#top .quick6 a{color:#d5c2aa}
+.optional6{border-left:2px solid #b99962;padding-left:14px;margin:20px 0}
+#entry .fees #open-entry-modal-main{padding-bottom:10px}
+#entry .fees #open-entry-modal-main b{font-size:clamp(22px,6vw,30px);align-self:center}
+#entry .benefit6{padding:0 0 18px;color:#dfd8cf;font-size:13px;line-height:1.85;text-wrap:pretty}
+#entry #plus-contest{border-top:1px solid #ffffff20}
+.benefit6 em{color:#ddbb85;font-style:normal;display:block;margin-top:5px}
+.story6{margin:0 auto 48px;max-width:1152px;display:grid;grid-template-columns:1.4fr 1fr;gap:4px;padding:0 16px}
+.story6 figure{position:relative;min-width:0;overflow:hidden;background:#161616}
+.story6 img{display:block;width:100%;height:clamp(145px,28vw,330px);object-fit:cover}
+.story6 figcaption{position:absolute;inset:auto 0 0;padding:40px 12px 10px;background:linear-gradient(transparent,#08080ae6);font:600 11px Montserrat,sans-serif;letter-spacing:.12em;color:#fff}
+@media(min-width:1024px){#top .animate-fade-up{max-width:none;display:grid;grid-template-columns:1.05fr 1fr;gap:0 48px;align-items:center}#top .animate-fade-up>*{grid-column:1}#top .welcome6{grid-column:2;grid-row:1/6;margin:0;background:linear-gradient(0deg,#09090b 2%,#09090bfa 37%,transparent 84%),url('./assets/vol6/vol6-06-parade.png') center top/100% auto no-repeat;padding:260px 24px 0;border-radius:16px}#top .quick6{grid-column:1/-1}#top .mast.three h1{font-size:clamp(35px,4vw,43px)}}
+@media(max-width:639px){#top .animate-fade-up>.mt-6{font-size:12px;padding-left:9px;letter-spacing:0}#top .animate-fade-up>.mt-6 span{letter-spacing:0}#top .welcome6{margin-top:19px}.welcome6 a{padding:10px 12px}.welcome6 small{font-size:11px}.story6{grid-template-columns:1fr 1fr}.story6 figcaption{font-size:9px;letter-spacing:.06em}html[lang=en] .welcome6 a{font-size:12px}html[lang=en] .welcome6 strong{font-size:16px}}
+</style><style>
+.welcome6 a.film6{margin-top:12px;min-height:80px;justify-content:flex-start;padding:12px 15px;background:linear-gradient(90deg,#0b0b0dfc 0%,#0b0b0dca 43%,#0b0b0d0a 85%),url('./assets/vol6/vol6-04-stage.jpg') 70% 53%/cover;border:1px solid #b895603d;color:#fff;font-weight:500;text-shadow:0 1px 4px #000}
+.film6 b{display:block;font:600 11px Montserrat,sans-serif;letter-spacing:.13em;color:#e5c591;margin-bottom:4px}
+#entry .benefit6{font-size:12px;line-height:1.75;padding-bottom:12px}
+#entry .benefit6 em{margin-top:2px}
+#entry .fees #open-entry-modal-main{padding-bottom:6px}
+#entry .fees #open-entry-modal-main small{color:#dbc497}
+#top .quick6 a.main6{font-size:16px}
+@media(max-width:639px){body #top{padding-top:73px}#top .mast.three{margin-bottom:12px}#top .welcome6{margin-top:15px}.welcome6 p{margin:7px 0 12px}#top .quick6{margin-top:12px}}
+</style></head>
 <body class="bg-obsidian text-zinc-100 antialiased selection:bg-gold/30 selection:text-gold-light">
   <!-- Pull to Refresh Indicator (PWA / Mobile App Feel) -->
   <div id="ptr6" aria-live="polite" aria-hidden="true">
@@ -394,9 +431,11 @@ section{scroll-margin-top:64px}
           <span data-i18n="hero_venue" class="tracking-wide">大阪府・泉大津フェニックス</span>
         </div>
 
-        <p class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl" data-i18n="hero_desc">
-          <span class="nowrap-phrase">前回は200台を超えるLEXUSが集結。</span><br><span class="nowrap-phrase">日本最大級のLEXUSオーナーズイベントを、</span><br><span class="nowrap-phrase">過去最大の40,000㎡で開催します。</span>
-        </p>
+        <div class="welcome6">
+<h2>Every LEXUS. <i>Every Owner.</i></h2>
+<p><span class="blja">純正も、カスタムも。<br>初めての方も、おひとりでも大歓迎です。</span><span class="blen">Stock or modified, your Lexus belongs here.<br>First time or coming solo? Join us.</span></p>
+<a href="#entry"><span><span class="blja">通常参加</span><span class="blen">Standard entry</span>　<strong>¥5,000</strong><small><span class="blja"> / 1台・同乗者込み</span><span class="blen"> / car incl. passengers</span></small></span><span aria-hidden="true">↓</span></a>
+<a class="film6" href="#archive"><span><b>▶　VOL.5　/　OSAKA</b><span class="blja">200台超が集まった前回の映像</span><span class="blen">Watch over 200 Lexus cars</span></span></a></div>
 
         <p class="mt-8 text-xs tracking-widest text-gold" data-i18n="until"></p>
         <div class="mt-2 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md" aria-label="Countdown to vehicle load-in">
@@ -529,10 +568,10 @@ section{scroll-margin-top:64px}
   </section>
 
   <!-- KING OF LEXUS Award Section -->
-  <section id="award" class="py-20 sm:py-24 bg-surface border-y border-white/10 relative overflow-hidden">
+  <div class="story6"><figure><img loading="lazy" src="./assets/vol6/vol6-04-stage.jpg" alt="Stage"><figcaption>ON STAGE</figcaption></figure><figure><img loading="lazy" src="./assets/vol6/vol6-06-parade.png" alt="Parade"><figcaption>GRAND FINALE</figcaption></figure></div><section id="award" class="py-20 sm:py-24 bg-surface border-y border-white/10 relative overflow-hidden">
     <div class="absolute -top-32 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="kingHead"><p data-i18n="premiere"></p><h2 class="font-display">KING OF LEXUS</h2></div><div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="kingHead"><p data-i18n="premiere"></p><h2 class="font-display">KING OF LEXUS</h2></div><p class="optional6"><span class="blja">コンテストへの出場は任意です。<br>通常参加の方も、ぜひ会場で受賞の瞬間を見届けてください。</span><span class="blen">Entering the contest is optional. Standard entry holders are welcome to watch the awards.</span></p><div class="grid lg:grid-cols-12 gap-10 items-center">
         <!-- Left Visual -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl overflow-hidden border gold-border-strong shadow-2xl shadow-black/60 bg-obsidian">
@@ -632,7 +671,7 @@ section{scroll-margin-top:64px}
 <div class="max-w-2xl mx-auto">
 <div class="flex items-center justify-between gap-2 flex-wrap"><div class="chapter"><p class="font-display"><b>03</b>ENTRY</p><h2 data-i18n="chapter3"></h2></div><span class="text-xs font-semibold border rounded-full px-3 py-1 bg-gold/15" style="border-color:#C4A572;color:#C4A572" data-i18n="steps_badge">受付中</span></div>
 <p class="text-sm text-zinc-300 my-4"><span data-i18n="guide1">全コース事前申込制となります。</span></p>
-<div class="fees"><button type="button" id="open-entry-modal-main" aria-haspopup="dialog"><span data-i18n="guide2">LEXUS参加</span><b>¥5,000</b><small><span data-i18n="guide3">同乗者込み・1台あたり</span></small></button><button type="button" id="plus-contest" aria-haspopup="dialog"><span data-i18n="guide4">LEXUS参加＋コンテスト</span><b>¥10,000</b><small><span data-i18n="guide5">参加費＋コンテスト料 各5,000円</span></small></button><button type="button" id="spectator-btn" aria-haspopup="dialog"><span data-i18n="guide6">一般見学</span><b>¥1,000</b><small><span data-i18n="guide7">隣接駐車場（徒歩1分）・ビンゴ参加可</span></small></button></div>
+<div class="fees"><button type="button" id="open-entry-modal-main" aria-haspopup="dialog"><span data-i18n="guide2">LEXUS参加</span><b>¥5,000</b><small><span data-i18n="guide3">同乗者込み・1台あたり</span></small></button><div class="benefit6"><span class="blja">交流・撮影・ショップ巡り・ビンゴ・パレード<em>コンテストへの出場は任意です。</em></span><span class="blen">Meet fellow owners, visit the booths and photograph your car. Join the bingo game and finale parade.<em>Contest entry is optional.</em></span></div><button type="button" id="plus-contest" aria-haspopup="dialog"><span data-i18n="guide4">LEXUS参加＋コンテスト</span><b>¥10,000</b><small><span data-i18n="guide5">参加費＋コンテスト料 各5,000円</span></small></button><button type="button" id="spectator-btn" aria-haspopup="dialog"><span data-i18n="guide6">一般見学</span><b>¥1,000</b><small><span data-i18n="guide7">隣接駐車場（徒歩1分）・ビンゴ参加可</span></small></button></div>
 <div class="my-5 text-sm leading-6"><h3 class="text-gold font-semibold mb-2"><span data-i18n="guide8">公式LINEでの申込手順</span></h3>
 <ol class="list-decimal pl-5 space-y-1"><li><span data-i18n="guide9">申請文を作成してコピー</span></li><li><span data-i18n="guide10">公式LINEに貼り付けて送信すると仮受付</span></li><li><span data-i18n="guide11">入金確認で参加確定。カードは公式LINEでお届け</span></li></ol>
 <div class="entry-actions">
@@ -1180,7 +1219,7 @@ section{scroll-margin-top:64px}
     document.addEventListener('DOMContentLoaded', () => {
       Object.assign(I18N.ja,{"until": "搬入開始まで　｜　5月2日 8:00", "basefee": "LEXUS 1台あたり（同乗者込み）", "spectator": "一般見学も事前エントリーが必要です。会場から徒歩1分の隣接駐車場をご利用いただけます。ビンゴ大会にも参加できます。", "spectatorBtn": "一般見学の申請文を作成", "race": "参加無料。KING OF LEXUSとの同時参加も可能です。事前エントリーの方法と注意事項は、後日公式LINEでご案内します。",
   "hero_desc": "前回は200台を超えるLEXUSが集結。<br>日本最大級のLEXUSオーナーズイベントを、<br>過去最大の40,000㎡で開催します。",
-  "stat_fee_sub": "コンテスト参加は<br>別途5,000円",
+  "stat_fee_sub": "1台あたり<br>同乗者込み",
   "perk_fee_val": "別途5,000円",
   "perk_stage_val": "中央エリア確約予定",
   "perk_stage_lbl": "AREA",
@@ -1232,7 +1271,7 @@ section{scroll-margin-top:64px}
   "pay": "Bank transfer date (within one month)",
   "note": "Inquiry"
 });
-Object.assign(I18N.ja,{"guide0":"エントリー案内","guide1":"全コース事前申込制となります。","guide2":"LEXUS参加","guide3":"同乗者込み・1台あたり","guide4":"LEXUS参加＋コンテスト","guide5":"参加費＋コンテスト料 各5,000円","guide6":"一般見学","guide7":"隣接駐車場（徒歩1分）・ビンゴ参加可","guide8":"公式LINEでの申込手順","guide9":"申請文を作成してコピー","guide10":"公式LINEに貼り付けて送信すると仮受付","guide11":"入金確認で参加確定。カードは公式LINEでお届け","guide12":"VSレース・チーム参加・審査について","guide13":"出店・取材・協賛のご相談","guide14":"ショップ・メーカーの出展、YouTuberやカメラマンの取材、協賛・ステージ企画のご相談を受け付けています。","entry_form_btn":"申請フォームへ"});
+Object.assign(I18N.ja,{"guide0":"エントリー案内","guide1":"全コース事前申込制となります。","guide2":"LEXUS 通常参加","guide3":"同乗者込み・1台あたり　›","guide4":"LEXUS参加＋コンテスト","guide5":"参加費＋コンテスト料 各5,000円","guide6":"一般見学","guide7":"隣接駐車場（徒歩1分）・ビンゴ参加可","guide8":"公式LINEでの申込手順","guide9":"申請文を作成してコピー","guide10":"公式LINEに貼り付けて送信すると仮受付","guide11":"入金確認で参加確定。カードは公式LINEでお届け","guide12":"VSレース・チーム参加・審査について","guide13":"出店・取材・協賛のご相談","guide14":"ショップ・メーカーの出展、YouTuberやカメラマンの取材、協賛・ステージ企画のご相談を受け付けています。","entry_form_btn":"申請フォームへ"});
 Object.assign(I18N.en,{"guide0":"Entry guide","guide1":"Advance registration is required for all entries.","guide2":"Lexus entry","guide3":"Per car, passengers included","guide4":"Lexus + contest","guide5":"Entry ¥5,000 + contest ¥5,000","guide6":"Spectator","guide7":"Parking a minute away on foot. Bingo included.","guide8":"How to register via LINE","guide9":"Create and copy your message.","guide10":"Paste and send it on LINE for provisional entry.","guide11":"After payment is confirmed, you’ll receive your entry card on LINE.","guide12":"VS Race, teams and judging","guide13":"Exhibitors, media and sponsors","guide14":"We welcome exhibitors, creators, photographers, sponsors and stage partners.","entry_form_btn":"ENTRY FORM"});
 el('plus-contest').onclick=()=>openModal('award');
       el('spectator-btn').addEventListener('click',()=>openModal('visit'));
