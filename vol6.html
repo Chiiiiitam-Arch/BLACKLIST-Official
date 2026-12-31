@@ -1072,7 +1072,34 @@ section{scroll-margin-top:64px}
     const el=id=>document.getElementById(id);
     const draft=el('draft');
     draft.onsubmit=e=>e.preventDefault();
-    draft.oninput=updateEntryPreview;
+    // Vol.6: send milestones only. Never send draft text or field values.
+    const entrySteps = new Set();
+    let draftRevision=0, copiedRevision=-1;
+    function entryMetric(name,once=true){
+      if(once && entrySteps.has(name))return;
+      if(once)entrySteps.add(name);
+      try { window.gtag?.('event',name,{entry_flow:'vol6'}); } catch {}
+    }
+    let guideTimer;
+    function guideVisible(){
+      const r=el('entry').getBoundingClientRect();
+      return !document.hidden && el('entry-modal').classList.contains('hidden') &&
+        Math.min(innerHeight,r.bottom)-Math.max(80,r.top)>=Math.min(220,innerHeight*.35);
+    }
+    function watchGuide(){
+      if(entrySteps.has('entry_guide_view'))return;
+      if(!guideVisible()){clearTimeout(guideTimer);guideTimer=null;return;}
+      if(!guideTimer)guideTimer=setTimeout(()=>{guideTimer=null;if(guideVisible())entryMetric('entry_guide_view')},1000);
+    }
+    for(const event of ['scroll','resize','load'])window.addEventListener(event,watchGuide,{passive:true});
+    document.addEventListener('visibilitychange',watchGuide);
+    document.addEventListener('DOMContentLoaded',watchGuide);
+    function checkDraft(){
+      if(Array.from(draft.elements).every(f=>!f.willValidate||f.validity.valid))entryMetric('entry_draft_ready');
+    }
+    draft.oninput=()=>{
+      updateEntryPreview();entryMetric('entry_draft_start');checkDraft();
+    };
     function updateEntryPreview(){
       const jp=currentLang==='ja', t=el('entry-type'), v=t.value;
       const lexus=['general','award'].includes(v), paid=lexus||v==='visit', car=paid;
@@ -1094,10 +1121,13 @@ section{scroll-margin-top:64px}
         const f=el(id);
         if(!f.disabled)msg.push(f.parentElement.querySelector('span').textContent+(jp?'：':': ')+(f.value.trim()||(id==='team'?'—':jp?'未入力':'Required')));
       }
-      el('entry-preview').value=msg.join('\n');
+      const output=msg.join('\n');
+      if(el('entry-preview').value!==output)draftRevision++;
+      el('entry-preview').value=output;
     }
 
     function openModal(presetType) {
+      entryMetric('entry_generator_open',false);clearTimeout(guideTimer);guideTimer=null;
       if (presetType) document.getElementById('entry-type').value = presetType;
       updateEntryPreview();
       const modal = document.getElementById('entry-modal');
@@ -1110,6 +1140,7 @@ section{scroll-margin-top:64px}
       const modal = document.getElementById('entry-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      watchGuide();
       document.body.style.overflow = '';
     }
 
@@ -1126,21 +1157,23 @@ section{scroll-margin-top:64px}
       }, 2400);
     }
 
-    function copyText() {
-      updateEntryPreview();if(!draft.reportValidity())return;
-      const ta = document.getElementById('entry-preview');
-      const text = ta.value;
-      const done = () => showToast(I18N[currentLang].toast_copied);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => {
-          ta.select();
-          document.execCommand('copy');
-          done();
-        });
-      } else {
-        ta.select();
-        document.execCommand('copy');
-        done();
+    async function copyText() {
+      updateEntryPreview();
+      if(!draft.reportValidity()){entryMetric('entry_copy_invalid',false);return;}
+      checkDraft();
+      const ta=el('entry-preview'), revision=draftRevision;
+      let ok=false;
+      try{await navigator.clipboard.writeText(ta.value);ok=true;}catch{
+        if(revision!==draftRevision)return;
+        try{ta.select();ok=document.execCommand('copy');}catch{}
+      }
+      if(ok){
+        copiedRevision=revision;
+        entryMetric('entry_copy_success',false);
+        showToast(I18N[currentLang].toast_copied);
+      }else{
+        entryMetric('entry_copy_failed',false);
+        showToast(currentLang==='ja'?'コピーできませんでした。申請文を手動でコピーしてください。':'Please copy the message manually.');
       }
     }
 
@@ -1349,6 +1382,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       if (event.type === 'auxclick' && event.button !== 1) return;
       const link = event.target.closest?.('a[href]');
       if (link?.href !== 'https://line.me/R/oaMessage/%40644pnlui') return;
+      const position=link.id==='draft-line'?'generator':'entry';
+      entryMetric(position==='entry'?'entry_line_direct':copiedRevision===draftRevision?'entry_line_after_copy':'entry_line_without_copy',false);
       track('official_line_click', {
         link_position: link.id === 'draft-line' ? 'generator' : 'entry'
       });
